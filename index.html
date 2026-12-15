@@ -3,37 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A11yForge — EAA (EN 301 549) &amp; WCAG 2.2 AA Audit Engine, CLI &amp; MCP Server</title>
-  <meta name="description" content="Zero-API-cost WCAG 2.2 AA & European Accessibility Act (EN 301 549) audit engine with deterministic CSS/HTML patches, EAA legal statement generator, CLI, and MCP server." />
+  <title>A11yForge — EAA (EN 301 549) &amp; WCAG 2.2 AA Audit Engine, Live Scanner, CLI &amp; MCP Server</title>
+  <meta name="description" content="Zero-API-cost WCAG 2.2 AA & European Accessibility Act (EN 301 549) audit engine with live in-browser axe-core + SC 2.5.8 scanner, contrast hex solver, deterministic CSS/HTML patches, CLI, and MCP server." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A6847'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' font-weight='700' fill='%23FFFFFF'%3EA11Y%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #F7F8F5;
       --surface: #FFFFFF;
+      --bg-muted: #F1F4F2;
       --ink: #101815;
       --muted: #4B5853;
       --border: #D9E0DC;
+      --border-control: #5C6B65;
       --accent: #0A6847;
+      --accent-dark: #085238;
       --accent-ink: #FFFFFF;
       --soft: #EBF5F0;
+      --crimson: #B42318;
+      --crimson-soft: #FDF2F2;
+      --amber: #854D00;
+      --amber-soft: #FEF6E8;
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 24px; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
+      font-size: 16px;
     }
-    a { color: var(--accent); }
-    a:focus-visible, button:focus-visible {
+    a { color: var(--accent); font-weight: 600; }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
       outline: 3px solid var(--accent);
       outline-offset: 2px;
+      box-shadow: 0 0 0 5px rgba(10, 104, 71, 0.16);
     }
-    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 1000;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 18px;
+      display: inline-flex;
+      align-items: center;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .skip-link:focus { left: 16px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 16px 0;
+      padding: 14px 0;
     }
     .nav-bar {
       display: flex;
@@ -46,92 +79,142 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 4px 8px 4px 0;
       text-decoration: none;
       color: var(--ink);
-      font-weight: 700;
-      font-size: 1.1rem;
+      font-weight: 800;
+      font-size: 1.12rem;
     }
     .brand-badge {
       background: var(--accent);
       color: var(--accent-ink);
-      padding: 6px 10px;
+      padding: 8px 10px;
       border-radius: 6px;
       font-size: 0.85rem;
       letter-spacing: 0.04em;
+      font-weight: 800;
     }
     .nav-links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
     }
-    .nav-links a {
+    .nav-link {
       text-decoration: none;
+      color: var(--ink);
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       min-height: 44px;
+      min-width: 44px;
       display: inline-flex;
       align-items: center;
-      padding: 0 8px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    .nav-link:hover {
+      background: var(--bg-muted);
+      border-color: var(--border-control);
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       min-height: 44px;
       min-width: 44px;
       padding: 10px 18px;
       border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
       font-weight: 700;
       text-decoration: none;
       border: 1px solid var(--accent);
       cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
     }
     .btn-primary {
       background: var(--accent);
       color: var(--accent-ink);
     }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
     .btn-secondary {
       background: var(--surface);
-      color: var(--accent);
+      color: var(--ink);
+      border-color: var(--border-control);
     }
-    main { padding: 36px 0 64px; }
+    .btn-secondary:hover {
+      background: var(--bg-muted);
+    }
+    main { padding: 32px 0 64px; }
     .hero {
-      padding: 20px 0 32px;
+      padding: 18px 0 30px;
       border-bottom: 1px solid var(--border);
     }
     h1 {
       margin: 0 0 12px;
-      font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+      font-size: clamp(1.75rem, 3.3vw, 2.45rem);
       line-height: 1.18;
       letter-spacing: -0.02em;
+      color: var(--ink);
     }
-    .hero p {
+    .hero-copy {
       margin: 0 0 20px;
-      max-width: 740px;
+      max-width: 780px;
       color: var(--muted);
-      font-size: 1.05rem;
+      font-size: 1.04rem;
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
     }
-    .section { margin-top: 36px; }
-    h2 { margin: 0 0 12px; font-size: 1.4rem; }
+    .section { margin-top: 38px; }
+    h2 { margin: 0 0 10px; font-size: 1.38rem; line-height: 1.25; color: var(--ink); }
+    h3 { margin: 0 0 8px; font-size: 1.08rem; line-height: 1.32; color: var(--ink); }
+    .section-lead {
+      margin: 0 0 16px;
+      color: var(--muted);
+      max-width: 780px;
+      font-size: 0.96rem;
+    }
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
+    }
+    .scanner-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .mcp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 16px;
+      align-items: start;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 20px;
+      min-width: 0;
     }
-    .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
-    .card p { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 0.94rem; }
     .price {
       font-size: 1.7rem;
       font-weight: 800;
@@ -141,16 +224,26 @@
     ul { margin: 0 0 16px; padding-left: 18px; color: var(--muted); font-size: 0.92rem; }
     li { margin-bottom: 6px; }
     pre {
-      background: var(--surface);
+      background: var(--bg-muted);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 14px;
+      margin: 0 0 12px;
       overflow-x: auto;
-      font-size: 0.86rem;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
     }
     .kpi-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 12px;
       margin-top: 12px;
     }
@@ -164,18 +257,200 @@
       display: block;
       font-size: 1.45rem;
       color: var(--accent);
+      line-height: 1.2;
     }
     .kpi span { font-size: 0.85rem; color: var(--muted); }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    input[type="text"],
+    input[type="url"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border-control);
+      border-radius: 6px;
+    }
+    textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      resize: vertical;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .status-banner {
+      padding: 12px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-muted);
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+    .status-banner.status-success {
+      background: var(--soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .status-banner.status-warn {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+      font-weight: 600;
+    }
+    .status-banner.status-error {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      color: var(--crimson);
+      font-weight: 600;
+    }
+    .audit-results-panel {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border-control);
+      background: var(--bg-muted);
+      color: var(--ink);
+    }
+    .badge-critical {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+    .badge-serious,
+    .badge-moderate {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .badge-pass {
+      background: var(--soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .findings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .finding-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: #FAFBFA;
+    }
+    .finding-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .clause-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .swatch-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #FAFBFA;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .swatch-chip {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      border: 1px solid var(--border-control);
+      flex: 0 0 38px;
+    }
+    .swatch-meta strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    .swatch-meta span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .sr-status {
+      min-height: 22px;
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
       padding: 24px 0;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+    }
+    footer p { margin: 0; }
+    @media (max-width: 860px) {
+      .scanner-grid,
+      .order-grid,
+      .mcp-grid,
+      .field-row,
+      .swatch-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <header>
     <div class="container nav-bar">
       <a href="./" class="brand">
@@ -183,65 +458,169 @@
         <span>A11yForge</span>
       </a>
       <nav aria-label="Primary navigation" class="nav-links">
-        <a href="#benchmark">24-Site Benchmark</a>
-        <a href="#mcp">MCP Server</a>
-        <a href="#pricing">Pricing</a>
+        <a href="#live-scanner" class="nav-link">Live Scanner</a>
+        <a href="#benchmark" class="nav-link">24-Site Benchmark</a>
+        <a href="#mcp" class="nav-link">MCP &amp; CLI</a>
+        <a href="#order-builder" class="nav-link">Pricing &amp; Order</a>
         <a href="https://github.com/Jhon-anti/a11yforge" class="btn btn-secondary">GitHub Repo</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" tabindex="-1" class="container">
     <section class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Zero-API-Cost EN 301 549 (EAA) &amp; WCAG 2.2 AA Audits with Real Code Patches</h1>
-      <p>
-        Built by Jhon for indie devs, Shopify stores, and European digital agencies. Run real headless Chromium + axe-core audits,
+      <p class="hero-copy">
+        Built by Jhon for indie devs, Shopify stores, and European digital agencies. Run real Chromium + axe-core audits,
         catch WCAG 2.2 SC 2.5.8 target size and SC 2.4.11 focus-obscured bugs, and generate deterministic HTML/CSS fixes plus
-        Directive (EU) 2019/882 accessibility statements—without monthly SaaS bloat or broken overlay scripts.
+        Directive (EU) 2019/882 accessibility statements&mdash;without monthly SaaS bloat or broken overlay scripts.
       </p>
       <div class="hero-actions">
-        <a href="https://github.com/Jhon-anti/a11yforge" class="btn btn-primary">Inspect Source &amp; CLI</a>
-        <a href="mailto:silvajhonpro1997@gmail.com?subject=Full%20Accessibility%20Fix%20Pack%20(%2499)" class="btn btn-secondary">Request a Site Audit Pack ($99)</a>
+        <a href="#live-scanner" class="btn btn-primary">Try Live Browser Scanner</a>
+        <a href="#order-builder" class="btn btn-secondary">Order Site Audit Pack ($99)</a>
+        <a href="https://github.com/Jhon-anti/a11yforge" class="btn btn-secondary">Inspect Source &amp; CLI</a>
+      </div>
+    </section>
+
+    <section id="live-scanner" class="section" aria-labelledby="scanner-title">
+      <h2 id="scanner-title">Live In-Browser HTML &amp; Component WCAG 2.2 AA Scanner</h2>
+      <p class="section-lead">
+        Test any HTML snippet directly in your browser using sandboxed <code>axe-core</code> plus our custom
+        <strong>WCAG 2.2 SC 2.5.8 (&lt;24&times;24px target size)</strong> bounding-box probe and hue-preserving AA Contrast Hex Solver.
+        Zero data leaves your device.
+      </p>
+
+      <div class="scanner-grid">
+        <div class="card">
+          <h3>HTML / Component Markup Auditor</h3>
+          <div class="field">
+            <label for="html-audit-input">HTML or UI Component Markup</label>
+            <textarea id="html-audit-input" rows="11" spellcheck="false"></textarea>
+          </div>
+
+          <div class="action-row">
+            <button type="button" id="run-browser-audit-btn" class="btn btn-primary">Run Browser Audit</button>
+            <button type="button" id="load-sample-snippet-btn" class="btn btn-secondary">Load Sample Checkout Snippet</button>
+          </div>
+
+          <div id="browser-audit-status" class="status-banner" role="status" aria-live="polite" aria-atomic="true">
+            Sample flawed checkout markup loaded. Click "Run Browser Audit" to run axe-core + WCAG 2.2 SC 2.5.8 target sizing.
+          </div>
+
+          <div id="browser-audit-results" class="audit-results-panel" hidden>
+            <div class="kpi-row">
+              <div class="kpi"><strong id="scan-score-value">-- / 100</strong><span>WCAG 2.2 AA Score</span></div>
+              <div class="kpi"><strong id="scan-risk-value">--</strong><span>EAA Risk Tier</span></div>
+              <div class="kpi"><strong id="scan-violations-count">0</strong><span>Rule Violations</span></div>
+              <div class="kpi"><strong id="scan-targets-count">0</strong><span>SC 2.5.8 (&lt;24px) Targets</span></div>
+              <div class="kpi"><strong id="scan-passes-count">0</strong><span>Checks Passed</span></div>
+            </div>
+            <div id="browser-audit-findings" class="findings-list"></div>
+          </div>
+        </div>
+
+        <aside id="contrast-solver" class="card" aria-labelledby="contrast-solver-title">
+          <h3 id="contrast-solver-title">WCAG AA Contrast Hex Solver</h3>
+          <p>
+            Calculate exact relative luminance contrast and compute the nearest hue-preserving WCAG compliant foreground hex color.
+          </p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fg-hex-input">Foreground Hex</label>
+              <input id="fg-hex-input" type="text" value="#8C9491" maxlength="7" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="bg-hex-input">Background Hex</label>
+              <input id="bg-hex-input" type="text" value="#FFFFFF" maxlength="7" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="contrast-target-select">Target WCAG Ratio</label>
+            <select id="contrast-target-select">
+              <option value="4.5">4.5:1 &mdash; WCAG 2.2 AA Normal Text</option>
+              <option value="3.0">3.0:1 &mdash; WCAG 2.2 AA Large Text / UI</option>
+              <option value="7.0">7.0:1 &mdash; WCAG 2.2 AAA Enhanced Text</option>
+            </select>
+          </div>
+
+          <div class="action-row">
+            <button type="button" id="solve-contrast-btn" class="btn btn-primary">Solve Contrast</button>
+            <button type="button" id="copy-solved-hex-btn" class="btn btn-secondary">Copy Compliant CSS</button>
+          </div>
+
+          <div id="contrast-status" class="status-banner" role="status" aria-live="polite" aria-atomic="true">
+            Computing contrast ratio...
+          </div>
+
+          <div class="swatch-grid">
+            <div class="swatch-card">
+              <div id="swatch-orig-chip" class="swatch-chip" aria-hidden="true"></div>
+              <div class="swatch-meta">
+                <strong id="swatch-orig-hex">#8C9491</strong>
+                <span id="swatch-orig-ratio">Original ratio: --</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div id="swatch-fixed-chip" class="swatch-chip" aria-hidden="true"></div>
+              <div class="swatch-meta">
+                <strong id="swatch-fixed-hex">#676F6C</strong>
+                <span id="swatch-fixed-ratio">Compliant ratio: --</span>
+              </div>
+            </div>
+          </div>
+
+          <pre><code id="contrast-css-output">color: #676F6C; /* background: #FFFFFF */</code></pre>
+          <div id="contrast-copy-status" class="sr-status" role="status" aria-live="polite"></div>
+        </aside>
       </div>
     </section>
 
     <section id="benchmark" class="section" aria-labelledby="bench-title">
       <h2 id="bench-title">What Happened When We Scanned 24 Live Storefronts &amp; Agencies</h2>
-      <p style="color: var(--muted); max-width: 760px;">
+      <p class="section-lead">
         Across 14 e-commerce storefronts and 10 boutique digital agencies in the EU, UK, US, and Canada, automated checks showed how common mechanical WCAG 2.2 AA regressions remain in production:
       </p>
       <div class="kpi-row">
-        <div class="kpi"><strong>55.5 / 100</strong><span>Median compliance score (range 0–84)</span></div>
-        <div class="kpi"><strong>95.8%</strong><span>Failed WCAG 2.2 SC 2.5.8 (24×24px targets)</span></div>
+        <div class="kpi"><strong>55.5 / 100</strong><span>Median compliance score (range 0&ndash;84)</span></div>
+        <div class="kpi"><strong>95.8%</strong><span>Failed WCAG 2.2 SC 2.5.8 (24&times;24px targets)</span></div>
         <div class="kpi"><strong>50.0%</strong><span>Failed color contrast (227 DOM nodes)</span></div>
         <div class="kpi"><strong>33.3%</strong><span>Sticky headers hiding :focus-visible</span></div>
       </div>
     </section>
 
     <section id="mcp" class="section" aria-labelledby="mcp-title">
-      <h2 id="mcp-title">Use A11yForge Inside Cursor, Claude Code, or Antigravity (MCP)</h2>
-      <div class="grid-3">
+      <h2 id="mcp-title">Run A11yForge Inside Cursor, Claude Code, Antigravity or CLI (1-Command npx)</h2>
+      <p class="section-lead">
+        Runs locally with Node.js &ge;20 and Chrome/Chromium&mdash;zero external LLM API calls or client source leaving your machine.
+      </p>
+      <div class="mcp-grid">
         <div class="card">
           <h3>4 Deterministic MCP Tools</h3>
           <ul>
-            <li><code>audit_url</code> — Live Chromium + WCAG 2.2 scan with SSRF guard</li>
-            <li><code>audit_html</code> — Inspect components before shipping</li>
-            <li><code>fix_color_contrast</code> — Exact hue-preserving AA/AAA hex solver</li>
-            <li><code>generate_eaa_statement</code> — Directive (EU) 2019/882 + VPAT 2.5</li>
+            <li><code>audit_url</code> &mdash; Live Chromium + WCAG 2.2 scan with SSRF guard</li>
+            <li><code>audit_html</code> &mdash; Inspect components before shipping</li>
+            <li><code>fix_color_contrast</code> &mdash; Exact hue-preserving AA/AAA hex solver</li>
+            <li><code>generate_eaa_statement</code> &mdash; Directive (EU) 2019/882 + VPAT 2.5</li>
           </ul>
-          <a href="https://glama.ai/mcp/servers/Jhon-anti/a11yforge">View Glama MCP Listing</a>
+          <a href="https://glama.ai/mcp/servers/Jhon-anti/a11yforge" class="btn btn-secondary">View Glama MCP Listing</a>
         </div>
-        <div class="card" style="grid-column: span 2;">
-          <h3>mcp_config.json</h3>
-          <pre><code>{
+        <div class="card">
+          <h3><code>mcp_config.json</code> &amp; Instant CLI</h3>
+          <pre><code id="mcp-config-snippet">{
   "mcpServers": {
     "a11yforge": {
       "command": "npx",
-      "args": ["-y", "a11yforge-mcp"]
+      "args": ["-y", "--package=github:Jhon-anti/a11yforge", "a11yforge-mcp"]
     }
   }
 }</code></pre>
-          <p>Runs locally with Node.js &ge;20 and Chrome/Chromium—no external LLM API calls or client code leaving your machine.</p>
+          <pre><code>npx -y --package=github:Jhon-anti/a11yforge a11yforge scan https://example.com --out report.html</code></pre>
+          <div class="action-row">
+            <button type="button" id="copy-mcp-snippet-btn" class="btn btn-secondary">Copy MCP Config JSON</button>
+          </div>
+          <div id="mcp-snippet-status" class="sr-status" role="status" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -258,7 +637,7 @@
             <li>Deterministic before/after HTML &amp; CSS patches</li>
             <li>Zero recurring fees or per-report charges</li>
           </ul>
-          <a href="mailto:silvajhonpro1997@gmail.com?subject=A11yForge%20Pro%20Studio%20License%20(%2449)" class="btn btn-secondary">Get Pro Studio ($49)</a>
+          <button type="button" class="btn btn-secondary select-pkg-btn" data-pkg="pro_49">Select Pro Studio ($49)</button>
         </article>
         <article class="card">
           <h3>Done-For-You Site Fix Pack</h3>
@@ -269,7 +648,7 @@
             <li>Directive (EU) 2019/882 Legal Accessibility Statement</li>
             <li>Delivered within 2 hours</li>
           </ul>
-          <a href="mailto:silvajhonpro1997@gmail.com?subject=Full%20Accessibility%20Fix%20Pack%20(%2499)" class="btn btn-primary">Order Site Fix Pack ($99)</a>
+          <button type="button" class="btn btn-primary select-pkg-btn" data-pkg="dfy_99">Select Site Fix Pack ($99)</button>
         </article>
         <article class="card">
           <h3>Agency Team Pack</h3>
@@ -280,18 +659,713 @@
             <li>CI/CD regression gates + MCP IDE server</li>
             <li>$12.90/seat one-time</li>
           </ul>
-          <a href="mailto:silvajhonpro1997@gmail.com?subject=A11yForge%20Agency%20Team%20Pack%20(%24129)" class="btn btn-secondary">Get Agency Pack ($129)</a>
+          <button type="button" class="btn btn-secondary select-pkg-btn" data-pkg="agency_129">Select Agency Pack ($129)</button>
         </article>
+      </div>
+    </section>
+
+    <section id="order-builder" class="section" aria-labelledby="order-builder-title">
+      <h2 id="order-builder-title">Order / Request Full Site Audit Builder</h2>
+      <p class="section-lead">
+        Configure your package and preferred payment rail below to generate an instant direct email order or copy a structured request for Gmail, Outlook Web, or corporate procurement.
+      </p>
+
+      <div class="order-grid">
+        <form id="order-builder-form" class="card" novalidate>
+          <h3>1. Configure Your Order</h3>
+          <div class="field">
+            <label for="order-package">Select Package</label>
+            <select id="order-package">
+              <option value="dfy_99">$99 Full Site Fix Pack (Audit + Patches + EAA Legal Statement)</option>
+              <option value="pro_49">$49 Founder Pro CLI + MCP (Unlimited Lifetime License)</option>
+              <option value="agency_129">$129 10-Seat Agency Pack (White-Label Studio License)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="order-url">Website or Agency Studio URL</label>
+            <input id="order-url" type="url" placeholder="https://yourstore.com" autocomplete="url" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="order-email">Your Contact Email</label>
+              <input id="order-email" type="email" placeholder="founder@company.com" autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="order-payment">Preferred Payment Method</label>
+              <select id="order-payment">
+                <option value="Card / Polar">Card / Polar</option>
+                <option value="Wise SEPA/ACH">Wise SEPA/ACH</option>
+                <option value="Payoneer">Payoneer</option>
+                <option value="PayPal">PayPal</option>
+                <option value="USDT TRC-20">USDT TRC-20</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="order-notes">Optional Scope / Invoice Notes</label>
+            <input id="order-notes" type="text" placeholder="e.g., Shopify EU checkout, VAT invoice entity, priority pages" />
+          </div>
+        </form>
+
+        <div class="card">
+          <h3>2. Send or Copy Order Request</h3>
+          <p>
+            Recipient: <strong>silvajhonpro1997@gmail.com</strong> &middot; Fulfillment within 2 hours for DFY packs and instant key issuance upon confirmation.
+          </p>
+          <pre><code id="order-preview-text"></code></pre>
+          <div class="action-row">
+            <a id="order-mailto-link" href="mailto:silvajhonpro1997@gmail.com" class="btn btn-primary">Open Email Order to Jhon</a>
+            <button type="button" id="copy-order-btn" class="btn btn-secondary">Copy Structured Order Request</button>
+          </div>
+          <div id="order-copy-status" class="sr-status" role="status" aria-live="polite"></div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      Built by Jhon &middot; Contact: <a href="mailto:silvajhonpro1997@gmail.com">silvajhonpro1997@gmail.com</a> &middot;
-      <a href="https://github.com/Jhon-anti/a11yforge">GitHub</a> &middot;
-      <a href="https://github.com/Jhon-anti/a11yforge/releases">Releases</a>
+      <p>
+        Built by Jhon &middot; Contact: <a href="mailto:silvajhonpro1997@gmail.com">silvajhonpro1997@gmail.com</a> &middot;
+        <a href="https://github.com/Jhon-anti/a11yforge">GitHub</a> &middot;
+        <a href="https://github.com/Jhon-anti/a11yforge/releases">Releases</a>
+      </p>
     </div>
   </footer>
+
+  <script src="./axe.min.js"></script>
+  <script>
+  'use strict';
+  (function () {
+    const CONTACT_EMAIL = 'silvajhonpro1997@gmail.com';
+    const SAMPLE_CHECKOUT_HTML = `<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Nordic Checkout Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #ffffff; color: #101815; margin: 16px; }
+    .hint { color: #8C9491; background: #ffffff; font-size: 14px; }
+    .qty-btn { width: 18px; height: 18px; padding: 0; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 11px; }
+    .pay-btn { background: #0A6847; color: #ffffff; border: 0; padding: 12px 18px; outline: none; }
+  </style>
+</head>
+<body>
+  <div class="checkout-shell">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="48" height="48">
+    <p class="hint">EU VAT is calculated after shipping country selection.</p>
+    <div>
+      <span>Qty: 1</span>
+      <button type="button" class="qty-btn" aria-label="Decrease quantity">-</button>
+    </div>
+    <form>
+      <input type="email" placeholder="Billing email">
+      <select name="country">
+        <option value="DE">Germany</option>
+        <option value="FR">France</option>
+      </select>
+      <button type="submit" class="pay-btn">Complete Order</button>
+    </form>
+  </div>
+</body>
+</html>`;
+
+    const CLAUSE_MAP = {
+      'image-alt': { clause: '9.1.1.1', fix: 'Add descriptive alt="..." attribute (or alt="" if purely decorative).' },
+      'color-contrast': { clause: '9.1.4.3', fix: 'Darken/adjust text or background color to meet >= 4.5:1 (3.0:1 large).' },
+      'meta-viewport': { clause: '9.1.4.4', fix: 'Remove user-scalable=no and maximum-scale=1 from <meta name="viewport">.' },
+      'label': { clause: '9.3.3.2', fix: 'Associate an explicit <label for="..."> with every form input.' },
+      'select-name': { clause: '9.4.1.2', fix: 'Pair <select> with an explicit <label for="..."> or aria-label.' },
+      'button-name': { clause: '9.4.1.2', fix: 'Provide visible text or aria-label on every button.' },
+      'link-name': { clause: '9.2.4.4', fix: 'Ensure every link exposes descriptive text or aria-label.' },
+      'html-has-lang': { clause: '9.3.1.1', fix: 'Add a valid BCP-47 lang attribute such as <html lang="en">.' },
+      'document-title': { clause: '9.2.4.2', fix: 'Add a descriptive <title> element inside <head>.' },
+      'landmark-one-main': { clause: '9.1.3.1', fix: 'Wrap primary content inside a single <main> landmark.' },
+      'page-has-heading-one': { clause: '9.1.3.1', fix: 'Include a single top-level <h1> heading for the main topic.' },
+      'region': { clause: '9.1.3.1', fix: 'Place all visible content within <header>, <main>, <footer>, or labeled <section>.' },
+      'target-size': { clause: '9.2.5.8', fix: 'Enforce min-width: 24px; min-height: 24px (44x44px recommended).' },
+      'target-size-minimum': { clause: '9.2.5.8', fix: 'Increase interactive target box to >= 24x24 CSS px (44x44px recommended).' }
+    };
+
+    const htmlAuditInput = document.getElementById('html-audit-input');
+    const runAuditBtn = document.getElementById('run-browser-audit-btn');
+    const loadSampleBtn = document.getElementById('load-sample-snippet-btn');
+    const auditStatusEl = document.getElementById('browser-audit-status');
+    const auditResultsPanel = document.getElementById('browser-audit-results');
+    const scanScoreValue = document.getElementById('scan-score-value');
+    const scanRiskValue = document.getElementById('scan-risk-value');
+    const scanViolationsCount = document.getElementById('scan-violations-count');
+    const scanTargetsCount = document.getElementById('scan-targets-count');
+    const scanPassesCount = document.getElementById('scan-passes-count');
+    const findingsContainer = document.getElementById('browser-audit-findings');
+
+    htmlAuditInput.value = SAMPLE_CHECKOUT_HTML;
+
+    function setBanner(el, msg, variant) {
+      el.textContent = msg;
+      el.className = 'status-banner';
+      if (variant === 'success') el.classList.add('status-success');
+      else if (variant === 'warn') el.classList.add('status-warn');
+      else if (variant === 'error') el.classList.add('status-error');
+    }
+
+    function inferClause(ruleId, tags) {
+      if (CLAUSE_MAP[ruleId]) return CLAUSE_MAP[ruleId].clause;
+      if (Array.isArray(tags)) {
+        for (let i = 0; i < tags.length; i++) {
+          const m = /^wcag(\d)(\d)(\d+)$/.exec(String(tags[i]).toLowerCase());
+          if (m) return '9.' + m[1] + '.' + m[2] + '.' + m[3];
+        }
+      }
+      return '9.4.1.2';
+    }
+
+    function computeScore(violations) {
+      let score = 100;
+      for (const v of violations) {
+        const impact = String(v.impact || 'moderate').toLowerCase();
+        const nodesCount = Array.isArray(v.nodes) && v.nodes.length > 0 ? v.nodes.length : 1;
+        const extra = Math.min(5, Math.max(0, nodesCount - 1));
+        if (impact === 'critical') score -= 12 + extra * 2;
+        else if (impact === 'serious') score -= 8 + extra * 1;
+        else if (impact === 'moderate') score -= 4;
+        else score -= 2;
+      }
+      return Math.max(0, Math.min(100, Math.round(score)));
+    }
+
+    function getRiskTier(score) {
+      if (score < 55) return 'CRITICAL';
+      if (score < 75) return 'HIGH';
+      if (score < 90) return 'MODERATE';
+      return 'LOW';
+    }
+
+    function sanitizeMarkupForIframe(rawHtml, axeScriptHref) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(rawHtml, 'text/html');
+      doc.querySelectorAll('script, noscript, iframe, frame, object, embed, applet, base, meta[http-equiv]').forEach((el) => el.remove());
+      doc.querySelectorAll('*').forEach((el) => {
+        for (const attr of Array.from(el.attributes)) {
+          const name = attr.name.toLowerCase();
+          const val = String(attr.value || '').trim().toLowerCase();
+          if (name.startsWith('on')) {
+            el.removeAttribute(attr.name);
+          } else if (
+            (name === 'href' || name === 'src' || name === 'xlink:href' || name === 'action' || name === 'formaction' || name === 'data' || name === 'poster') &&
+            (val.startsWith('javascript:') || val.startsWith('vbscript:') || val.startsWith('data:text/html'))
+          ) {
+            el.removeAttribute(attr.name);
+          }
+        }
+      });
+      const axeScript = doc.createElement('script');
+      axeScript.src = axeScriptHref;
+      (doc.head || doc.documentElement).appendChild(axeScript);
+      return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+    }
+
+    function measureTargetSizes(doc, win) {
+      const selector = 'button, input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]), select, [role="button"], a[href]';
+      const candidates = Array.from(doc.querySelectorAll(selector));
+      const buildSel = (el) => {
+        if (el.id) return '#' + el.id;
+        let s = el.tagName.toLowerCase();
+        if (el.classList && el.classList.length > 0) {
+          s += '.' + Array.from(el.classList).slice(0, 2).join('.');
+        }
+        return s;
+      };
+
+      const visible = [];
+      for (const el of candidates) {
+        const cs = win.getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) continue;
+        const isInlineTextLink = el.tagName === 'A' && cs.display === 'inline' && Boolean(el.closest('p, li, td, span, small, label'));
+        if (isInlineTextLink) continue;
+        visible.push({ el, cs, rect, cx: rect.left + rect.width / 2, cy: rect.top + rect.height / 2 });
+      }
+
+      const smallTargets = [];
+      for (let i = 0; i < visible.length; i++) {
+        const item = visible[i];
+        const w = item.rect.width;
+        const h = item.rect.height;
+        if (w >= 24 && h >= 24) continue;
+
+        let minDist = Infinity;
+        for (let j = 0; j < visible.length; j++) {
+          if (i === j) continue;
+          const other = visible[j];
+          const d = Math.hypot(item.cx - other.cx, item.cy - other.cy);
+          if (d < minDist) minDist = d;
+        }
+        const isStandalone = item.cs.display !== 'inline' || item.el.tagName !== 'A';
+        if (isStandalone || minDist < 24) {
+          smallTargets.push({
+            selector: buildSel(item.el),
+            width: Math.round(w * 10) / 10,
+            height: Math.round(h * 10) / 10,
+            html: item.el.outerHTML.slice(0, 140)
+          });
+        }
+      }
+      return { inspected: visible.length, smallTargets };
+    }
+
+    function renderAuditResults(violations, smallTargets, passesCount) {
+      const merged = violations.slice();
+      const hasAxeTargetSize = merged.some((v) => v.id === 'target-size' || v.id === 'target-size-minimum');
+      if (smallTargets.length > 0 && !hasAxeTargetSize) {
+        merged.push({
+          id: 'target-size-minimum',
+          impact: 'serious',
+          tags: ['wcag2aa', 'wcag22aa', 'wcag258'],
+          help: 'Interactive targets must be at least 24x24 CSS pixels (WCAG 2.2 SC 2.5.8)',
+          nodes: smallTargets.map((t) => ({
+            target: [t.selector],
+            failureSummary: 'Measured ' + t.width + 'x' + t.height + 'px (< 24x24px minimum).'
+          }))
+        });
+      }
+
+      const score = computeScore(merged);
+      const risk = getRiskTier(score);
+
+      auditResultsPanel.hidden = false;
+      scanScoreValue.textContent = score + ' / 100';
+      scanRiskValue.textContent = risk;
+      scanViolationsCount.textContent = String(merged.length);
+      scanTargetsCount.textContent = String(smallTargets.length);
+      scanPassesCount.textContent = String(passesCount);
+
+      findingsContainer.innerHTML = '';
+
+      if (smallTargets.length > 0) {
+        const probeCard = document.createElement('article');
+        probeCard.className = 'finding-item';
+        const meta = document.createElement('div');
+        meta.className = 'finding-meta';
+        const badge = document.createElement('span');
+        badge.className = 'badge badge-serious';
+        badge.textContent = 'WCAG 2.2 SC 2.5.8 PROBE';
+        const clause = document.createElement('span');
+        clause.className = 'clause-tag';
+        clause.textContent = 'EN 301 549 9.2.5.8';
+        meta.appendChild(badge);
+        meta.appendChild(clause);
+
+        const h = document.createElement('h3');
+        h.textContent = smallTargets.length + ' interactive control(s) measured under 24x24 CSS px';
+        const p = document.createElement('p');
+        p.textContent = smallTargets
+          .map((t) => t.selector + ' (' + t.width + 'x' + t.height + 'px)')
+          .join(' | ');
+        const fix = document.createElement('p');
+        fix.textContent = 'Fix: Add min-width: 44px; min-height: 44px; (WCAG 2.2 AA minimum 24x24px).';
+
+        probeCard.appendChild(meta);
+        probeCard.appendChild(h);
+        probeCard.appendChild(p);
+        probeCard.appendChild(fix);
+        findingsContainer.appendChild(probeCard);
+      }
+
+      if (merged.length === 0) {
+        const clean = document.createElement('div');
+        clean.className = 'status-banner status-success';
+        clean.textContent = '100/100 — Zero automated WCAG 2.2 AA violations or sub-24px targets detected.';
+        findingsContainer.appendChild(clean);
+      } else {
+        merged.forEach((v, idx) => {
+          const item = document.createElement('article');
+          item.className = 'finding-item';
+
+          const meta = document.createElement('div');
+          meta.className = 'finding-meta';
+
+          const impact = String(v.impact || 'moderate').toLowerCase();
+          const badge = document.createElement('span');
+          badge.className = 'badge ' + (impact === 'critical' ? 'badge-critical' : 'badge-serious');
+          badge.textContent = impact.toUpperCase();
+
+          const clause = document.createElement('span');
+          clause.className = 'clause-tag';
+          clause.textContent = 'EN 301 549 ' + inferClause(v.id, v.tags);
+
+          const ruleCode = document.createElement('code');
+          ruleCode.textContent = v.id;
+
+          meta.appendChild(badge);
+          meta.appendChild(clause);
+          meta.appendChild(ruleCode);
+
+          const title = document.createElement('h3');
+          title.textContent = (idx + 1) + '. ' + (v.help || v.id);
+
+          const primaryNode = Array.isArray(v.nodes) && v.nodes[0] ? v.nodes[0] : {};
+          const selectorText = Array.isArray(primaryNode.target) && primaryNode.target[0]
+            ? String(primaryNode.target[0])
+            : 'document';
+
+          const detail = document.createElement('p');
+          detail.textContent = 'Selector: ' + selectorText + ' (' + ((v.nodes && v.nodes.length) || 1) + ' node(s))';
+
+          const fixHint = document.createElement('p');
+          fixHint.textContent = 'Remediation: ' + ((CLAUSE_MAP[v.id] && CLAUSE_MAP[v.id].fix) || v.description || 'Apply WCAG 2.2 AA semantic fix.');
+
+          item.appendChild(meta);
+          item.appendChild(title);
+          item.appendChild(detail);
+          item.appendChild(fixHint);
+          findingsContainer.appendChild(item);
+        });
+      }
+
+      setBanner(
+        auditStatusEl,
+        'Audit complete: ' + score + '/100 (' + risk + ' risk) — ' + merged.length + ' rule violation(s), ' + smallTargets.length + ' sub-24px control(s).',
+        merged.length === 0 ? 'success' : 'warn'
+      );
+    }
+
+    async function runBrowserAudit() {
+      const rawHtml = htmlAuditInput.value;
+      if (!rawHtml || !rawHtml.trim()) {
+        setBanner(auditStatusEl, 'Please paste HTML markup or click "Load Sample Checkout Snippet".', 'error');
+        htmlAuditInput.focus();
+        return;
+      }
+
+      runAuditBtn.disabled = true;
+      setBanner(auditStatusEl, 'Rendering sanitized HTML in sandboxed iframe and running axe-core + SC 2.5.8 probe...', '');
+
+      let iframe = null;
+      try {
+        const axeHref = new URL('./axe.min.js', window.location.href).href;
+        const safeSrcdoc = sanitizeMarkupForIframe(rawHtml, axeHref);
+
+        iframe = document.createElement('iframe');
+        iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+        iframe.setAttribute('title', 'Sandboxed accessibility audit harness');
+        iframe.setAttribute('aria-hidden', 'true');
+        iframe.setAttribute('tabindex', '-1');
+        iframe.setAttribute('inert', '');
+        iframe.style.cssText = 'position:fixed;left:-12000px;top:0;width:1024px;height:768px;border:0;pointer-events:none;';
+        iframe.srcdoc = safeSrcdoc;
+
+        document.body.appendChild(iframe);
+        await new Promise((resolve, reject) => {
+          const timer = setTimeout(() => reject(new Error('Sandbox frame load timed out.')), 8000);
+          iframe.addEventListener('load', () => {
+            clearTimeout(timer);
+            resolve();
+          }, { once: true });
+        });
+
+        const win = iframe.contentWindow;
+        const doc = iframe.contentDocument;
+        if (!win || !doc || !win.axe || typeof win.axe.run !== 'function') {
+          throw new Error('Local axe.min.js engine could not load inside the sandbox frame.');
+        }
+
+        const axeRes = await win.axe.run(doc, {
+          runOnly: {
+            type: 'tag',
+            values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']
+          }
+        });
+        const targetStats = measureTargetSizes(doc, win);
+        const passesCount = Array.isArray(axeRes.passes) ? axeRes.passes.length : 0;
+        renderAuditResults(axeRes.violations || [], targetStats.smallTargets, passesCount);
+      } catch (err) {
+        setBanner(auditStatusEl, 'Audit error: ' + (err && err.message ? err.message : String(err)), 'error');
+      } finally {
+        if (iframe && iframe.parentNode) {
+          iframe.remove();
+        }
+        runAuditBtn.disabled = false;
+      }
+    }
+
+    runAuditBtn.addEventListener('click', runBrowserAudit);
+    loadSampleBtn.addEventListener('click', () => {
+      htmlAuditInput.value = SAMPLE_CHECKOUT_HTML;
+      setBanner(auditStatusEl, 'Sample flawed checkout HTML loaded. Click "Run Browser Audit" to inspect violations.', '');
+    });
+
+    // --- WCAG AA Contrast Hex Solver ---
+    const fgInput = document.getElementById('fg-hex-input');
+    const bgInput = document.getElementById('bg-hex-input');
+    const ratioSelect = document.getElementById('contrast-target-select');
+    const solveBtn = document.getElementById('solve-contrast-btn');
+    const copyHexBtn = document.getElementById('copy-solved-hex-btn');
+    const contrastStatus = document.getElementById('contrast-status');
+    const origChip = document.getElementById('swatch-orig-chip');
+    const origHexEl = document.getElementById('swatch-orig-hex');
+    const origRatioEl = document.getElementById('swatch-orig-ratio');
+    const fixedChip = document.getElementById('swatch-fixed-chip');
+    const fixedHexEl = document.getElementById('swatch-fixed-hex');
+    const fixedRatioEl = document.getElementById('swatch-fixed-ratio');
+    const contrastCssOut = document.getElementById('contrast-css-output');
+    const contrastCopyStatus = document.getElementById('contrast-copy-status');
+
+    function clampByte(n) { return Math.max(0, Math.min(255, Math.round(n))); }
+    function byteToHex(n) { return clampByte(n).toString(16).padStart(2, '0').toUpperCase(); }
+    function rgbToHex(r, g, b) { return '#' + byteToHex(r) + byteToHex(g) + byteToHex(b); }
+    function parseHex(str) {
+      const raw = String(str || '').trim();
+      const s = /^#?([0-9a-f]{3})$/i.exec(raw);
+      if (s) {
+        const c = s[1];
+        return ('#' + c[0] + c[0] + c[1] + c[1] + c[2] + c[2]).toUpperCase();
+      }
+      const l = /^#?([0-9a-f]{6})$/i.exec(raw);
+      return l ? ('#' + l[1]).toUpperCase() : null;
+    }
+    function hexToRgb(hex) {
+      const c = hex.slice(1);
+      return { r: parseInt(c.slice(0, 2), 16), g: parseInt(c.slice(2, 4), 16), b: parseInt(c.slice(4, 6), 16) };
+    }
+    function chanLum(v) {
+      const c = v / 255;
+      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    }
+    function relLum(hex) {
+      const rgb = hexToRgb(hex);
+      return 0.2126 * chanLum(rgb.r) + 0.7152 * chanLum(rgb.g) + 0.0722 * chanLum(rgb.b);
+    }
+    function calcRatio(h1, h2) {
+      const l1 = relLum(h1);
+      const l2 = relLum(h2);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+    function rgbToHsl(r, g, b) {
+      const rn = r / 255, gn = g / 255, bn = b / 255;
+      const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+      const l = (max + min) / 2;
+      let h = 0, s = 0;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === rn) h = (gn - bn) / d + (gn < bn ? 6 : 0);
+        else if (max === gn) h = (bn - rn) / d + 2;
+        else h = (rn - gn) / d + 4;
+        h /= 6;
+      }
+      return { h, s, l };
+    }
+    function hueToRgb(p, q, t) {
+      let tt = t;
+      if (tt < 0) tt += 1;
+      if (tt > 1) tt -= 1;
+      if (tt < 1 / 6) return p + (q - p) * 6 * tt;
+      if (tt < 1 / 2) return q;
+      if (tt < 2 / 3) return p + (q - p) * (2 / 3 - tt) * 6;
+      return p;
+    }
+    function hslToHex(h, s, l) {
+      const lc = Math.max(0, Math.min(1, l));
+      const sc = Math.max(0, Math.min(1, s));
+      if (sc === 0) {
+        const v = clampByte(lc * 255);
+        return rgbToHex(v, v, v);
+      }
+      const q = lc < 0.5 ? lc * (1 + sc) : lc + sc - lc * sc;
+      const p = 2 * lc - q;
+      return rgbToHex(
+        clampByte(hueToRgb(p, q, h + 1 / 3) * 255),
+        clampByte(hueToRgb(p, q, h) * 255),
+        clampByte(hueToRgb(p, q, h - 1 / 3) * 255)
+      );
+    }
+    function solveContrastHex(fgRaw, bgRaw, goal) {
+      const fg = parseHex(fgRaw);
+      const bg = parseHex(bgRaw);
+      if (!fg || !bg) return null;
+      const origRatio = calcRatio(fg, bg);
+      if (origRatio >= goal) {
+        return { fg, bg, origRatio, fixed: fg, newRatio: origRatio, changed: false };
+      }
+      const rgb = hexToRgb(fg);
+      const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+      let darkCand = null;
+      if (calcRatio('#000000', bg) >= goal) {
+        let low = 0, high = hsl.l, bestL = 0;
+        for (let i = 0; i < 28; i++) {
+          const mid = (low + high) / 2;
+          if (calcRatio(hslToHex(hsl.h, hsl.s, mid), bg) >= goal) { bestL = mid; low = mid; }
+          else { high = mid; }
+        }
+        let hex = hslToHex(hsl.h, hsl.s, bestL);
+        let guard = 0;
+        while (calcRatio(hex, bg) < goal && bestL > 0 && guard < 50) {
+          bestL = Math.max(0, bestL - 0.005);
+          hex = hslToHex(hsl.h, hsl.s, bestL);
+          guard++;
+        }
+        if (calcRatio(hex, bg) >= goal) {
+          darkCand = { hex, dist: Math.abs(hsl.l - bestL), ratio: calcRatio(hex, bg) };
+        }
+      }
+      let lightCand = null;
+      if (calcRatio('#FFFFFF', bg) >= goal) {
+        let low = hsl.l, high = 1, bestL = 1;
+        for (let i = 0; i < 28; i++) {
+          const mid = (low + high) / 2;
+          if (calcRatio(hslToHex(hsl.h, hsl.s, mid), bg) >= goal) { bestL = mid; high = mid; }
+          else { low = mid; }
+        }
+        let hex = hslToHex(hsl.h, hsl.s, bestL);
+        let guard = 0;
+        while (calcRatio(hex, bg) < goal && bestL < 1 && guard < 50) {
+          bestL = Math.min(1, bestL + 0.005);
+          hex = hslToHex(hsl.h, hsl.s, bestL);
+          guard++;
+        }
+        if (calcRatio(hex, bg) >= goal) {
+          lightCand = { hex, dist: Math.abs(bestL - hsl.l), ratio: calcRatio(hex, bg) };
+        }
+      }
+      let win = null;
+      if (darkCand && lightCand) win = darkCand.dist <= lightCand.dist ? darkCand : lightCand;
+      else win = darkCand || lightCand;
+      if (!win) {
+        const br = calcRatio('#000000', bg);
+        const wr = calcRatio('#FFFFFF', bg);
+        const fb = br >= wr ? '#000000' : '#FFFFFF';
+        return { fg, bg, origRatio, fixed: fb, newRatio: Math.max(br, wr), changed: fb !== fg };
+      }
+      return { fg, bg, origRatio, fixed: win.hex, newRatio: win.ratio, changed: win.hex !== fg };
+    }
+
+    function updateContrastSolver() {
+      const goal = parseFloat(ratioSelect.value) || 4.5;
+      const res = solveContrastHex(fgInput.value, bgInput.value, goal);
+      if (!res) {
+        setBanner(contrastStatus, 'Enter valid 3-digit or 6-digit hex colors (e.g. #8C9491 and #FFFFFF).', 'error');
+        return;
+      }
+      const origR = Math.round(res.origRatio * 100) / 100;
+      const newR = Math.round(res.newRatio * 100) / 100;
+      origChip.style.backgroundColor = res.fg;
+      origHexEl.textContent = res.fg;
+      origRatioEl.textContent = 'Ratio: ' + origR + ':1 ' + (origR >= goal ? '(PASS)' : '(FAIL < ' + goal + ':1)');
+
+      fixedChip.style.backgroundColor = res.fixed;
+      fixedHexEl.textContent = res.fixed;
+      fixedRatioEl.textContent = 'Ratio: ' + newR + ':1 ' + (newR >= goal ? '(PASS)' : '(MAX)');
+
+      contrastCssOut.textContent = 'color: ' + res.fixed + '; background-color: ' + res.bg + '; /* ' + newR + ':1 */';
+
+      if (!res.changed) {
+        setBanner(contrastStatus, 'Compliant (' + origR + ':1 >= ' + goal + ':1). No color adjustment needed.', 'success');
+      } else {
+        setBanner(contrastStatus, 'Adjusted ' + res.fg + ' (' + origR + ':1) to ' + res.fixed + ' (' + newR + ':1) to pass ' + goal + ':1.', 'warn');
+      }
+    }
+
+    solveBtn.addEventListener('click', updateContrastSolver);
+    fgInput.addEventListener('input', updateContrastSolver);
+    bgInput.addEventListener('input', updateContrastSolver);
+    ratioSelect.addEventListener('change', updateContrastSolver);
+    copyHexBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(contrastCssOut.textContent.trim());
+        contrastCopyStatus.textContent = 'Compliant CSS color rule copied to clipboard.';
+      } catch {
+        contrastCopyStatus.textContent = 'Clipboard blocked — copy CSS manually from the box above.';
+      }
+    });
+    updateContrastSolver();
+
+    // --- MCP Copy Button ---
+    const copyMcpBtn = document.getElementById('copy-mcp-snippet-btn');
+    const mcpSnippetEl = document.getElementById('mcp-config-snippet');
+    const mcpStatusEl = document.getElementById('mcp-snippet-status');
+    copyMcpBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(mcpSnippetEl.textContent.trim());
+        mcpStatusEl.textContent = 'MCP JSON configuration copied to clipboard.';
+      } catch {
+        mcpStatusEl.textContent = 'Clipboard blocked — select and copy the JSON snippet above.';
+      }
+    });
+
+    // --- Order / Request Full Site Audit Builder ---
+    const PACKAGES = {
+      dfy_99: { label: '$99 Full Site Fix Pack', price: '$99 one-time', subject: 'A11yForge Order: $99 Full Site Fix Pack' },
+      pro_49: { label: '$49 Founder Pro CLI + MCP', price: '$49 one-time', subject: 'A11yForge Order: $49 Founder Pro CLI + MCP' },
+      agency_129: { label: '$129 10-Seat Agency Pack', price: '$129 one-time', subject: 'A11yForge Order: $129 10-Seat Agency Pack' }
+    };
+    const orderPackageEl = document.getElementById('order-package');
+    const orderUrlEl = document.getElementById('order-url');
+    const orderEmailEl = document.getElementById('order-email');
+    const orderPaymentEl = document.getElementById('order-payment');
+    const orderNotesEl = document.getElementById('order-notes');
+    const orderPreviewEl = document.getElementById('order-preview-text');
+    const orderMailtoEl = document.getElementById('order-mailto-link');
+    const copyOrderBtn = document.getElementById('copy-order-btn');
+    const orderCopyStatusEl = document.getElementById('order-copy-status');
+
+    function updateOrderBuilder() {
+      const pkg = PACKAGES[orderPackageEl.value] || PACKAGES.dfy_99;
+      const siteUrl = orderUrlEl.value.trim() || '(not provided yet)';
+      const contact = orderEmailEl.value.trim() || '(reply to sender address)';
+      const pay = orderPaymentEl.value || 'Card / Polar';
+      const notes = orderNotesEl.value.trim() || 'None';
+
+      const subject = pkg.subject + (orderUrlEl.value.trim() ? ' — ' + orderUrlEl.value.trim() : '');
+      const body = [
+        'Hi Jhon,',
+        '',
+        'I would like to order / request the following A11yForge package:',
+        '- Package: ' + pkg.label + ' (' + pkg.price + ')',
+        '- Website / Studio URL: ' + siteUrl,
+        '- Contact Email: ' + contact,
+        '- Preferred Payment Method: ' + pay,
+        '- Notes: ' + notes,
+        '',
+        'Please send the payment link/invoice details and next steps.'
+      ].join('\n');
+
+      orderPreviewEl.textContent = 'To: ' + CONTACT_EMAIL + '\nSubject: ' + subject + '\n\n' + body;
+      orderMailtoEl.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    }
+
+    [orderPackageEl, orderUrlEl, orderEmailEl, orderPaymentEl, orderNotesEl].forEach((el) => {
+      el.addEventListener('input', updateOrderBuilder);
+      el.addEventListener('change', updateOrderBuilder);
+    });
+
+    document.querySelectorAll('.select-pkg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pkgId = btn.getAttribute('data-pkg');
+        if (pkgId && PACKAGES[pkgId]) {
+          orderPackageEl.value = pkgId;
+          updateOrderBuilder();
+          document.getElementById('order-builder').scrollIntoView({ behavior: 'smooth' });
+          orderUrlEl.focus();
+        }
+      });
+    });
+
+    copyOrderBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(orderPreviewEl.textContent);
+        orderCopyStatusEl.textContent = 'Structured order request copied to clipboard — paste into Gmail or Outlook Web.';
+      } catch {
+        orderCopyStatusEl.textContent = 'Clipboard blocked — select and copy the order request text above.';
+      }
+    });
+
+    updateOrderBuilder();
+  })();
+  </script>
 </body>
 </html>
