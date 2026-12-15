@@ -71,7 +71,24 @@ npm test
 
 ## CLI Usage (`a11yforge`)
 
-You can run via `node bin/a11yforge.js` or install globally (`npm link`) to invoke `a11yforge`:
+### One-Command Execution via GitHub (`npx`)
+
+Run A11yForge directly from GitHub without cloning the repository first (requires **Node.js >= 20** and local Chrome/Chromium):
+
+```bash
+# Inspect CLI help and options
+npx -y --package=github:Jhon-anti/a11yforge a11yforge --help
+
+# Scan any live website and generate a standalone white-label HTML/PDF report
+npx -y --package=github:Jhon-anti/a11yforge a11yforge scan https://example.com --out report.html
+```
+
+> **Note for npm 12+ users:** npm v12+ disables `git:` / `github:` package fetches by default (`EALLOWGIT`). If you hit `EALLOWGIT`, pass `--allow-git=all`:
+> `npx --allow-git=all -y --package=github:Jhon-anti/a11yforge a11yforge scan https://example.com --out report.html`
+
+### Local Repo CLI (`node bin/a11yforge.js` or `npm link`)
+
+You can also run from a local clone via `node bin/a11yforge.js` or install globally (`npm link`) to invoke `a11yforge`:
 
 ### Scan a Live URL or Local HTML File
 ```bash
@@ -140,10 +157,33 @@ A11yForge ships a zero-dependency **Model Context Protocol (MCP)** stdio JSON-RP
 3. `generate_eaa_statement` — Generate Directive (EU) 2019/882 Legal Statement + VPAT 2.5 matrix
 4. `fix_color_contrast` — Calculate nearest hue-preserving WCAG AA/AAA foreground hex color
 
-### `mcp_config.json` (Antigravity / Cursor / Claude Code)
+### One-Command `npx` Launch (Zero Clone Required)
+
+```bash
+npx -y --package=github:Jhon-anti/a11yforge a11yforge-mcp
+```
+
+### `mcp_config.json` (Antigravity / Cursor / Claude Code / Windsurf)
 
 Add to your IDE's `mcp_config.json` (or `.cursor/mcp.json` / Claude Code MCP config):
 
+```json
+{
+  "mcpServers": {
+    "a11yforge": {
+      "command": "npx",
+      "args": ["-y", "--package=github:Jhon-anti/a11yforge", "a11yforge-mcp"],
+      "env": {
+        "CHROME_PATH": "/usr/bin/google-chrome"
+      }
+    }
+  }
+}
+```
+
+> **Note for npm 12+ users:** If your environment defaults `allow-git` to `none` (`EALLOWGIT`), add `"npm_config_allow_git": "all"` to `"env"` (or prepend `"--allow-git=all"` in `"args"`).
+
+#### Alternative: Local Clone Configuration
 ```json
 {
   "mcpServers": {
