@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A11yForge — EAA (EN 301 549) &amp; WCAG 2.2 AA Compliance Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A6847'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' font-weight='700' fill='%23FFFFFF'%3EA11Y%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <a href="/" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">A11Y</span>
+        <span class="brand-text">
+          <span class="brand-title">A11yForge</span>
+          <span class="brand-sub">EN 301 549 &amp; WCAG 2.2 AA</span>
+        </span>
+      </a>
+
+      <nav aria-label="Studio navigation" class="site-nav">
+        <a href="#scanner-section" class="nav-link">Scanner</a>
+        <a href="#results-section" class="nav-link">Audit Viewer</a>
+        <a href="#mcp-section" class="nav-link">MCP Config</a>
+        <button type="button" id="open-unlock-btn" class="btn btn-primary">Unlock Pro / DFY $99</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container main-layout">
+    <section class="hero-intro" aria-labelledby="page-title">
+      <h1 id="page-title">European Accessibility Act &amp; WCAG 2.2 AA Compliance Studio</h1>
+      <p class="hero-copy">
+        Deterministic browser audits powered by Playwright, axe-core, and custom WCAG 2.2 SC 2.5.8 &amp; SC 2.4.11 probes.
+        Generate exact EN 301 549 v3.2.1 clause matrices, copy-paste code patches, white-label HTML/PDF reports, and legal EAA statements with zero API cost.
+      </p>
+    </section>
+
+    <section id="scanner-section" class="studio-grid" aria-labelledby="scanner-heading">
+      <div class="card">
+        <div class="card-header-row">
+          <h2 id="scanner-heading">Audit Workbench</h2>
+          <span id="license-status-pill" class="badge badge-neutral">Preview Mode</span>
+        </div>
+
+        <form id="scan-form" novalidate>
+          <div class="tablist" role="tablist" aria-label="Audit input mode">
+            <button
+              type="button"
+              id="tab-url"
+              class="tab-btn"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-url">
+              Live URL Scanner
+            </button>
+            <button
+              type="button"
+              id="tab-html"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-html">
+              HTML Markup Input
+            </button>
+          </div>
+
+          <div id="panel-url" class="tab-panel" role="tabpanel" aria-labelledby="tab-url">
+            <div class="field">
+              <label for="target-url">Public Website URL (http:// or https://)</label>
+              <input
+                id="target-url"
+                name="targetUrl"
+                type="url"
+                placeholder="https://example.com"
+                autocomplete="url">
+            </div>
+          </div>
+
+          <div id="panel-html" class="tab-panel" role="tabpanel" aria-labelledby="tab-html" hidden>
+            <div class="field">
+              <label for="target-html">Raw HTML Markup to Audit</label>
+              <textarea
+                id="target-html"
+                name="targetHtml"
+                rows="8"
+                placeholder="<!DOCTYPE html><html lang=&quot;en&quot;>..."></textarea>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="submit" id="run-scan-btn" class="btn btn-primary">Run WCAG 2.2 Audit</button>
+            <button type="button" id="demo-scan-btn" class="btn btn-secondary">Load &amp; Scan Demo Checkout HTML</button>
+          </div>
+
+          <div id="scan-status" class="status-banner" role="status" aria-live="polite" aria-atomic="true">
+            Ready to scan a public URL or raw HTML snippet.
+          </div>
+        </form>
+      </div>
+
+      <aside class="card" aria-labelledby="whitelabel-heading">
+        <h2 id="whitelabel-heading">White-Label Agency Customizer</h2>
+        <p class="section-note">Customize branding embedded into downloadable HTML/PDF client deliverables.</p>
+
+        <div class="field">
+          <label for="brand-agency">Agency Name</label>
+          <input id="brand-agency" type="text" value="A11yForge Compliance Lab">
+        </div>
+
+        <div class="field">
+          <label for="brand-tagline">Agency Tagline</label>
+          <input id="brand-tagline" type="text" value="EAA &amp; WCAG 2.2 AA Remediation Partner">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="brand-color">Brand Color (Hex)</label>
+            <input id="brand-color" type="text" value="#0A6847" maxlength="7">
+          </div>
+          <div class="field">
+            <label for="brand-email">Contact Email</label>
+            <input id="brand-email" type="email" value="compliance@a11yforge.dev">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="report-mode">Report Export Mode</label>
+          <select id="report-mode">
+            <option value="teaser">Prospect Teaser (Top 3 Patches + $99 CTA)</option>
+            <option value="full">Full White-Label Report (Pro / Agency License)</option>
+          </select>
+        </div>
+      </aside>
+    </section>
+
+    <section id="results-section" class="card results-panel" aria-labelledby="results-heading">
+      <div class="results-top-bar">
+        <div>
+          <h2 id="results-heading">Compliance Score &amp; EN 301 549 Issues Viewer</h2>
+          <p id="results-target-meta" class="section-note">Run an audit above or click "Load &amp; Scan Demo Checkout HTML" to inspect live violations and patches.</p>
+        </div>
+        <button type="button" id="download-report-btn" class="btn btn-primary" disabled>
+          Download White-Label HTML Report
+        </button>
+      </div>
+
+      <div id="kpi-dashboard" class="kpi-strip" hidden>
+        <div class="kpi-tile kpi-score-tile">
+          <span class="kpi-label">Compliance Score</span>
+          <strong id="kpi-score" class="kpi-big">-- / 100</strong>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">EAA Risk Level</span>
+          <span id="kpi-risk" class="badge badge-neutral">--</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Violations</span>
+          <strong id="kpi-violations" class="kpi-num">0</strong>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Elements Affected</span>
+          <strong id="kpi-nodes" class="kpi-num">0</strong>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Checks Passed</span>
+          <strong id="kpi-passes" class="kpi-num">0</strong>
+        </div>
+      </div>
+
+      <div id="viewer-toolbar" class="viewer-toolbar" hidden>
+        <div class="filter-group">
+          <label for="severity-filter">Filter Findings by Severity</label>
+          <select id="severity-filter">
+            <option value="all">All Severities</option>
+            <option value="critical">Critical Only</option>
+            <option value="serious">Serious Only</option>
+            <option value="moderate">Moderate Only</option>
+            <option value="minor">Minor Only</option>
+          </select>
+        </div>
+        <span id="export-mode-note" class="section-note"></span>
+      </div>
+
+      <div id="violations-list" class="violations-stack"></div>
+
+      <div id="eaa-statement-box" class="statement-preview" hidden>
+        <h3>Legal EAA Statement &amp; VPAT Preview</h3>
+        <div id="eaa-statement-content"></div>
+      </div>
+    </section>
+
+    <section id="mcp-section" class="card" aria-labelledby="mcp-heading">
+      <div class="card-header-row">
+        <div>
+          <h2 id="mcp-heading">MCP IDE Integration (Claude Code, Cursor &amp; Windsurf)</h2>
+          <p class="section-note">Run deterministic accessibility audits and color-contrast fixes directly inside your coding agent over stdio JSON-RPC 2.0.</p>
+        </div>
+        <button type="button" id="copy-mcp-btn" class="btn btn-secondary">Copy MCP IDE Config</button>
+      </div>
+      <div id="mcp-copy-status" class="sr-status" role="status" aria-live="polite"></div>
+      <pre class="code-block"><code id="mcp-config-snippet">{
+  "mcpServers": {
+    "a11yforge": {
+      "command": "npx",
+      "args": ["-y", "a11yforge-mcp"]
+    }
+  }
+}</code></pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>A11yForge</strong> &mdash; Aligned with Directive (EU) 2019/882 (European Accessibility Act), EN 301 549 v3.2.1, WCAG 2.2 AA, and US ADA Title III.
+        Questions? Email <a href="mailto:compliance@a11yforge.dev" id="footer-contact-link">compliance@a11yforge.dev</a>.
+      </p>
+    </div>
+  </footer>
+
+  <dialog id="unlock-modal" class="modal-dialog" aria-labelledby="unlock-modal-title">
+    <div class="modal-header">
+      <h2 id="unlock-modal-title">Unlock Pro / Agency &amp; DFY $99 Remediation</h2>
+      <button type="button" id="close-unlock-btn" class="btn btn-secondary modal-close-btn" aria-label="Close unlock dialog">Close</button>
+    </div>
+
+    <div class="modal-body">
+      <section aria-labelledby="license-verify-heading" class="modal-section">
+        <h3 id="license-verify-heading">Activate Existing License Key</h3>
+        <div class="license-row">
+          <div class="field license-field">
+            <label for="license-key-input">License Key (Offline A11Y-... or Polar.sh Key)</label>
+            <input id="license-key-input" type="text" placeholder="A11Y-PRO-..." autocomplete="off">
+          </div>
+          <button type="button" id="verify-license-btn" class="btn btn-primary">Verify License Key</button>
+        </div>
+        <div id="license-verify-status" class="status-banner" role="status" aria-live="polite" aria-atomic="true">
+          Enter a valid Pro or Agency key to unlock unlimited full white-label exports and legal EAA statements.
+        </div>
+      </section>
+
+      <section aria-labelledby="pricing-tiers-heading" class="modal-section">
+        <h3 id="pricing-tiers-heading">Plans &amp; Direct $99 DFY Remediation</h3>
+        <div id="pricing-tiers-container" class="pricing-grid"></div>
+        <div id="checkout-links-container" class="checkout-actions"></div>
+      </section>
+    </div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
