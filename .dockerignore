@@ -1,0 +1,8 @@
+node_modules
+dist
+prospects/reports
+.git
+*.log
+*.zip
+.env
+.DS_Store

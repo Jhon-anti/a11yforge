@@ -1,0 +1,231 @@
+{
+  "productName": "A11yForge",
+  "version": "1.0.0",
+  "positioning": "White-Label European Accessibility Act (EN 301 549) & WCAG 2.2 AA Audit Engine, Deterministic Code-Patch Remediator, Legal Statement Generator, CLI & MCP Server",
+  "currency": "USD",
+  "goalUsd": 200,
+  "standards": [
+    "EN 301 549",
+    "Directive (EU) 2019/882 (European Accessibility Act)",
+    "WCAG 2.2 Level AA",
+    "ADA Title III",
+    "VPAT 2.5"
+  ],
+  "tiers": {
+    "free_preview": {
+      "id": "free_preview",
+      "name": "Free Preview",
+      "badge": "Live Diagnostic",
+      "priceUsd": 0,
+      "billingType": "one-time",
+      "billingLabel": "$0 one-time",
+      "recommended": false,
+      "summary": "Single-page live audit + Executive Score + Top 3 EN 301 549 / WCAG 2.2 AA code-patch previews + blurred teaser white-label report.",
+      "features": [
+        "Single-page live headless Chromium + axe-core accessibility audit",
+        "Executive Compliance Score (EN 301 549 & WCAG 2.2 AA)",
+        "Top 3 deterministic before/after code-patch previews",
+        "Blurred teaser white-label compliance report preview"
+      ],
+      "limits": {
+        "maxPagesPerScan": 1,
+        "maxCodePatchesVisible": 3,
+        "whiteLabelExport": false,
+        "legalStatementGenerator": false,
+        "vpatSummary": false,
+        "cliAccess": false,
+        "mcpServerAccess": false,
+        "seats": 1
+      },
+      "ctaLabel": "Run Free Live Audit",
+      "checkoutEnvVar": null
+    },
+    "dfy_audit_pack": {
+      "id": "dfy_audit_pack",
+      "name": "DFY Audit Pack",
+      "badge": "Fastest B2B Cash Track",
+      "priceUsd": 99,
+      "billingType": "one-time",
+      "billingLabel": "$99 one-time",
+      "recommended": false,
+      "summary": "Done-For-You Full Compliance Audit Report (White-Label HTML/PDF) + Complete Before/After Code-Patch Remediation Pack + Legal EAA Accessibility Statement (Directive EU 2019/882) + VPAT 2.5 Summary.",
+      "features": [
+        "Done-For-You Full Compliance Audit Report (White-Label HTML/PDF)",
+        "Complete Before/After Deterministic Code-Patch Remediation Pack",
+        "Legal EAA Accessibility Statement (Directive EU 2019/882)",
+        "VPAT 2.5 Conformance Summary"
+      ],
+      "limits": {
+        "maxPagesPerScan": null,
+        "maxCodePatchesVisible": null,
+        "whiteLabelExport": true,
+        "legalStatementGenerator": true,
+        "vpatSummary": true,
+        "cliAccess": false,
+        "mcpServerAccess": false,
+        "seats": 1,
+        "deliveryMode": "done-for-you"
+      },
+      "ctaLabel": "Order DFY Audit Pack ($99)",
+      "checkoutEnvVar": "DIRECT_AUDIT_99_URL",
+      "unitEconomics": {
+        "grossUsd": 99,
+        "llmApiCogsUsd": 0,
+        "directSettlementNetUsd": 98.01,
+        "directSettlementMarginPct": 99.0,
+        "polarFeeUsd": 4.36,
+        "polarNetUsd": 94.64,
+        "polarMarginPct": 95.6
+      }
+    },
+    "pro_studio_lifetime": {
+      "id": "pro_studio_lifetime",
+      "name": "Pro Studio (Founder Lifetime)",
+      "badge": "Founder Lifetime License",
+      "priceUsd": 49,
+      "billingType": "one-time",
+      "billingLabel": "$49 one-time Founder Lifetime License",
+      "recommended": true,
+      "summary": "Unlimited White-Label Audits in Web Studio + CLI (a11yforge) + AI IDE MCP Server (a11yforge-mcp for Cursor, Claude Code, Antigravity) + Offline/Polar.sh License Key.",
+      "features": [
+        "Unlimited White-Label Audits & HTML/PDF Reports in Web Studio",
+        "Full CLI access (a11yforge) for local & automated scanning",
+        "AI IDE MCP Server (a11yforge-mcp for Cursor, Claude Code, Antigravity)",
+        "Complete deterministic AST/CSS code-patch remediation & Legal EAA Statement generator",
+        "Offline / Polar.sh verifiable License Key (no recurring fees)"
+      ],
+      "limits": {
+        "maxPagesPerScan": null,
+        "maxCodePatchesVisible": null,
+        "whiteLabelExport": true,
+        "legalStatementGenerator": true,
+        "vpatSummary": true,
+        "cliAccess": true,
+        "mcpServerAccess": true,
+        "seats": 1
+      },
+      "ctaLabel": "Get Founder Lifetime ($49)",
+      "checkoutEnvVar": "POLAR_PRO_CHECKOUT_URL",
+      "unitEconomics": {
+        "grossUsd": 49,
+        "llmApiCogsUsd": 0,
+        "polarFeeUsd": 2.36,
+        "polarNetUsd": 46.64,
+        "polarMarginPct": 95.2
+      }
+    },
+    "agency_team": {
+      "id": "agency_team",
+      "name": "Agency Team Pack",
+      "badge": "Up to 10 Seats",
+      "priceUsd": 129,
+      "billingType": "one-time",
+      "billingLabel": "$129 one-time Agency Team Pack",
+      "recommended": false,
+      "summary": "Multi-seat agency white-label license (up to 10 seats) + CI/CD GitHub Action snippet + custom agency branding presets + priority EAA/WCAG updates.",
+      "features": [
+        "Multi-seat agency white-label license (up to 10 seats)",
+        "Everything in Pro Studio (Web Studio, a11yforge CLI, a11yforge-mcp)",
+        "CI/CD GitHub Action workflow snippet for automated PR accessibility gates",
+        "Custom agency branding presets (logo, brand colors, agency footer & client cover)",
+        "Priority EN 301 549 / EAA & WCAG 2.2 rule updates"
+      ],
+      "limits": {
+        "maxPagesPerScan": null,
+        "maxCodePatchesVisible": null,
+        "whiteLabelExport": true,
+        "legalStatementGenerator": true,
+        "vpatSummary": true,
+        "cliAccess": true,
+        "mcpServerAccess": true,
+        "cicdSnippet": true,
+        "customBrandingPresets": true,
+        "seats": 10
+      },
+      "ctaLabel": "Get Agency Team Pack ($129)",
+      "checkoutEnvVar": "POLAR_AGENCY_CHECKOUT_URL",
+      "unitEconomics": {
+        "grossUsd": 129,
+        "llmApiCogsUsd": 0,
+        "polarFeeUsd": 5.56,
+        "polarNetUsd": 123.44,
+        "polarMarginPct": 95.7,
+        "effectivePricePerSeatUsd": 12.9
+      }
+    }
+  },
+  "checkoutEnvPlaceholders": {
+    "POLAR_PRO_CHECKOUT_URL": "mailto:silvajhonpro1997@gmail.com?subject=A11yForge%20Pro%20Studio%20License%20(%2449)",
+    "POLAR_AGENCY_CHECKOUT_URL": "mailto:silvajhonpro1997@gmail.com?subject=A11yForge%20Agency%20Team%20Pack%20(%24129)",
+    "DIRECT_AUDIT_99_URL": "mailto:silvajhonpro1997@gmail.com?subject=Full%20Accessibility%20Fix%20Pack%20(%2499)",
+    "USDT_TRC20_ADDRESS": "Reply to silvajhonpro1997@gmail.com for instant invoice or USDT wallet",
+    "CONTACT_EMAIL": "silvajhonpro1997@gmail.com"
+  },
+  "competitorBenchmarks": [
+    {
+      "competitor": "AIGROW",
+      "pricing": "$190 per client shop (one-time white-label audit)",
+      "billingModel": "one-time-per-client",
+      "a11yforgeComparison": "A11yForge DFY Audit Pack ($99) saves 48% per client while delivering deterministic code patches + EAA statement + VPAT 2.5; Pro Studio ($49) unlocks unlimited client audits."
+    },
+    {
+      "competitor": "HalfAccessible",
+      "pricing": "$500 quick audit / $2,000 complete manual audit",
+      "billingModel": "one-time-service",
+      "a11yforgeComparison": "A11yForge DFY Audit Pack ($99) cuts entry audit cost by 80% ($401 saved vs quick audit) to 95% ($1,901 saved vs complete manual audit) with instant before/after code fixes."
+    },
+    {
+      "competitor": "EAA Comply",
+      "pricing": "€39 wholesale per report + €5/mo monitoring",
+      "billingModel": "per-report-plus-recurring",
+      "a11yforgeComparison": "After just 2 reports, EAA Comply costs more than A11yForge Pro ($49 one-time) with ongoing monthly lock-in; A11yForge includes CLI, MCP Server, and zero recurring monitoring fees."
+    },
+    {
+      "competitor": "Decareto",
+      "pricing": "€34+/mo recurring subscription",
+      "billingModel": "recurring-subscription",
+      "a11yforgeComparison": "A11yForge Pro ($49 one-time) costs less than 6 weeks of Decareto while adding deterministic DOM/CSS remediation patches and AI IDE MCP integration."
+    },
+    {
+      "competitor": "Sitebrunch",
+      "pricing": "€149/mo for agencies",
+      "billingModel": "recurring-subscription",
+      "a11yforgeComparison": "A11yForge Agency Team Pack ($129 one-time for up to 10 seats) costs less than a single month of Sitebrunch (€149/mo) and eliminates permanent SaaS overhead."
+    }
+  ],
+  "unitEconomicsModel": {
+    "llmApiCogsUsd": 0,
+    "architecture": "Local headless Chromium (playwright-core) + axe-core + deterministic AST/CSS remediation + local HTML/PDF report & legal statement generation",
+    "polarMorFeeFormula": "4% + $0.40 per transaction",
+    "directRails": [
+      "Wise",
+      "Payoneer",
+      "USDT TRC-20"
+    ],
+    "directRailMarginPct": 99.0,
+    "polarBlendedMarginPct": 95.2
+  },
+  "revenueRoadmapToGoal": [
+    {
+      "track": "Track 1 (24-72h B2B Cash)",
+      "targetMix": "2 to 3 DFY Audit Packs at $99",
+      "grossUsdMin": 198,
+      "grossUsdMax": 297,
+      "estimatedNetUsdRange": "$196.02 - $297.00 (direct) / $189.28 - $283.92 (Polar.sh)"
+    },
+    {
+      "track": "Track 2 (Polar.sh Product Sales)",
+      "targetMix": "5 Founder Pro Licenses at $49",
+      "grossUsdMin": 245,
+      "grossUsdMax": 245,
+      "estimatedNetUsdRange": "$233.20 (~$233 net after Polar.sh 4% + $0.40 fees)"
+    },
+    {
+      "track": "Track 3 (Hybrid)",
+      "targetMix": "1 DFY Audit Pack ($99) + 3 Pro Licenses ($49)",
+      "grossUsdMin": 246,
+      "grossUsdMax": 246,
+      "estimatedNetUsdRange": "$234.56 (all Polar.sh) - $238.92 (direct DFY + Polar Pro)"
+    }
+  ]
+}

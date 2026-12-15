@@ -1,0 +1,36 @@
+{
+  "name": "a11yforge",
+  "version": "1.0.0",
+  "description": "Zero-API-cost White-Label EAA (EN 301 549) & WCAG 2.2 AA Compliance Audit Engine, Deterministic Code-Patch Remediator, Legal Statement Generator, Web Studio, CLI & MCP Server.",
+  "main": "src/server/index.js",
+  "bin": {
+    "a11yforge": "./bin/a11yforge.js",
+    "a11yforge-mcp": "./src/mcp/server.js"
+  },
+  "scripts": {
+    "start": "node src/server/index.js",
+    "mcp": "node src/mcp/server.js",
+    "scan": "node bin/a11yforge.js scan",
+    "keygen": "node bin/a11yforge.js keygen",
+    "test": "node tests/run-tests.js"
+  },
+  "keywords": [
+    "accessibility",
+    "wcag-2-2",
+    "en-301-549",
+    "eaa",
+    "european-accessibility-act",
+    "axe-core",
+    "mcp-server",
+    "white-label"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "axe-core": "^4.14.1",
+    "express": "^5.3.0",
+    "playwright-core": "^1.66.0"
+  }
+}

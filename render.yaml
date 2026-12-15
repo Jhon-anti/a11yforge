@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: a11yforge
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "3456"
+      - key: CHROME_PATH
+        value: /usr/bin/chromium
+      - key: POLAR_ORG_ID
+        sync: false
+      - key: POLAR_PRO_CHECKOUT_URL
+        sync: false
+      - key: POLAR_AGENCY_CHECKOUT_URL
+        sync: false
+      - key: DIRECT_AUDIT_99_URL
+        sync: false
+      - key: USDT_TRC20_ADDRESS
+        sync: false
+      - key: CONTACT_EMAIL
+        sync: false
+      - key: A11YFORGE_LICENSE_SECRET
+        generateValue: true
