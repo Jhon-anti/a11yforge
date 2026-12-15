@@ -469,11 +469,11 @@
 
   <main id="main-content" tabindex="-1" class="container">
     <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">Zero-API-Cost EN 301 549 (EAA) &amp; WCAG 2.2 AA Audits with Real Code Patches</h1>
+      <h1 id="hero-title">Zero-API-Cost EN 301 549 (EAA), AODA &amp; WCAG 2.2 AA Audits with Real Code Patches</h1>
       <p class="hero-copy">
-        Built by Jhon for indie devs, Shopify stores, and European digital agencies. Run real Chromium + axe-core audits,
-        catch WCAG 2.2 SC 2.5.8 target size and SC 2.4.11 focus-obscured bugs, and generate deterministic HTML/CSS fixes plus
-        Directive (EU) 2019/882 accessibility statements&mdash;without monthly SaaS bloat or broken overlay scripts.
+        Built by Jhon for indie devs, Shopify stores, Ontario organizations preparing Dec 31 AODA compliance reports, and digital agencies.
+        Run real Chromium + axe-core audits, catch WCAG 2.2 SC 2.5.8 target size and SC 2.4.11 focus-obscured bugs that overlays miss,
+        and generate deterministic HTML/CSS fixes plus EAA &amp; AODA accessibility statements&mdash;without monthly SaaS bloat.
       </p>
       <div class="hero-actions">
         <a href="#live-scanner" class="btn btn-primary">Try Live Browser Scanner</a>
@@ -604,7 +604,7 @@
             <li><code>fix_color_contrast</code> &mdash; Exact hue-preserving AA/AAA hex solver</li>
             <li><code>generate_eaa_statement</code> &mdash; Directive (EU) 2019/882 + VPAT 2.5</li>
           </ul>
-          <a href="https://glama.ai/mcp/servers/Jhon-anti/a11yforge" class="btn btn-secondary">View Glama MCP Listing</a>
+          <a href="https://github.com/Jhon-anti/a11yforge/releases/tag/v1.0.0" class="btn btn-secondary">View v1.0.0 Release &amp; Docs</a>
         </div>
         <div class="card">
           <h3><code>mcp_config.json</code> &amp; Instant CLI</h3>
@@ -642,10 +642,10 @@
         <article class="card">
           <h3>Done-For-You Site Fix Pack</h3>
           <div class="price">$99</div>
-          <p>Complete unredacted audit, exact code patches, EAA legal statement, and VPAT 2.5 summary for your site.</p>
+          <p>Complete unredacted audit, exact code patches, EAA / Ontario AODA / ADA compliance statement, overlay-to-code fixes, and VPAT 2.5 summary.</p>
           <ul>
             <li>Every failing selector with ready-to-paste HTML/CSS</li>
-            <li>Directive (EU) 2019/882 Legal Accessibility Statement</li>
+            <li>EAA / Ontario AODA Legal Statement + VPAT 2.5 Table</li>
             <li>Delivered within 2 hours</li>
           </ul>
           <button type="button" class="btn btn-primary select-pkg-btn" data-pkg="dfy_99">Select Site Fix Pack ($99)</button>
@@ -676,7 +676,7 @@
           <div class="field">
             <label for="order-package">Select Package</label>
             <select id="order-package">
-              <option value="dfy_99">$99 Full Site Fix Pack (Audit + Patches + EAA Legal Statement)</option>
+              <option value="dfy_99">$99 Full Site Fix Pack (Overlay-to-Code + AODA / EAA Legal Statement)</option>
               <option value="pro_49">$49 Founder Pro CLI + MCP (Unlimited Lifetime License)</option>
               <option value="agency_129">$129 10-Seat Agency Pack (White-Label Studio License)</option>
             </select>
@@ -695,18 +695,17 @@
             <div class="field">
               <label for="order-payment">Preferred Payment Method</label>
               <select id="order-payment">
-                <option value="Card / Polar">Card / Polar</option>
-                <option value="Wise SEPA/ACH">Wise SEPA/ACH</option>
-                <option value="Payoneer">Payoneer</option>
-                <option value="PayPal">PayPal</option>
-                <option value="USDT TRC-20">USDT TRC-20</option>
+                <option value="Card / Direct Invoice Link">Card / Direct Invoice Link</option>
+                <option value="USDC / USDT (Polygon, TRC-20, Base)">USDC / USDT (Polygon, TRC-20, Base)</option>
+                <option value="International Wire / ACH (USD)">International Wire / ACH (USD)</option>
+                <option value="Payoneer B2B">Payoneer B2B</option>
               </select>
             </div>
           </div>
 
           <div class="field">
             <label for="order-notes">Optional Scope / Invoice Notes</label>
-            <input id="order-notes" type="text" placeholder="e.g., Shopify EU checkout, VAT invoice entity, priority pages" />
+            <input id="order-notes" type="text" placeholder="e.g., Ontario Dec 31 AODA report, overlay replacement, Shopify checkout" />
           </div>
         </form>
 
@@ -1317,7 +1316,7 @@
       const pkg = PACKAGES[orderPackageEl.value] || PACKAGES.dfy_99;
       const siteUrl = orderUrlEl.value.trim() || '(not provided yet)';
       const contact = orderEmailEl.value.trim() || '(reply to sender address)';
-      const pay = orderPaymentEl.value || 'Card / Polar';
+      const pay = orderPaymentEl.value || 'Card / Direct Invoice Link';
       const notes = orderNotesEl.value.trim() || 'None';
 
       const subject = pkg.subject + (orderUrlEl.value.trim() ? ' — ' + orderUrlEl.value.trim() : '');
