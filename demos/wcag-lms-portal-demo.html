@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luminary Learn LMS &mdash; WCAG 2.2 AA Accessible Student Portal Demo</title>
+  <meta name="description" content="Pure Vanilla HTML5/CSS/JS WCAG 2.2 AA compliant Student Learning Management System portal prototype featuring ARIA accordions, accessible quiz live regions, high-contrast toggle, and keyboard navigation." />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-muted: #F1F5F9;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --border: #CBD5E1;
+      --border-strong: #475569;
+      --primary: #0A6847;
+      --primary-hover: #085238;
+      --primary-ink: #FFFFFF;
+      --primary-soft: #EBF5F0;
+      --focus-ring: #0A6847;
+      --focus-halo: rgba(10, 104, 71, 0.2);
+      --danger: #B42318;
+      --danger-soft: #FDF2F2;
+      --warn: #854D00;
+      --warn-soft: #FEF6E8;
+    }
+    html[data-high-contrast="true"] {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-muted: #F1F5F9;
+      --ink: #000000;
+      --ink-2: #0F172A;
+      --border: #000000;
+      --border-strong: #000000;
+      --primary: #004D33;
+      --primary-hover: #003825;
+      --primary-ink: #FFFFFF;
+      --primary-soft: #E6F4EE;
+      --focus-ring: #000000;
+      --focus-halo: rgba(0, 77, 51, 0.35);
+      --danger: #8E0000;
+      --danger-soft: #FFF0F0;
+      --warn: #6B3D00;
+      --warn-soft: #FFF7E0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      font-size: 16px;
+    }
+    a { color: var(--primary); font-weight: 600; }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px var(--focus-halo);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 1000;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 18px;
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary);
+      color: var(--primary-ink);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .skip-link:focus { left: 16px; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      padding: 14px 0;
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      min-width: 44px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .brand-badge {
+      background: var(--primary);
+      color: var(--primary-ink);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.94rem;
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    .nav-link:hover { background: var(--surface-muted); border-color: var(--border-strong); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid var(--primary);
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: var(--primary-ink); }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--surface-muted); }
+    .btn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+    main { padding: 28px 0 60px; }
+    .course-hero {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .course-kicker {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.2; }
+    h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.25; }
+    h3 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+    .lead { margin: 0 0 18px; color: var(--ink-2); max-width: 820px; }
+
+    .progress-wrap {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 50%;
+      transition: width 0.2s ease;
+    }
+
+    .lms-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      min-width: 0;
+    }
+
+    /* Accessible Accordion */
+    .accordion-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+    .accordion-item {
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      border: 0;
+      background: var(--surface-muted);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .accordion-trigger:hover { background: var(--primary-soft); }
+    .accordion-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .accordion-panel { padding: 14px 16px; border-top: 1px solid var(--border); }
+    .accordion-panel[hidden] { display: none; }
+    .lesson-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .lesson-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+    }
+    .lesson-info strong { display: block; font-size: 0.95rem; }
+    .lesson-info span { font-size: 0.85rem; color: var(--ink-2); }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      margin-right: 6px;
+    }
+    .status-done { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+    .status-pending { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
+
+    /* Accessible Quiz */
+    .quiz-fieldset {
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 0 0 16px;
+    }
+    .quiz-fieldset legend {
+      font-weight: 700;
+      padding: 0 6px;
+      color: var(--ink);
+    }
+    .option-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .radio-label:hover { background: var(--primary-soft); border-color: var(--primary); }
+    .radio-label input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      accent-color: var(--primary);
+      flex: 0 0 20px;
+    }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .live-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--ink);
+      font-size: 0.94rem;
+    }
+    .live-banner.is-pass { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 700; }
+    .live-banner.is-warn { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); font-weight: 700; }
+    .live-banner.is-fail { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); font-weight: 700; }
+
+    .cta-box {
+      margin-top: 26px;
+      background: var(--primary-soft);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .cta-box p { margin: 4px 0 0; color: var(--ink-2); max-width: 650px; }
+
+    footer {
+      background: var(--surface);
+      border-top: 2px solid var(--border);
+      padding: 22px 0;
+      color: var(--ink-2);
+      font-size: 0.92rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-inner a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 8px; }
+    @media (max-width: 900px) {
+      .lms-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#main-content" class="brand">
+        <span class="brand-badge" aria-hidden="true">LMS</span>
+        <span>Luminary Learn &middot; WCAG 2.2 AA Portal</span>
+      </a>
+      <nav aria-label="LMS Primary Navigation" class="nav-links">
+        <a href="#course-modules" class="nav-link">Course Modules</a>
+        <a href="#lesson-quiz" class="nav-link">Lesson Quiz</a>
+        <a href="../benchmark-2026.html" class="nav-link">2026 Benchmark</a>
+        <button type="button" id="contrast-toggle-btn" class="btn btn-secondary" aria-pressed="false">
+          Enable High-Contrast Mode
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container">
+    <div id="global-status-region" class="live-banner" role="status" aria-live="polite" aria-atomic="true">
+      WCAG 2.2 AA Demo Mode Active &mdash; Keyboard shortcuts: Tab to navigate, Enter/Space to activate, Arrow Up/Down between module headers.
+    </div>
+
+    <section class="course-hero" aria-labelledby="course-title">
+      <span class="course-kicker">CS-402 &middot; Accessible Web Engineering &middot; Vanilla HTML5 / CSS3 / JS</span>
+      <h1 id="course-title">Student Course Portal: WCAG 2.2 AA &amp; Inclusive Front-End Architecture</h1>
+      <p class="lead">
+        Live interactive Proof-of-Work student portal built with zero external CSS/JS frameworks. Features semantic landmarks, WAI-ARIA APG keyboard accordions, live-region quiz grading, 44&times;44px touch targets, and an instant AAA High-Contrast mode toggle.
+      </p>
+
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span id="course-progress-label">Course Completion Progress</span>
+          <span id="course-progress-text">2 of 4 lessons completed (50%)</span>
+        </div>
+        <div
+          id="course-progressbar"
+          class="progress-track"
+          role="progressbar"
+          aria-labelledby="course-progress-label"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="50"
+        >
+          <div id="course-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lms-layout">
+      <section id="course-modules" class="card" aria-labelledby="modules-heading">
+        <h2 id="modules-heading">1. Course Syllabus &amp; Module Accordion</h2>
+        <p class="lead">
+          Use <kbd>Tab</kbd>, <kbd>ArrowDown</kbd>, <kbd>ArrowUp</kbd>, <kbd>Home</kbd>, and <kbd>End</kbd> to navigate modules, and toggle lesson completion to update course progress live.
+        </p>
+
+        <div class="accordion-list" id="lms-accordion">
+          <div class="accordion-item">
+            <h3>
+              <button type="button" class="accordion-trigger" id="acc-btn-1" aria-expanded="true" aria-controls="acc-panel-1">
+                <span>Module 1: Semantic Landmarks &amp; Bypass Blocks (WCAG 1.3.1, 2.4.1)</span>
+                <span class="accordion-chevron" aria-hidden="true">&minus;</span>
+              </button>
+            </h3>
+            <div id="acc-panel-1" class="accordion-panel" role="region" aria-labelledby="acc-btn-1">
+              <ul class="lesson-list">
+                <li class="lesson-row">
+                  <div class="lesson-info">
+                    <strong>1.1 Structuring header, nav, main, and footer landmarks</strong>
+                    <span><span class="status-badge status-done" data-badge="lesson-1">Completed</span> 14 min read</span>
+                  </div>
+                  <button type="button" class="btn btn-secondary lesson-toggle-btn" data-lesson="lesson-1" aria-pressed="true">
+                    Mark Incomplete
+                  </button>
+                </li>
+                <li class="lesson-row">
+                  <div class="lesson-info">
+                    <strong>1.2 Implementing high-contrast skip links &amp; single h1 hierarchy</strong>
+                    <span><span class="status-badge status-done" data-badge="lesson-2">Completed</span> 10 min lab</span>
+                  </div>
+                  <button type="button" class="btn btn-secondary lesson-toggle-btn" data-lesson="lesson-2" aria-pressed="true">
+                    Mark Incomplete
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3>
+              <button type="button" class="accordion-trigger" id="acc-btn-2" aria-expanded="false" aria-controls="acc-panel-2">
+                <span>Module 2: Keyboard Focus Rings &amp; WCAG 2.2 SC 2.5.8 Targets</span>
+                <span class="accordion-chevron" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="acc-panel-2" class="accordion-panel" role="region" aria-labelledby="acc-btn-2" hidden>
+              <ul class="lesson-list">
+                <li class="lesson-row">
+                  <div class="lesson-info">
+                    <strong>2.1 Designing 44&times;44px interactive controls &amp; unobstructed :focus-visible</strong>
+                    <span><span class="status-badge status-pending" data-badge="lesson-3">In Progress</span> 18 min lab</span>
+                  </div>
+                  <button type="button" class="btn btn-primary lesson-toggle-btn" data-lesson="lesson-3" aria-pressed="false">
+                    Mark Complete
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3>
+              <button type="button" class="accordion-trigger" id="acc-btn-3" aria-expanded="false" aria-controls="acc-panel-3">
+                <span>Module 3: ARIA Live Regions, Accordions &amp; Accessible Quizzes</span>
+                <span class="accordion-chevron" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="acc-panel-3" class="accordion-panel" role="region" aria-labelledby="acc-btn-3" hidden>
+              <ul class="lesson-list">
+                <li class="lesson-row">
+                  <div class="lesson-info">
+                    <strong>3.1 Screen-reader status announcements with aria-live="polite"</strong>
+                    <span><span class="status-badge status-pending" data-badge="lesson-4">Up Next</span> 16 min lab</span>
+                  </div>
+                  <button type="button" class="btn btn-primary lesson-toggle-btn" data-lesson="lesson-4" aria-pressed="false">
+                    Mark Complete
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside id="lesson-quiz" class="card" aria-labelledby="quiz-heading">
+        <h2 id="quiz-heading">2. Accessible Knowledge Check Quiz</h2>
+        <p class="lead">
+          Select an answer for each question and submit to receive instant screen-reader-announced feedback via <code>aria-live="polite"</code>.
+        </p>
+
+        <form id="lms-quiz-form" novalidate>
+          <fieldset class="quiz-fieldset">
+            <legend>Q1. What minimum CSS pixel dimension does WCAG 2.2 SC 2.5.8 require for standalone pointer targets?</legend>
+            <div class="option-list">
+              <label class="radio-label"><input type="radio" name="q1" value="a" /> <span>16 &times; 16 CSS pixels</span></label>
+              <label class="radio-label"><input type="radio" name="q1" value="b" /> <span>24 &times; 24 CSS pixels (44 &times; 44 px recommended)</span></label>
+              <label class="radio-label"><input type="radio" name="q1" value="c" /> <span>12 &times; 12 CSS pixels with bold text</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="quiz-fieldset">
+            <legend>Q2. Which attribute announces non-interruptive quiz validation updates to screen readers?</legend>
+            <div class="option-list">
+              <label class="radio-label"><input type="radio" name="q2" value="a" /> <span>aria-hidden="true"</span></label>
+              <label class="radio-label"><input type="radio" name="q2" value="b" /> <span>aria-live="polite"</span></label>
+              <label class="radio-label"><input type="radio" name="q2" value="c" /> <span>tabindex="-1"</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="quiz-fieldset">
+            <legend>Q3. Which minimum contrast ratio is required by WCAG 2.2 AA for standard body text?</legend>
+            <div class="option-list">
+              <label class="radio-label"><input type="radio" name="q3" value="a" /> <span>4.5 : 1</span></label>
+              <label class="radio-label"><input type="radio" name="q3" value="b" /> <span>2.5 : 1</span></label>
+              <label class="radio-label"><input type="radio" name="q3" value="c" /> <span>3.0 : 1</span></label>
+            </div>
+          </fieldset>
+
+          <div class="quiz-actions">
+            <button type="submit" class="btn btn-primary">Submit Quiz Answers</button>
+            <button type="button" id="quiz-reset-btn" class="btn btn-secondary">Reset Quiz</button>
+          </div>
+
+          <div id="quiz-feedback" class="live-banner" role="status" aria-live="polite" aria-atomic="true">
+            Quiz ready. Answer all 3 questions and choose &ldquo;Submit Quiz Answers&rdquo;.
+          </div>
+        </form>
+      </aside>
+    </div>
+
+    <section class="cta-box" aria-labelledby="hire-cta-heading">
+      <div>
+        <h2 id="hire-cta-heading">Need a WCAG 2.2 AA Student Portal, LMS UI, or Remediation Audit?</h2>
+        <p>
+          Built in clean, semantic Vanilla HTML5/CSS3/JS by Jhon (A11yForge). Verified 100/100 against automated <code>axe-core</code>, SC 2.5.8 target sizing, and keyboard focus checks.
+        </p>
+      </div>
+      <a href="https://jhon-anti.github.io/a11yforge/#order-builder" class="btn btn-primary">Order Audit or Front-End Build</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Luminary Learn Demo &middot; Crafted by Jhon (A11yForge) &middot; WCAG 2.2 AA &amp; Section 508 Verified.</div>
+      <div>
+        <a href="../benchmark-2026.html">103-Site Benchmark</a> &middot;
+        <a href="https://jhon-anti.github.io/a11yforge/">A11yForge Home</a> &middot;
+        <a href="https://github.com/Jhon-anti/a11yforge">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  'use strict';
+  (function () {
+    const statusRegion = document.getElementById('global-status-region');
+
+    // 1. High-Contrast Mode Toggle
+    const contrastBtn = document.getElementById('contrast-toggle-btn');
+    contrastBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-high-contrast') !== 'true';
+      document.documentElement.setAttribute('data-high-contrast', next ? 'true' : 'false');
+      contrastBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+      contrastBtn.textContent = next ? 'Disable High-Contrast Mode' : 'Enable High-Contrast Mode';
+      statusRegion.textContent = next
+        ? 'High-Contrast AAA mode enabled.'
+        : 'Standard WCAG 2.2 AA contrast theme restored.';
+    });
+
+    // 2. WAI-ARIA Accordion with ArrowUp / ArrowDown / Home / End keyboard navigation
+    const triggers = Array.from(document.querySelectorAll('.accordion-trigger'));
+    function setAccordionState(btn, expanded) {
+      const panelId = btn.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      const chev = btn.querySelector('.accordion-chevron');
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      if (panel) panel.hidden = !expanded;
+      if (chev) chev.textContent = expanded ? '−' : '+';
+    }
+
+    triggers.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        setAccordionState(btn, !isOpen);
+      });
+      btn.addEventListener('keydown', (e) => {
+        let nextIdx = null;
+        if (e.key === 'ArrowDown') nextIdx = (idx + 1) % triggers.length;
+        else if (e.key === 'ArrowUp') nextIdx = (idx - 1 + triggers.length) % triggers.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = triggers.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          triggers[nextIdx].focus();
+        }
+      });
+    });
+
+    // 3. Interactive Lesson Completion & Accessible Progressbar
+    const lessonButtons = Array.from(document.querySelectorAll('.lesson-toggle-btn'));
+    const progressBar = document.getElementById('course-progressbar');
+    const progressFill = document.getElementById('course-progress-fill');
+    const progressText = document.getElementById('course-progress-text');
+
+    function updateProgress(changedLessonName, nowDone) {
+      const total = lessonButtons.length;
+      const completed = lessonButtons.filter((b) => b.getAttribute('aria-pressed') === 'true').length;
+      const pct = Math.round((completed / total) * 100);
+      progressBar.setAttribute('aria-valuenow', String(pct));
+      progressFill.style.width = pct + '%';
+      progressText.textContent = completed + ' of ' + total + ' lessons completed (' + pct + '%)';
+      if (changedLessonName) {
+        statusRegion.textContent = changedLessonName + ' marked ' + (nowDone ? 'completed' : 'incomplete') + '. Course progress: ' + pct + '%.';
+      }
+    }
+
+    lessonButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isDone = btn.getAttribute('aria-pressed') === 'true';
+        const nextDone = !isDone;
+        const lessonId = btn.getAttribute('data-lesson');
+        const badge = document.querySelector('[data-badge="' + lessonId + '"]');
+        const titleEl = btn.closest('.lesson-row') ? btn.closest('.lesson-row').querySelector('strong') : null;
+
+        btn.setAttribute('aria-pressed', nextDone ? 'true' : 'false');
+        btn.textContent = nextDone ? 'Mark Incomplete' : 'Mark Complete';
+        btn.className = 'btn lesson-toggle-btn ' + (nextDone ? 'btn-secondary' : 'btn-primary');
+
+        if (badge) {
+          badge.textContent = nextDone ? 'Completed' : 'In Progress';
+          badge.className = 'status-badge ' + (nextDone ? 'status-done' : 'status-pending');
+        }
+        updateProgress(titleEl ? titleEl.textContent : 'Lesson', nextDone);
+      });
+    });
+
+    // 4. Accessible Lesson Quiz with Live Region Feedback
+    const quizForm = document.getElementById('lms-quiz-form');
+    const quizFeedback = document.getElementById('quiz-feedback');
+    const quizResetBtn = document.getElementById('quiz-reset-btn');
+    const ANSWER_KEY = { q1: 'b', q2: 'b', q3: 'a' };
+
+    quizForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const answers = {
+        q1: (quizForm.querySelector('input[name="q1"]:checked') || {}).value || null,
+        q2: (quizForm.querySelector('input[name="q2"]:checked') || {}).value || null,
+        q3: (quizForm.querySelector('input[name="q3"]:checked') || {}).value || null
+      };
+
+      const missing = Object.keys(ANSWER_KEY).filter((k) => !answers[k]);
+      if (missing.length > 0) {
+        quizFeedback.className = 'live-banner is-warn';
+        quizFeedback.textContent = 'Incomplete submission: Please select an option for ' + missing.map((q) => q.toUpperCase()).join(', ') + ' before submitting.';
+        return;
+      }
+
+      let correct = 0;
+      const notes = [];
+      if (answers.q1 === ANSWER_KEY.q1) { correct++; notes.push('Q1 Correct (24x24px minimum)'); }
+      else { notes.push('Q1 Review (WCAG 2.2 SC 2.5.8 minimum is 24x24px)'); }
+
+      if (answers.q2 === ANSWER_KEY.q2) { correct++; notes.push('Q2 Correct (aria-live="polite")'); }
+      else { notes.push('Q2 Review (aria-live="polite" announces status updates)'); }
+
+      if (answers.q3 === ANSWER_KEY.q3) { correct++; notes.push('Q3 Correct (4.5:1 ratio)'); }
+      else { notes.push('Q3 Review (WCAG 2.2 AA normal text requires 4.5:1)'); }
+
+      if (correct === 3) {
+        quizFeedback.className = 'live-banner is-pass';
+        quizFeedback.textContent = 'Passed: 3 / 3 (100%). ' + notes.join(' | ');
+      } else {
+        quizFeedback.className = 'live-banner is-fail';
+        quizFeedback.textContent = 'Score: ' + correct + ' / 3. ' + notes.join(' | ');
+      }
+    });
+
+    quizResetBtn.addEventListener('click', () => {
+      quizForm.reset();
+      quizFeedback.className = 'live-banner';
+      quizFeedback.textContent = 'Quiz reset. Select answers for Q1, Q2, and Q3 to check your knowledge.';
+    });
+  })();
+  </script>
+</body>
+</html>

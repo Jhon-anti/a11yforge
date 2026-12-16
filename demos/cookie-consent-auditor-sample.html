@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookie Consent, Tracker &amp; Symmetry Audit Report &mdash; https://demo-store.example (Simulated Fixture)</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-muted: #F1F5F9;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --border: #CBD5E1;
+      --border-strong: #475569;
+      --primary: #0A6847;
+      --primary-hover: #085238;
+      --primary-ink: #FFFFFF;
+      --primary-soft: #EBF5F0;
+      --crimson: #B42318;
+      --crimson-soft: #FDF2F2;
+      --amber: #854D00;
+      --amber-soft: #FEF6E8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+    a { color: var(--primary); font-weight: 600; }
+    a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px rgba(10, 104, 71, 0.18);
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 1000;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 18px;
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary);
+      color: var(--primary-ink);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .skip-link:focus { left: 16px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 3px solid var(--primary);
+      padding: 18px 0;
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      min-width: 44px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .brand-badge {
+      background: var(--primary);
+      color: var(--primary-ink);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: var(--primary-ink); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--surface-muted); }
+
+    main { padding: 28px 0 56px; }
+    .demo-notice {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .demo-notice-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .summary-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--ink-2);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.2; }
+    h2 { margin: 32px 0 12px; font-size: 1.32rem; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .meta-line { margin: 0 0 18px; color: var(--ink-2); font-size: 0.94rem; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .kpi-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--ink-2); }
+    .kpi-val { margin-top: 6px; font-size: 1.45rem; font-weight: 800; color: var(--ink); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    .badge-critical { background: var(--crimson-soft); color: var(--crimson); border-color: var(--crimson); }
+    .badge-serious { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+    .badge-pass { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+    .badge-neutral { background: var(--surface-muted); color: var(--ink-2); }
+    .framework-chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.91rem;
+    }
+    caption { text-align: left; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
+    th, td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-muted); font-weight: 700; color: var(--ink); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.87em;
+      background: var(--surface-muted);
+      padding: 1px 5px;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+    }
+    .finding-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .finding-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .finding-card p { margin: 6px 0 0; color: var(--ink-2); font-size: 0.94rem; }
+    .status-pass {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 14px 18px;
+      border-radius: 8px;
+    }
+    .patch-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+    pre {
+      margin: 8px 0 0;
+      padding: 12px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 0.85rem;
+    }
+    pre code { background: transparent; padding: 0; }
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+      color: var(--ink-2);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-inner a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 6px; }
+    @media print {
+      .demo-notice, .nav-actions { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="container header-inner">
+      <a href="https://jhon-anti.github.io/a11yforge/" class="brand">
+        <span class="brand-badge" aria-hidden="true">A11Y</span>
+        <span>A11yForge Cookie Consent Auditor</span>
+      </a>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary" onclick="window.print()">Print / Save PDF</button>
+        <a href="https://jhon-anti.github.io/a11yforge/#order-builder" class="btn btn-primary">Request Custom Playwright Audit</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container">
+    <div class="demo-notice" role="region" aria-label="Proof-of-Work demo context">
+        <div>
+          <strong>Live Playwright Proof-of-Work Sample:</strong> Generated automatically by <code>cookie-auditor.js</code> against a simulated e-commerce storefront fixture with pre-consent trackers and buried dark patterns.
+        </div>
+        <div class="demo-notice-actions">
+          <a href="../benchmark-2026.html" class="btn btn-secondary">Back to 103-Site Benchmark</a>
+          <a href="https://jhon-anti.github.io/a11yforge/#order-builder" class="btn btn-primary">Hire / Order Audit</a>
+        </div>
+      </div>
+
+    <section class="summary-hero" aria-labelledby="report-title">
+      <span class="eyebrow">Playwright Pre-Consent &amp; Dark-Pattern Inspection</span>
+      <h1 id="report-title">Cookie Consent &amp; Tracker Compliance Report: https://demo-store.example (Simulated Fixture)</h1>
+      <p class="meta-line">
+        <strong>CMP Fingerprint:</strong> OneTrust (OneTrust DOM/SDK signature) &middot;
+        <strong>Consent Mode v2:</strong> Missing Default-Denied Gate &middot;
+        <strong>Audited:</strong> 2026-12-16 17:38:18 UTC
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Compliance Score</div>
+          <div class="kpi-val">0 / 100</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">GDPR / WCAG Risk</div>
+          <div class="kpi-val"><span class="badge badge-critical">CRITICAL</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Pre-Consent Cookies</div>
+          <div class="kpi-val">3 non-essential (3 total)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Pre-Consent Trackers</div>
+          <div class="kpi-val">3 firing pre-opt-in</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Clicks to Reject All</div>
+          <div class="kpi-val">2 (Buried)</div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="symmetry-heading">
+      <h2 id="symmetry-heading">1. Accept vs. Reject Button Symmetry &amp; WCAG 2.2 AA Measurements</h2>
+      <div class="table-wrap" role="region" aria-label="Scrollable table: Accept vs Reject symmetry metrics" tabindex="0">
+        <table>
+          <caption>Playwright Computed Geometry, Color Contrast &amp; Prominence Comparison</caption>
+          <thead>
+            <tr>
+              <th scope="col">Control Role</th>
+              <th scope="col">Label &amp; Selector</th>
+              <th scope="col">Target Size (SC 2.5.8)</th>
+              <th scope="col">Text Contrast (SC 1.4.3)</th>
+              <th scope="col">Visual Weight</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+      <th scope="row">Accept / Allow Control</th>
+      <td>&ldquo;Accept All Cookies&rdquo; (<code>#onetrust-accept-btn-handler</code>)</td>
+      <td>183.3 x 44 px <span class="badge badge-pass">PASS &ge;24px</span></td>
+      <td><code>#FFFFFF</code> on <code>#0A6847</code> &mdash; <strong>6.81:1</strong> <span class="badge badge-pass">PASS &ge;4.5:1</span></td>
+      <td>Solid CTA Button</td>
+    </tr>
+            <tr>
+      <th scope="row">Reject Control (Layer 2 Buried)</th>
+      <td>&ldquo;Reject All&rdquo; (<code>#onetrust-reject-all-handler</code>)</td>
+      <td>63.9 x 20 px <span class="badge badge-critical">FAIL &lt;24px</span></td>
+      <td><code>#94A3B8</code> on <code>#F1F5F9</code> &mdash; <strong>2.34:1</strong> <span class="badge badge-critical">FAIL &lt;4.5:1</span></td>
+      <td>Outlined Button</td>
+    </tr>
+            <tr>
+      <th scope="row">Preferences / Settings</th>
+      <td>&ldquo;Manage Preferences&rdquo; (<code>#onetrust-pc-btn-handler</code>)</td>
+      <td>119.4 x 18 px <span class="badge badge-critical">FAIL &lt;24px</span></td>
+      <td><code>#9AA5A0</code> on <code>#FFFFFF</code> &mdash; <strong>2.54:1</strong> <span class="badge badge-critical">FAIL &lt;4.5:1</span></td>
+      <td>Unstyled Text Link</td>
+    </tr>
+            <tr>
+      <th scope="row">Dismiss / Close Icon</th>
+      <td>&ldquo;×&rdquo; (<code>button.onetrust-close-btn-handler</code>)</td>
+      <td>16 x 16 px <span class="badge badge-critical">FAIL &lt;24px</span></td>
+      <td><code>#64748B</code> on <code>#FFFFFF</code> &mdash; <strong>4.76:1</strong> <span class="badge badge-pass">PASS &ge;4.5:1</span></td>
+      <td>Outlined Button</td>
+    </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="trackers-heading">
+      <h2 id="trackers-heading">2. Pre-Consent Scripts &amp; Network Beacons</h2>
+      <div class="table-wrap" role="region" aria-label="Scrollable table: Pre-consent tracker scripts and beacons" tabindex="0">
+        <table>
+          <caption>Third-Party Scripts &amp; Beacons Captured Before Any Banner Click</caption>
+          <thead>
+            <tr>
+              <th scope="col">Vendor</th>
+              <th scope="col">Category</th>
+              <th scope="col">Consent Timing</th>
+              <th scope="col">Captured Evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+          <td><strong>Google Analytics / GA4</strong></td>
+          <td>Analytics</td>
+          <td><span class="badge badge-critical">PRE-CONSENT FIRE</span></td>
+          <td><code>network:script: https://www.googletagmanager.com/gtag/js?id=G-DEMO12345 | script:src: https://www.googletagmanager.com/gtag/js?id=G-DEMO12345</code></td>
+        </tr>
+<tr>
+          <td><strong>Meta / Facebook Pixel</strong></td>
+          <td>Advertising</td>
+          <td><span class="badge badge-critical">PRE-CONSENT FIRE</span></td>
+          <td><code>network:script: https://connect.facebook.net/en_US/fbevents.js | script:src: https://connect.facebook.net/en_US/fbevents.js</code></td>
+        </tr>
+<tr>
+          <td><strong>Hotjar</strong></td>
+          <td>Session Replay</td>
+          <td><span class="badge badge-critical">PRE-CONSENT FIRE</span></td>
+          <td><code>network:script: https://static.hotjar.com/c/hotjar-99999.js | script:src: https://static.hotjar.com/c/hotjar-99999.js</code></td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="cookies-heading">
+      <h2 id="cookies-heading">3. Pre-Consent Cookies Written on Initial Load</h2>
+      <div class="table-wrap" role="region" aria-label="Scrollable table: Pre-consent cookies" tabindex="0">
+        <table>
+          <caption>Browser Cookies Captured Before User Interaction</caption>
+          <thead>
+            <tr>
+              <th scope="col">Cookie Name</th>
+              <th scope="col">Vendor</th>
+              <th scope="col">Category</th>
+              <th scope="col">Classification</th>
+              <th scope="col">Attributes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+          <td><code>_ga</code></td>
+          <td>Google Analytics / Ads</td>
+          <td>Analytics / Advertising</td>
+          <td><span class="badge badge-critical">NON_ESSENTIAL</span></td>
+          <td>Persistent &middot; SameSite=Lax</td>
+        </tr>
+<tr>
+          <td><code>_fbp</code></td>
+          <td>Meta Pixel</td>
+          <td>Advertising</td>
+          <td><span class="badge badge-critical">NON_ESSENTIAL</span></td>
+          <td>Persistent &middot; SameSite=Lax</td>
+        </tr>
+<tr>
+          <td><code>_hjSessionUser_123</code></td>
+          <td>Hotjar</td>
+          <td>Session Replay / Analytics</td>
+          <td><span class="badge badge-critical">NON_ESSENTIAL</span></td>
+          <td>Persistent &middot; SameSite=Lax</td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="findings-heading">
+      <h2 id="findings-heading">4. Violation Findings &amp; Remediation Patches</h2>
+      <article class="finding-card">
+          <div class="finding-meta">
+            <span class="badge badge-critical">CRITICAL</span>
+            <span class="framework-chip">GDPR Art. 5(3) / ePrivacy Directive</span>
+            <code>pre-consent-cookies</code>
+          </div>
+          <h3>1. 3 non-essential tracking cookie(s) written before user consent</h3>
+          <p><strong>Telemetry Evidence:</strong> _ga (Google Analytics / Ads), _fbp (Meta Pixel), _hjSessionUser_123 (Hotjar)</p>
+          <p><strong>Deterministic Fix:</strong> Block all analytics/advertising cookie writes until explicit opt-in consent is recorded. Gate tag execution via CMP consent callbacks or Consent Mode v2 default-denied.</p>
+        </article>
+<article class="finding-card">
+          <div class="finding-meta">
+            <span class="badge badge-critical">CRITICAL</span>
+            <span class="framework-chip">GDPR Art. 5(3) / CNIL / EDPB Guidelines</span>
+            <code>pre-consent-trackers</code>
+          </div>
+          <h3>2. 3 analytics/advertising tracker script(s) loaded before consent interaction</h3>
+          <p><strong>Telemetry Evidence:</strong> Google Analytics / GA4 (Analytics), Meta / Facebook Pixel (Advertising), Hotjar (Session Replay)</p>
+          <p><strong>Deterministic Fix:</strong> Defer GA4, Meta Pixel, and Hotjar initialization behind CMP consent events (`OneTrust.OnConsentChanged` / `CookiebotOnAccept`) or configure `gtag(&quot;consent&quot;, &quot;default&quot;, { analytics_storage: &quot;denied&quot;, ad_storage: &quot;denied&quot; })`.</p>
+        </article>
+<article class="finding-card">
+          <div class="finding-meta">
+            <span class="badge badge-critical">CRITICAL</span>
+            <span class="framework-chip">EDPB Cookie Banner Taskforce / CNIL Dark Pattern Ban</span>
+            <code>missing-layer1-reject</code>
+          </div>
+          <h3>3. Accept All button present on Layer 1 without a symmetric Reject All control</h3>
+          <p><strong>Telemetry Evidence:</strong> Reject action (&quot;Reject All&quot;) is buried 2 clicks deep behind &quot;Manage Preferences&quot;.</p>
+          <p><strong>Deterministic Fix:</strong> Add a symmetric &quot;Reject All&quot; button directly on Layer 1 alongside &quot;Accept All&quot; with matching prominence and 1-click refusal.</p>
+        </article>
+<article class="finding-card">
+          <div class="finding-meta">
+            <span class="badge badge-serious">SERIOUS</span>
+            <span class="framework-chip">WCAG 2.2 SC 1.4.3 Contrast (Minimum) / EN 301 549 9.1.4.3</span>
+            <code>banner-contrast-failure</code>
+          </div>
+          <h3>4. 2 consent control(s) fail minimum 4.5:1 text contrast</h3>
+          <p><strong>Telemetry Evidence:</strong> &quot;Reject All&quot; (#onetrust-reject-all-handler): #94A3B8 on #F1F5F9 = 2.34:1 | &quot;Manage Preferences&quot; (#onetrust-pc-btn-handler): #9AA5A0 on #FFFFFF = 2.54:1</p>
+          <p><strong>Deterministic Fix:</strong> Adjust button text/surface hex values to achieve &gt;= 4.5:1 contrast across Accept, Reject, and Settings controls.</p>
+        </article>
+<article class="finding-card">
+          <div class="finding-meta">
+            <span class="badge badge-serious">SERIOUS</span>
+            <span class="framework-chip">EDPB / EU Digital Services Act Art. 25 (Dark Patterns)</span>
+            <code>accept-reject-asymmetry</code>
+          </div>
+          <h3>5. Visual and interactive asymmetry nudges users toward Accept over Reject</h3>
+          <p><strong>Telemetry Evidence:</strong> Accept (183.3x44px, 6.81:1, button=true) vs Reject (63.9x20px, 2.34:1, button=true).</p>
+          <p><strong>Deterministic Fix:</strong> Style Accept All and Reject All as visually equivalent buttons (equal height &gt;= 44px, equal font size, clear button boundary/fill, and &gt;= 4.5:1 text contrast).</p>
+        </article>
+<article class="finding-card">
+          <div class="finding-meta">
+            <span class="badge badge-serious">SERIOUS</span>
+            <span class="framework-chip">WCAG 2.2 SC 2.5.8 Target Size (Minimum) / EN 301 549 9.2.5.8</span>
+            <code>consent-target-size</code>
+          </div>
+          <h3>6. 3 consent control(s) measure smaller than 24x24 CSS pixels</h3>
+          <p><strong>Telemetry Evidence:</strong> &quot;Reject All&quot; (63.9x20px), &quot;Manage Preferences&quot; (119.4x18px), &quot;×&quot; (16x16px)</p>
+          <p><strong>Deterministic Fix:</strong> Enforce `min-width: 44px; min-height: 44px;` on all consent buttons, preference links, and modal close icons.</p>
+        </article>
+
+      <div class="patch-box">
+        <h3>Recommended Compliant Consent Banner + Consent Mode v2 Baseline</h3>
+        <pre><code>&lt;script&gt;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    analytics_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied'
+  });
+&lt;/script&gt;
+
+&lt;div role="dialog" aria-modal="false" aria-labelledby="cmp-heading" class="cmp-banner"&gt;
+  &lt;h2 id="cmp-heading"&gt;Cookie &amp;amp; Privacy Preferences&lt;/h2&gt;
+  &lt;p&gt;We use essential cookies to run this site and optional analytics only with your consent.&lt;/p&gt;
+  &lt;div class="cmp-actions"&gt;
+    &lt;button type="button" class="cmp-btn" onclick="rejectAllConsent()"&gt;Reject All&lt;/button&gt;
+    &lt;button type="button" class="cmp-btn" onclick="openPreferences()"&gt;Manage Preferences&lt;/button&gt;
+    &lt;button type="button" class="cmp-btn cmp-btn-primary" onclick="acceptAllConsent()"&gt;Accept All&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;style&gt;
+  .cmp-btn { min-width: 132px; min-height: 44px; padding: 10px 18px; font-size: 16px; border: 2px solid #0A6847; background: #FFFFFF; color: #0F172A; font-weight: 700; }
+  .cmp-btn-primary { background: #0A6847; color: #FFFFFF; }
+  .cmp-btn:focus-visible { outline: 3px solid #0A6847; outline-offset: 2px; }
+&lt;/style&gt;</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Audited with A11yForge Playwright Cookie Consent Auditor &middot; Standards: GDPR Art. 5(3), ePrivacy, EDPB, WCAG 2.2 AA.</div>
+      <div>
+        <a href="../benchmark-2026.html">103-Site Benchmark</a> &middot;
+        <a href="https://jhon-anti.github.io/a11yforge/">A11yForge Home</a> &middot;
+        <a href="https://jhon-anti.github.io/a11yforge/#order-builder">Order Audit</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -459,8 +459,8 @@
       </a>
       <nav aria-label="Primary navigation" class="nav-links">
         <a href="#live-scanner" class="nav-link">Live Scanner</a>
-        <a href="#benchmark" class="nav-link">24-Site Benchmark</a>
-        <a href="#mcp" class="nav-link">MCP &amp; CLI</a>
+        <a href="./benchmark-2026.html" class="nav-link">103-Site Benchmark</a>
+        <a href="#mcp" class="nav-link">MCP &amp; Action</a>
         <a href="#order-builder" class="nav-link">Pricing &amp; Order</a>
         <a href="https://github.com/Jhon-anti/a11yforge" class="btn btn-secondary">GitHub Repo</a>
       </nav>
@@ -478,7 +478,7 @@
       <div class="hero-actions">
         <a href="#live-scanner" class="btn btn-primary">Try Live Browser Scanner</a>
         <a href="#order-builder" class="btn btn-secondary">Order Site Audit Pack ($99)</a>
-        <a href="https://github.com/Jhon-anti/a11yforge" class="btn btn-secondary">Inspect Source &amp; CLI</a>
+        <a href="./benchmark-2026.html" class="btn btn-secondary">Read 103-Site Benchmark</a>
       </div>
     </section>
 
@@ -578,45 +578,55 @@
     </section>
 
     <section id="benchmark" class="section" aria-labelledby="bench-title">
-      <h2 id="bench-title">What Happened When We Scanned 24 Live Storefronts &amp; Agencies</h2>
+      <h2 id="bench-title">2026 Benchmark: 103 Live Sites Audited (566 Rule Violations · 3,790 DOM Nodes)</h2>
       <p class="section-lead">
-        Across 14 e-commerce storefronts and 10 boutique digital agencies in the EU, UK, US, and Canada, automated checks showed how common mechanical WCAG 2.2 AA regressions remain in production:
+        Across 103 production websites (digital agencies, e-commerce storefronts, Ontario AODA enterprises, and SaaS sites in the US, EU, UK &amp; Canada), automated browser scans showed <strong>100% of sites running 3rd-party JS overlays still failed WCAG 2.2 AA &amp; EN 301 549</strong>:
       </p>
       <div class="kpi-row">
-        <div class="kpi"><strong>55.5 / 100</strong><span>Median compliance score (range 0&ndash;84)</span></div>
-        <div class="kpi"><strong>95.8%</strong><span>Failed WCAG 2.2 SC 2.5.8 (24&times;24px targets)</span></div>
-        <div class="kpi"><strong>50.0%</strong><span>Failed color contrast (227 DOM nodes)</span></div>
-        <div class="kpi"><strong>33.3%</strong><span>Sticky headers hiding :focus-visible</span></div>
+        <div class="kpi"><strong>54 / 100</strong><span>Median compliance score (range 0&ndash;85)</span></div>
+        <div class="kpi"><strong>90.3%</strong><span>Failed WCAG 2.2 SC 2.5.8 (24&times;24px targets)</span></div>
+        <div class="kpi"><strong>57.3%</strong><span>Failed color contrast (649 DOM nodes)</span></div>
+        <div class="kpi"><strong>100%</strong><span>JS overlay sites still failing WCAG 2.2 / EAA</span></div>
+      </div>
+      <div class="action-row" style="margin-top: 16px;">
+        <a href="./benchmark-2026.html" class="btn btn-primary">Explore Full 103-Site Benchmark</a>
+        <a href="./demos/wcag-lms-portal-demo.html" class="btn btn-secondary">Demo: WCAG 2.2 LMS Portal (100/100)</a>
+        <a href="./demos/vpat-25-webapp-sample.html" class="btn btn-secondary">Demo: VPAT 2.5 Report</a>
+        <a href="./demos/cookie-consent-auditor-sample.html" class="btn btn-secondary">Demo: Cookie Consent Auditor</a>
       </div>
     </section>
 
     <section id="mcp" class="section" aria-labelledby="mcp-title">
-      <h2 id="mcp-title">Run A11yForge Inside Cursor, Claude Code, Antigravity or CLI (1-Command npx)</h2>
+      <h2 id="mcp-title">Run A11yForge v1.1.0 in Cursor, Claude Code, Antigravity or GitHub Actions CI</h2>
       <p class="section-lead">
-        Runs locally with Node.js &ge;20 and Chrome/Chromium&mdash;zero external LLM API calls or client source leaving your machine.
+        Listed on the Official MCP Registry (<code>io.github.jhon-anti/a11yforge</code>) &amp; <code>mcpservers.org</code>. Runs locally with Node.js &ge;20 and Chrome/Chromium&mdash;zero external LLM API calls or client source leaving your machine.
       </p>
       <div class="mcp-grid">
         <div class="card">
-          <h3>4 Deterministic MCP Tools</h3>
+          <h3>4 MCP Tools + GitHub Action Gate</h3>
           <ul>
             <li><code>audit_url</code> &mdash; Live Chromium + WCAG 2.2 scan with SSRF guard</li>
             <li><code>audit_html</code> &mdash; Inspect components before shipping</li>
             <li><code>fix_color_contrast</code> &mdash; Exact hue-preserving AA/AAA hex solver</li>
             <li><code>generate_eaa_statement</code> &mdash; Directive (EU) 2019/882 + VPAT 2.5</li>
           </ul>
-          <a href="https://github.com/Jhon-anti/a11yforge/releases/tag/v1.0.0" class="btn btn-secondary">View v1.0.0 Release &amp; Docs</a>
+          <pre><code>uses: Jhon-anti/a11yforge@v1.1.0
+with:
+  target: "https://example.com"
+  fail-under: "80"</code></pre>
+          <a href="https://github.com/Jhon-anti/a11yforge/releases/tag/v1.1.0" class="btn btn-secondary">View v1.1.0 Release &amp; Action Docs</a>
         </div>
         <div class="card">
-          <h3><code>mcp_config.json</code> &amp; Instant CLI</h3>
+          <h3><code>.mcp.json</code> &amp; Instant CLI</h3>
           <pre><code id="mcp-config-snippet">{
   "mcpServers": {
     "a11yforge": {
       "command": "npx",
-      "args": ["-y", "--package=github:Jhon-anti/a11yforge", "a11yforge-mcp"]
+      "args": ["-y", "github:Jhon-anti/a11yforge", "mcp"]
     }
   }
 }</code></pre>
-          <pre><code>npx -y --package=github:Jhon-anti/a11yforge a11yforge scan https://example.com --out report.html</code></pre>
+          <pre><code>npx -y --package=github:Jhon-anti/a11yforge a11yforge scan https://example.com --out report.html --fail-under 80</code></pre>
           <div class="action-row">
             <button type="button" id="copy-mcp-snippet-btn" class="btn btn-secondary">Copy MCP Config JSON</button>
           </div>

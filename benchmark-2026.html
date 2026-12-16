@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 State of Web Accessibility Benchmark (103 Production Sites) &mdash; A11yForge</title>
+  <meta name="description" content="Anonymized 103-site WCAG 2.2 AA, EN 301 549 (EAA), and Ontario AODA benchmark across Web Agencies, E-Commerce, Ontario Enterprises, and JS Overlay Widgets." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A6847'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' font-weight='700' fill='%23FFFFFF'%3EA11Y%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-muted: #F1F5F9;
+      --ink: #0F172A;
+      --ink-secondary: #334155;
+      --muted: #475569;
+      --border: #CBD5E1;
+      --border-strong: #475569;
+      --primary: #0A6847;
+      --primary-hover: #085238;
+      --primary-ink: #FFFFFF;
+      --primary-soft: #EBF5F0;
+      --crimson: #B42318;
+      --crimson-soft: #FDF2F2;
+      --amber: #854D00;
+      --amber-soft: #FEF6E8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    a { color: var(--primary); font-weight: 600; }
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px rgba(10, 104, 71, 0.18);
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 1000;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 18px;
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary);
+      color: var(--primary-ink);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .skip-link:focus { left: 16px; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 4px 8px 4px 0;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.12rem;
+    }
+    .brand-badge {
+      background: var(--primary);
+      color: var(--primary-ink);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.94rem;
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    .nav-link:hover {
+      background: var(--surface-muted);
+      border-color: var(--border-strong);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+    .btn-primary { background: var(--primary); color: var(--primary-ink); }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--surface-muted); }
+
+    main { padding: 32px 0 64px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.45rem;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .hero-copy {
+      margin: 0 0 20px;
+      max-width: 820px;
+      color: var(--ink-secondary);
+      font-size: 1.03rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .section { margin-top: 40px; }
+    .section-lead {
+      margin: 0 0 18px;
+      max-width: 820px;
+      color: var(--ink-secondary);
+      font-size: 0.98rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.18;
+      margin-bottom: 6px;
+    }
+    .kpi-label {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .tab-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 16px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn:hover { background: var(--surface-muted); border-color: var(--border); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-ink);
+      border-color: var(--primary);
+    }
+
+    .tab-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .tab-panel[hidden] { display: none; }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-sub { margin: 4px 0 0; color: var(--muted); font-size: 0.94rem; }
+    .count-pill {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .risk-summary-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .badge-critical { background: var(--crimson-soft); color: var(--crimson); border-color: var(--crimson); }
+    .badge-serious { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+    .badge-pass { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+    .badge-neutral { background: var(--surface-muted); color: var(--ink-secondary); border-color: var(--border-strong); }
+
+    .table-wrap { overflow-x: auto; margin-top: 16px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    caption {
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-muted);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-muted);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre code { background: transparent; padding: 0; font-size: 0.86rem; }
+    pre {
+      margin: 0 0 12px;
+      padding: 14px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .rate-cell { min-width: 170px; }
+    .bar-track {
+      height: 8px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      min-width: 0;
+    }
+    .card p { margin: 0 0 12px; color: var(--ink-secondary); font-size: 0.94rem; }
+    .compare-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-row:last-child { border-bottom: 0; }
+    .sr-status {
+      min-height: 22px;
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .cta-banner {
+      background: var(--primary-soft);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    .cta-banner p { margin: 4px 0 0; color: var(--ink-secondary); max-width: 650px; }
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      color: var(--ink-secondary);
+      font-size: 0.92rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 4px 8px;
+    }
+    @media (max-width: 720px) {
+      .hero { padding: 20px; }
+      .tab-panel { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="https://jhon-anti.github.io/a11yforge/" class="brand">
+        <span class="brand-badge" aria-hidden="true">A11Y</span>
+        <span>A11yForge</span>
+      </a>
+      <nav aria-label="Primary benchmark navigation" class="nav-links">
+        <a href="#segments" class="nav-link">Segment Breakdown</a>
+        <a href="#overlays" class="nav-link">Overlay Findings</a>
+        <a href="#demos" class="nav-link">Live Proof-of-Work</a>
+        <a href="#quickstart" class="nav-link">CLI, MCP &amp; CI</a>
+        <a href="https://jhon-anti.github.io/a11yforge/#order-builder" class="btn btn-primary">Order Audit ($99)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container">
+    <section class="hero" aria-labelledby="hero-heading">
+      <span class="eyebrow">2026 Empirical Accessibility Telemetry &middot; Strictly Anonymized</span>
+      <h1 id="hero-heading">2026 State of WCAG 2.2 AA &amp; EAA Accessibility: 103 Live Production Sites Audited</h1>
+      <p class="hero-copy">
+        We scanned <strong>103 unique production websites</strong> across the US, European Union, United Kingdom, and Canada using real headless Chromium, <code>axe-core</code>, and A11yForge&rsquo;s WCAG 2.2 SC 2.5.8 target-size &amp; SC 2.4.11 focus-obscuration probes.
+        <strong>Zero sites (0/103) passed with zero automated violations</strong>, and sites running third-party JS overlay widgets scored <strong>worse</strong> on average than sites without overlays.
+      </p>
+      <div class="hero-actions">
+        <a href="#segments" class="btn btn-primary">Explore Segment Telemetry</a>
+        <a href="https://jhon-anti.github.io/a11yforge/#order-builder" class="btn btn-secondary">Request Full Site Fix Pack ($99)</a>
+        <a href="https://jhon-anti.github.io/a11yforge/" class="btn btn-secondary">Try Live In-Browser Scanner</a>
+      </div>
+
+      <div class="kpi-grid" aria-label="Overall 103-site headline metrics">
+        <div class="kpi-card">
+          <div class="kpi-value">54 / 100</div>
+          <div class="kpi-label">Median WCAG 2.2 AA Score (Mean 53.1, Range 0&ndash;85)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">81.6%</div>
+          <div class="kpi-label">Critical or High EAA / ADA / AODA Risk (84 of 103 sites)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">90.3%</div>
+          <div class="kpi-label">Failed WCAG 2.2 SC 2.5.8 (&lt;24&times;24px targets)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">3,790</div>
+          <div class="kpi-label">Total Failing DOM Nodes (566 rule failures)</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="segments" class="section" aria-labelledby="segments-heading">
+      <h2 id="segments-heading">Interactive Segment Telemetry (103 Anonymized Sites)</h2>
+      <p class="section-lead">
+        Inspect anonymized aggregate scores, risk tiers, and top WCAG 2.2 / EN 301 549 rule violations by cohort. Primary industry composition: <strong>Web Agencies &amp; Studios (67)</strong>, <strong>E-Commerce Storefronts (23)</strong>, and <strong>B2B SaaS &amp; Enterprise (13, including 11 Ontario AODA organizations)</strong> = 103 sites, plus the cross-cutting <strong>JS Overlay Widgets cohort (15)</strong>.
+      </p>
+
+      <div role="tablist" aria-label="Benchmark industry segments" class="tablist">
+        <button
+        type="button"
+        role="tab"
+        id="tab-all"
+        aria-selected="true"
+        aria-controls="panel-all"
+        tabindex="0"
+        class="tab-btn"
+      >All Audited Production Sites (103)</button>
+<button
+        type="button"
+        role="tab"
+        id="tab-agencies"
+        aria-selected="false"
+        aria-controls="panel-agencies"
+        tabindex="-1"
+        class="tab-btn"
+      >Web Agencies &amp; Digital Studios (67)</button>
+<button
+        type="button"
+        role="tab"
+        id="tab-ecommerce"
+        aria-selected="false"
+        aria-controls="panel-ecommerce"
+        tabindex="-1"
+        class="tab-btn"
+      >E-Commerce Storefronts (23)</button>
+<button
+        type="button"
+        role="tab"
+        id="tab-aoda"
+        aria-selected="false"
+        aria-controls="panel-aoda"
+        tabindex="-1"
+        class="tab-btn"
+      >Ontario AODA Enterprises (11)</button>
+<button
+        type="button"
+        role="tab"
+        id="tab-overlays"
+        aria-selected="false"
+        aria-controls="panel-overlays"
+        tabindex="-1"
+        class="tab-btn"
+      >Sites Using JS Overlay Widgets (15)</button>
+      </div>
+
+      <div role="tabpanel" id="panel-all" aria-labelledby="tab-all" class="tab-panel" >
+    <div class="panel-header">
+      <div>
+        <h3>All Audited Production Sites <span class="count-pill">n = 103 sites</span></h3>
+        <p class="panel-sub">Complete 103-site cross-industry benchmark across North America, the European Union, and the United Kingdom.</p>
+      </div>
+      <div class="risk-summary-pills" aria-label="Risk tier breakdown">
+        <span class="badge badge-critical">Critical Risk: 52</span>
+        <span class="badge badge-serious">High Risk: 32</span>
+        <span class="badge badge-neutral">Moderate: 19</span>
+        <span class="badge badge-pass">0-Violation Sites: 0</span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value">54 / 100</div>
+        <div class="kpi-label">Median WCAG Score (Mean 53.1, Range 0&ndash;85)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">81.6%</div>
+        <div class="kpi-label">Critical or High Legal Risk (84 of 103 sites)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">90.3%</div>
+        <div class="kpi-label">Failed SC 2.5.8 Target Size (&lt;24&times;24px)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">57.3%</div>
+        <div class="kpi-label">Failed Color Contrast (649 DOM nodes)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">39.8%</div>
+        <div class="kpi-label">Focus Ring Hidden / Obscured (41 sites)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">3,790</div>
+        <div class="kpi-label">Failing DOM Nodes (36.8 avg/site, 50 missing link names)</div>
+      </div>
+    </div>
+
+    <div class="table-wrap" role="region" aria-label="Scrollable table: Top rules for All Audited Production Sites" tabindex="0">
+      <table>
+        <caption>Top WCAG 2.2 &amp; EN 301 549 Rule Failures &mdash; All Audited Production Sites</caption>
+        <thead>
+          <tr>
+            <th scope="col">Rule ID</th>
+            <th scope="col">Impact</th>
+            <th scope="col">EN 301 549 &amp; WCAG Criterion</th>
+            <th scope="col">Affected Sites</th>
+            <th scope="col">Failing Nodes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+        <td><code>target-size-minimum</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.5.8</code> &middot; 2.5.8 Target Size (Minimum)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>93</strong> / 103 (90.3%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:90%"></div></div>
+          </div>
+        </td>
+        <td>773</td>
+      </tr>
+<tr>
+        <td><code>region</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.1.3.1</code> &middot; 1.3.1 Info and Relationships</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>66</strong> / 103 (64.1%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:64%"></div></div>
+          </div>
+        </td>
+        <td>876</td>
+      </tr>
+<tr>
+        <td><code>color-contrast</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.1.4.3</code> &middot; 1.4.3 Contrast (Minimum)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>59</strong> / 103 (57.3%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:57%"></div></div>
+          </div>
+        </td>
+        <td>649</td>
+      </tr>
+<tr>
+        <td><code>link-name</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.4.4</code> &middot; 2.4.4 Link Purpose (In Context)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>50</strong> / 103 (48.5%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:49%"></div></div>
+          </div>
+        </td>
+        <td>262</td>
+      </tr>
+<tr>
+        <td><code>focus-visible-obscured</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.4.7</code> &middot; 2.4.7 Focus Visible</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>41</strong> / 103 (39.8%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:40%"></div></div>
+          </div>
+        </td>
+        <td>237</td>
+      </tr>
+<tr>
+        <td><code>heading-order</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.1.3.1</code> &middot; 1.3.1 Info and Relationships</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>35</strong> / 103 (34.0%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:34%"></div></div>
+          </div>
+        </td>
+        <td>69</td>
+      </tr>
+<tr>
+        <td><code>landmark-unique</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.4.1.2</code> &middot; 4.1.2 Name, Role, Value</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>28</strong> / 103 (27.2%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:27%"></div></div>
+          </div>
+        </td>
+        <td>33</td>
+      </tr>
+<tr>
+        <td><code>target-size</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.5.8</code> &middot; 2.5.8 Target Size (Minimum)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>20</strong> / 103 (19.4%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:19%"></div></div>
+          </div>
+        </td>
+        <td>146</td>
+      </tr>
+<tr>
+        <td><code>label-content-name-mismatch</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.5.3</code> &middot; 2.5.3 Elements must have their visible text as part of their accessible name</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>17</strong> / 103 (16.5%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:17%"></div></div>
+          </div>
+        </td>
+        <td>100</td>
+      </tr>
+<tr>
+        <td><code>image-alt</code></td>
+        <td><span class="badge badge-critical">CRITICAL</span></td>
+        <td><code>9.1.1.1</code> &middot; 1.1.1 Non-text Content</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>14</strong> / 103 (13.6%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:14%"></div></div>
+          </div>
+        </td>
+        <td>331</td>
+      </tr>
+<tr>
+        <td><code>landmark-one-main</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.1.3.1</code> &middot; 1.3.1 Info and Relationships</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>14</strong> / 103 (13.6%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:14%"></div></div>
+          </div>
+        </td>
+        <td>14</td>
+      </tr>
+<tr>
+        <td><code>aria-prohibited-attr</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.4.1.2</code> &middot; 4.1.2 Name, Role, Value</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>12</strong> / 103 (11.7%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:12%"></div></div>
+          </div>
+        </td>
+        <td>52</td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<div role="tabpanel" id="panel-agencies" aria-labelledby="tab-agencies" class="tab-panel" hidden>
+    <div class="panel-header">
+      <div>
+        <h3>Web Agencies &amp; Digital Studios <span class="count-pill">n = 67 sites</span></h3>
+        <p class="panel-sub">Boutique &amp; mid-market digital agencies building client web experiences across EU, UK, US, and Canada.</p>
+      </div>
+      <div class="risk-summary-pills" aria-label="Risk tier breakdown">
+        <span class="badge badge-critical">Critical Risk: 29</span>
+        <span class="badge badge-serious">High Risk: 20</span>
+        <span class="badge badge-neutral">Moderate: 18</span>
+        <span class="badge badge-pass">0-Violation Sites: 0</span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value">59 / 100</div>
+        <div class="kpi-label">Median WCAG Score (Mean 56.4, Range 13&ndash;85)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">73.1%</div>
+        <div class="kpi-label">Critical or High Legal Risk (49 of 67 sites)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">86.6%</div>
+        <div class="kpi-label">Failed SC 2.5.8 Target Size (&lt;24&times;24px)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">55.2%</div>
+        <div class="kpi-label">Failed Color Contrast (349 DOM nodes)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">38.8%</div>
+        <div class="kpi-label">Focus Ring Hidden / Obscured (26 sites)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">2,383</div>
+        <div class="kpi-label">Failing DOM Nodes (35.6 avg/site, 33 missing link names)</div>
+      </div>
+    </div>
+
+    <div class="table-wrap" role="region" aria-label="Scrollable table: Top rules for Web Agencies &amp; Digital Studios" tabindex="0">
+      <table>
+        <caption>Top WCAG 2.2 &amp; EN 301 549 Rule Failures &mdash; Web Agencies &amp; Digital Studios</caption>
+        <thead>
+          <tr>
+            <th scope="col">Rule ID</th>
+            <th scope="col">Impact</th>
+            <th scope="col">EN 301 549 &amp; WCAG Criterion</th>
+            <th scope="col">Affected Sites</th>
+            <th scope="col">Failing Nodes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+        <td><code>target-size-minimum</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.5.8</code> &middot; 2.5.8 Target Size (Minimum)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>58</strong> / 67 (86.6%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:87%"></div></div>
+          </div>
+        </td>
+        <td>430</td>
+      </tr>
+<tr>
+        <td><code>region</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.1.3.1</code> &middot; 1.3.1 Info and Relationships</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>42</strong> / 67 (62.7%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:63%"></div></div>
+          </div>
+        </td>
+        <td>696</td>
+      </tr>
+<tr>
+        <td><code>color-contrast</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.1.4.3</code> &middot; 1.4.3 Contrast (Minimum)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>37</strong> / 67 (55.2%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:55%"></div></div>
+          </div>
+        </td>
+        <td>349</td>
+      </tr>
+<tr>
+        <td><code>link-name</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.4.4</code> &middot; 2.4.4 Link Purpose (In Context)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>33</strong> / 67 (49.3%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:49%"></div></div>
+          </div>
+        </td>
+        <td>186</td>
+      </tr>
+<tr>
+        <td><code>focus-visible-obscured</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.4.7</code> &middot; 2.4.7 Focus Visible</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>26</strong> / 67 (38.8%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:39%"></div></div>
+          </div>
+        </td>
+        <td>133</td>
+      </tr>
+<tr>
+        <td><code>heading-order</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.1.3.1</code> &middot; 1.3.1 Info and Relationships</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>21</strong> / 67 (31.3%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:31%"></div></div>
+          </div>
+        </td>
+        <td>43</td>
+      </tr>
+<tr>
+        <td><code>landmark-unique</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.4.1.2</code> &middot; 4.1.2 Name, Role, Value</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>13</strong> / 67 (19.4%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:19%"></div></div>
+          </div>
+        </td>
+        <td>16</td>
+      </tr>
+<tr>
+        <td><code>landmark-one-main</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.1.3.1</code> &middot; 1.3.1 Info and Relationships</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>13</strong> / 67 (19.4%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:19%"></div></div>
+          </div>
+        </td>
+        <td>13</td>
+      </tr>
+<tr>
+        <td><code>target-size</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.5.8</code> &middot; 2.5.8 Target Size (Minimum)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>10</strong> / 67 (14.9%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:15%"></div></div>
+          </div>
+        </td>
+        <td>90</td>
+      </tr>
+<tr>
+        <td><code>label-content-name-mismatch</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.5.3</code> &middot; 2.5.3 Elements must have their visible text as part of their accessible name</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>10</strong> / 67 (14.9%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:15%"></div></div>
+          </div>
+        </td>
+        <td>70</td>
+      </tr>
+<tr>
+        <td><code>aria-prohibited-attr</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.4.1.2</code> &middot; 4.1.2 Name, Role, Value</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>9</strong> / 67 (13.4%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:13%"></div></div>
+          </div>
+        </td>
+        <td>45</td>
+      </tr>
+<tr>
+        <td><code>image-alt</code></td>
+        <td><span class="badge badge-critical">CRITICAL</span></td>
+        <td><code>9.1.1.1</code> &middot; 1.1.1 Non-text Content</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>8</strong> / 67 (11.9%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:12%"></div></div>
+          </div>
+        </td>
+        <td>221</td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<div role="tabpanel" id="panel-ecommerce" aria-labelledby="tab-ecommerce" class="tab-panel" hidden>
+    <div class="panel-header">
+      <div>
+        <h3>E-Commerce Storefronts <span class="count-pill">n = 23 sites</span></h3>
+        <p class="panel-sub">Direct-to-consumer retail, apparel, home goods, and specialty storefronts tested on desktop viewports.</p>
+      </div>
+      <div class="risk-summary-pills" aria-label="Risk tier breakdown">
+        <span class="badge badge-critical">Critical Risk: 14</span>
+        <span class="badge badge-serious">High Risk: 8</span>
+        <span class="badge badge-neutral">Moderate: 1</span>
+        <span class="badge badge-pass">0-Violation Sites: 0</span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value">51 / 100</div>
+        <div class="kpi-label">Median WCAG Score (Mean 47.7, Range 0&ndash;82)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">95.7%</div>
+        <div class="kpi-label">Critical or High Legal Risk (22 of 23 sites)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">100.0%</div>
+        <div class="kpi-label">Failed SC 2.5.8 Target Size (&lt;24&times;24px)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">60.9%</div>
+        <div class="kpi-label">Failed Color Contrast (281 DOM nodes)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">34.8%</div>
+        <div class="kpi-label">Focus Ring Hidden / Obscured (8 sites)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">1,048</div>
+        <div class="kpi-label">Failing DOM Nodes (45.6 avg/site, 10 missing link names)</div>
+      </div>
+    </div>
+
+    <div class="table-wrap" role="region" aria-label="Scrollable table: Top rules for E-Commerce Storefronts" tabindex="0">
+      <table>
+        <caption>Top WCAG 2.2 &amp; EN 301 549 Rule Failures &mdash; E-Commerce Storefronts</caption>
+        <thead>
+          <tr>
+            <th scope="col">Rule ID</th>
+            <th scope="col">Impact</th>
+            <th scope="col">EN 301 549 &amp; WCAG Criterion</th>
+            <th scope="col">Affected Sites</th>
+            <th scope="col">Failing Nodes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+        <td><code>target-size-minimum</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.5.8</code> &middot; 2.5.8 Target Size (Minimum)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>23</strong> / 23 (100.0%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:100%"></div></div>
+          </div>
+        </td>
+        <td>245</td>
+      </tr>
+<tr>
+        <td><code>region</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.1.3.1</code> &middot; 1.3.1 Info and Relationships</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>16</strong> / 23 (69.6%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:70%"></div></div>
+          </div>
+        </td>
+        <td>96</td>
+      </tr>
+<tr>
+        <td><code>color-contrast</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.1.4.3</code> &middot; 1.4.3 Contrast (Minimum)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>14</strong> / 23 (60.9%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:61%"></div></div>
+          </div>
+        </td>
+        <td>281</td>
+      </tr>
+<tr>
+        <td><code>link-name</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.4.4</code> &middot; 2.4.4 Link Purpose (In Context)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>10</strong> / 23 (43.5%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:43%"></div></div>
+          </div>
+        </td>
+        <td>56</td>
+      </tr>
+<tr>
+        <td><code>focus-visible-obscured</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.4.7</code> &middot; 2.4.7 Focus Visible</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>8</strong> / 23 (34.8%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:35%"></div></div>
+          </div>
+        </td>
+        <td>52</td>
+      </tr>
+<tr>
+        <td><code>landmark-unique</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.4.1.2</code> &middot; 4.1.2 Name, Role, Value</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>8</strong> / 23 (34.8%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:35%"></div></div>
+          </div>
+        </td>
+        <td>10</td>
+      </tr>
+<tr>
+        <td><code>target-size</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.5.8</code> &middot; 2.5.8 Target Size (Minimum)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>7</strong> / 23 (30.4%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:30%"></div></div>
+          </div>
+        </td>
+        <td>48</td>
+      </tr>
+<tr>
+        <td><code>heading-order</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.1.3.1</code> &middot; 1.3.1 Info and Relationships</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>6</strong> / 23 (26.1%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:26%"></div></div>
+          </div>
+        </td>
+        <td>18</td>
+      </tr>
+<tr>
+        <td><code>image-alt</code></td>
+        <td><span class="badge badge-critical">CRITICAL</span></td>
+        <td><code>9.1.1.1</code> &middot; 1.1.1 Non-text Content</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>5</strong> / 23 (21.7%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:22%"></div></div>
+          </div>
+        </td>
+        <td>109</td>
+      </tr>
+<tr>
+        <td><code>label-content-name-mismatch</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.5.3</code> &middot; 2.5.3 Elements must have their visible text as part of their accessible name</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>5</strong> / 23 (21.7%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:22%"></div></div>
+          </div>
+        </td>
+        <td>25</td>
+      </tr>
+<tr>
+        <td><code>image-redundant-alt</code></td>
+        <td><span class="badge badge-neutral">MINOR</span></td>
+        <td><code>9.4.1.2</code> &middot; 4.1.2 Name, Role, Value</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>4</strong> / 23 (17.4%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:17%"></div></div>
+          </div>
+        </td>
+        <td>13</td>
+      </tr>
+<tr>
+        <td><code>scrollable-region-focusable</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.1.1</code> &middot; 2.1.1 Keyboard</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>4</strong> / 23 (17.4%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:17%"></div></div>
+          </div>
+        </td>
+        <td>6</td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<div role="tabpanel" id="panel-aoda" aria-labelledby="tab-aoda" class="tab-panel" hidden>
+    <div class="panel-header">
+      <div>
+        <h3>Ontario AODA Enterprises <span class="count-pill">n = 11 sites</span></h3>
+        <p class="panel-sub">Ontario private/enterprise organizations subject to AODA IASR O. Reg. 191/11 §14 compliance reporting.</p>
+      </div>
+      <div class="risk-summary-pills" aria-label="Risk tier breakdown">
+        <span class="badge badge-critical">Critical Risk: 8</span>
+        <span class="badge badge-serious">High Risk: 3</span>
+        <span class="badge badge-neutral">Moderate: 0</span>
+        <span class="badge badge-pass">0-Violation Sites: 0</span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value">49 / 100</div>
+        <div class="kpi-label">Median WCAG Score (Mean 43.2, Range 0&ndash;73)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">100.0%</div>
+        <div class="kpi-label">Critical or High Legal Risk (11 of 11 sites)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">90.9%</div>
+        <div class="kpi-label">Failed SC 2.5.8 Target Size (&lt;24&times;24px)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">63.6%</div>
+        <div class="kpi-label">Failed Color Contrast (16 DOM nodes)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">63.6%</div>
+        <div class="kpi-label">Focus Ring Hidden / Obscured (7 sites)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">290</div>
+        <div class="kpi-label">Failing DOM Nodes (26.4 avg/site, 5 missing link names)</div>
+      </div>
+    </div>
+
+    <div class="table-wrap" role="region" aria-label="Scrollable table: Top rules for Ontario AODA Enterprises" tabindex="0">
+      <table>
+        <caption>Top WCAG 2.2 &amp; EN 301 549 Rule Failures &mdash; Ontario AODA Enterprises</caption>
+        <thead>
+          <tr>
+            <th scope="col">Rule ID</th>
+            <th scope="col">Impact</th>
+            <th scope="col">EN 301 549 &amp; WCAG Criterion</th>
+            <th scope="col">Affected Sites</th>
+            <th scope="col">Failing Nodes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+        <td><code>target-size-minimum</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.5.8</code> &middot; 2.5.8 Target Size (Minimum)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>10</strong> / 11 (90.9%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:91%"></div></div>
+          </div>
+        </td>
+        <td>81</td>
+      </tr>
+<tr>
+        <td><code>focus-visible-obscured</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.4.7</code> &middot; 2.4.7 Focus Visible</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>7</strong> / 11 (63.6%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:64%"></div></div>
+          </div>
+        </td>
+        <td>52</td>
+      </tr>
+<tr>
+        <td><code>region</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.1.3.1</code> &middot; 1.3.1 Info and Relationships</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>7</strong> / 11 (63.6%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:64%"></div></div>
+          </div>
+        </td>
+        <td>47</td>
+      </tr>
+<tr>
+        <td><code>color-contrast</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.1.4.3</code> &middot; 1.4.3 Contrast (Minimum)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>7</strong> / 11 (63.6%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:64%"></div></div>
+          </div>
+        </td>
+        <td>16</td>
+      </tr>
+<tr>
+        <td><code>heading-order</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.1.3.1</code> &middot; 1.3.1 Info and Relationships</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>7</strong> / 11 (63.6%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:64%"></div></div>
+          </div>
+        </td>
+        <td>7</td>
+      </tr>
+<tr>
+        <td><code>landmark-unique</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.4.1.2</code> &middot; 4.1.2 Name, Role, Value</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>6</strong> / 11 (54.5%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:55%"></div></div>
+          </div>
+        </td>
+        <td>6</td>
+      </tr>
+<tr>
+        <td><code>link-name</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.4.4</code> &middot; 2.4.4 Link Purpose (In Context)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>5</strong> / 11 (45.5%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:45%"></div></div>
+          </div>
+        </td>
+        <td>15</td>
+      </tr>
+<tr>
+        <td><code>nested-interactive</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.1.1</code> &middot; 2.1.1 Keyboard</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>4</strong> / 11 (36.4%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:36%"></div></div>
+          </div>
+        </td>
+        <td>15</td>
+      </tr>
+<tr>
+        <td><code>target-size</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.5.8</code> &middot; 2.5.8 Target Size (Minimum)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>3</strong> / 11 (27.3%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:27%"></div></div>
+          </div>
+        </td>
+        <td>8</td>
+      </tr>
+<tr>
+        <td><code>aria-allowed-role</code></td>
+        <td><span class="badge badge-neutral">MINOR</span></td>
+        <td><code>9.4.1.2</code> &middot; 4.1.2 Name, Role, Value</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>2</strong> / 11 (18.2%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:18%"></div></div>
+          </div>
+        </td>
+        <td>12</td>
+      </tr>
+<tr>
+        <td><code>label-content-name-mismatch</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.5.3</code> &middot; 2.5.3 Elements must have their visible text as part of their accessible name</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>2</strong> / 11 (18.2%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:18%"></div></div>
+          </div>
+        </td>
+        <td>5</td>
+      </tr>
+<tr>
+        <td><code>label</code></td>
+        <td><span class="badge badge-critical">CRITICAL</span></td>
+        <td><code>9.3.3.2</code> &middot; 3.3.2 Labels or Instructions</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>2</strong> / 11 (18.2%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:18%"></div></div>
+          </div>
+        </td>
+        <td>3</td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<div role="tabpanel" id="panel-overlays" aria-labelledby="tab-overlays" class="tab-panel" hidden>
+    <div class="panel-header">
+      <div>
+        <h3>Sites Using JS Overlay Widgets <span class="count-pill">n = 15 sites</span></h3>
+        <p class="panel-sub">Sites running third-party JavaScript accessibility overlay widgets detected via runtime/DOM signatures.</p>
+      </div>
+      <div class="risk-summary-pills" aria-label="Risk tier breakdown">
+        <span class="badge badge-critical">Critical Risk: 9</span>
+        <span class="badge badge-serious">High Risk: 6</span>
+        <span class="badge badge-neutral">Moderate: 0</span>
+        <span class="badge badge-pass">0-Violation Sites: 0</span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value">51 / 100</div>
+        <div class="kpi-label">Median WCAG Score (Mean 46.3, Range 0&ndash;74)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">100.0%</div>
+        <div class="kpi-label">Critical or High Legal Risk (15 of 15 sites)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">93.3%</div>
+        <div class="kpi-label">Failed SC 2.5.8 Target Size (&lt;24&times;24px)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">53.3%</div>
+        <div class="kpi-label">Failed Color Contrast (43 DOM nodes)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">46.7%</div>
+        <div class="kpi-label">Focus Ring Hidden / Obscured (7 sites)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">550</div>
+        <div class="kpi-label">Failing DOM Nodes (36.7 avg/site, 9 missing link names)</div>
+      </div>
+    </div>
+
+    <div class="table-wrap" role="region" aria-label="Scrollable table: Top rules for Sites Using JS Overlay Widgets" tabindex="0">
+      <table>
+        <caption>Top WCAG 2.2 &amp; EN 301 549 Rule Failures &mdash; Sites Using JS Overlay Widgets</caption>
+        <thead>
+          <tr>
+            <th scope="col">Rule ID</th>
+            <th scope="col">Impact</th>
+            <th scope="col">EN 301 549 &amp; WCAG Criterion</th>
+            <th scope="col">Affected Sites</th>
+            <th scope="col">Failing Nodes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+        <td><code>target-size-minimum</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.5.8</code> &middot; 2.5.8 Target Size (Minimum)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>14</strong> / 15 (93.3%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:93%"></div></div>
+          </div>
+        </td>
+        <td>152</td>
+      </tr>
+<tr>
+        <td><code>region</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.1.3.1</code> &middot; 1.3.1 Info and Relationships</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>12</strong> / 15 (80.0%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:80%"></div></div>
+          </div>
+        </td>
+        <td>154</td>
+      </tr>
+<tr>
+        <td><code>link-name</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.4.4</code> &middot; 2.4.4 Link Purpose (In Context)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>9</strong> / 15 (60.0%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:60%"></div></div>
+          </div>
+        </td>
+        <td>32</td>
+      </tr>
+<tr>
+        <td><code>color-contrast</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.1.4.3</code> &middot; 1.4.3 Contrast (Minimum)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>8</strong> / 15 (53.3%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:53%"></div></div>
+          </div>
+        </td>
+        <td>43</td>
+      </tr>
+<tr>
+        <td><code>focus-visible-obscured</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.4.7</code> &middot; 2.4.7 Focus Visible</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>7</strong> / 15 (46.7%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:47%"></div></div>
+          </div>
+        </td>
+        <td>34</td>
+      </tr>
+<tr>
+        <td><code>aria-allowed-role</code></td>
+        <td><span class="badge badge-neutral">MINOR</span></td>
+        <td><code>9.4.1.2</code> &middot; 4.1.2 Name, Role, Value</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>5</strong> / 15 (33.3%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:33%"></div></div>
+          </div>
+        </td>
+        <td>34</td>
+      </tr>
+<tr>
+        <td><code>landmark-unique</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.4.1.2</code> &middot; 4.1.2 Name, Role, Value</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>5</strong> / 15 (33.3%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:33%"></div></div>
+          </div>
+        </td>
+        <td>7</td>
+      </tr>
+<tr>
+        <td><code>nested-interactive</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.1.1</code> &middot; 2.1.1 Keyboard</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>4</strong> / 15 (26.7%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:27%"></div></div>
+          </div>
+        </td>
+        <td>13</td>
+      </tr>
+<tr>
+        <td><code>heading-order</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.1.3.1</code> &middot; 1.3.1 Info and Relationships</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>4</strong> / 15 (26.7%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:27%"></div></div>
+          </div>
+        </td>
+        <td>4</td>
+      </tr>
+<tr>
+        <td><code>label-content-name-mismatch</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.5.3</code> &middot; 2.5.3 Elements must have their visible text as part of their accessible name</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>3</strong> / 15 (20.0%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:20%"></div></div>
+          </div>
+        </td>
+        <td>16</td>
+      </tr>
+<tr>
+        <td><code>image-alt</code></td>
+        <td><span class="badge badge-critical">CRITICAL</span></td>
+        <td><code>9.1.1.1</code> &middot; 1.1.1 Non-text Content</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>2</strong> / 15 (13.3%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:13%"></div></div>
+          </div>
+        </td>
+        <td>15</td>
+      </tr>
+<tr>
+        <td><code>target-size</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.5.8</code> &middot; 2.5.8 Target Size (Minimum)</td>
+        <td>
+          <div class="rate-cell">
+            <span><strong>2</strong> / 15 (13.3%)</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:13%"></div></div>
+          </div>
+        </td>
+        <td>9</td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+    </section>
+
+    <section id="overlays" class="section" aria-labelledby="overlays-heading">
+      <h2 id="overlays-heading">Why JS Overlay Widgets Failed 15 of 15 Real DOM Audits</h2>
+      <p class="section-lead">
+        Among the 103 audited websites, <strong>15 sites (14.6%)</strong> deployed third-party JavaScript accessibility overlay widgets. Every single overlay-equipped site still failed real Chromium + <code>axe-core</code> + keyboard probes, posting an average score <strong>8.0 points lower</strong> than sites without overlays.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>JS Overlay Cohort (n = 15) vs. Non-Overlay Sites (n = 88)</h3>
+          <div class="compare-row">
+            <span>Median / Mean WCAG 2.2 Score</span>
+            <strong>51 / 46.3 vs. 55.5 / 54.3</strong>
+          </div>
+          <div class="compare-row">
+            <span>Critical or High Legal Risk Rate</span>
+            <strong>100.0% vs. 78.4%</strong>
+          </div>
+          <div class="compare-row">
+            <span>Failed SC 2.5.8 Target Size (&lt;24px)</span>
+            <strong>93.3% vs. 89.8%</strong>
+          </div>
+          <div class="compare-row">
+            <span>Missing Link Accessible Name (<code>link-name</code>)</span>
+            <strong>60.0% vs. 46.6%</strong>
+          </div>
+          <div class="compare-row">
+            <span>Focus Ring Obscured / Missing (<code>focus-visible-obscured</code>)</span>
+            <strong>46.7% vs. 38.6%</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Geographic Distribution &amp; Regulatory Exposure</h3>
+          <p>All 103 audited domains operate in active enforcement jurisdictions (EAA June 2025, US ADA Title III / DOJ Web Rule, UK Equality Act, and Ontario AODA).</p>
+          <div class="table-wrap" role="region" aria-label="Scrollable table: Macro-region distribution" tabindex="0">
+            <table>
+              <caption>Audited Production Cohort by Macro-Region</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Jurisdiction / Region</th>
+                  <th scope="col">Sites</th>
+                  <th scope="col">Share</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+        <td>United States</td>
+        <td><strong>35</strong></td>
+        <td>34.0%</td>
+      </tr>
+<tr>
+        <td>European Union (EAA)</td>
+        <td><strong>28</strong></td>
+        <td>27.2%</td>
+      </tr>
+<tr>
+        <td>Canada &amp; Cross-Border (CA/US)</td>
+        <td><strong>20</strong></td>
+        <td>19.4%</td>
+      </tr>
+<tr>
+        <td>United Kingdom</td>
+        <td><strong>18</strong></td>
+        <td>17.5%</td>
+      </tr>
+<tr>
+        <td>US / EU Cross-Border</td>
+        <td><strong>1</strong></td>
+        <td>1.0%</td>
+      </tr>
+<tr>
+        <td>Ireland (EU)</td>
+        <td><strong>1</strong></td>
+        <td>1.0%</td>
+      </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules" class="section" aria-labelledby="rules-heading">
+      <h2 id="rules-heading">Most Frequent Mechanical Rule Failures Across All 103 Sites</h2>
+      <p class="section-lead">
+        Mechanical DOM, CSS, and keyboard defects accounted for the overwhelming majority of legal exposure &mdash; and every rule below is deterministically patchable at the HTML/CSS source level without recurring SaaS subscriptions.
+      </p>
+      <div class="table-wrap" role="region" aria-label="Scrollable table: Cross-cohort rule ID prevalence" tabindex="0">
+        <table>
+          <caption>Cross-Cohort Rule ID Prevalence (n = 103 sites, 3,790 failing DOM nodes)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Rule ID</th>
+              <th scope="col">Impact</th>
+              <th scope="col">EN 301 549 Clause</th>
+              <th scope="col">WCAG 2.2 Criterion</th>
+              <th scope="col">Sites Affected</th>
+              <th scope="col">Failing Nodes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+        <td><code>target-size-minimum</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.5.8</code></td>
+        <td>2.5.8 Target Size (Minimum)</td>
+        <td><strong>93</strong> (90.3%)</td>
+        <td>773</td>
+      </tr>
+<tr>
+        <td><code>region</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.1.3.1</code></td>
+        <td>1.3.1 Info and Relationships</td>
+        <td><strong>66</strong> (64.1%)</td>
+        <td>876</td>
+      </tr>
+<tr>
+        <td><code>color-contrast</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.1.4.3</code></td>
+        <td>1.4.3 Contrast (Minimum)</td>
+        <td><strong>59</strong> (57.3%)</td>
+        <td>649</td>
+      </tr>
+<tr>
+        <td><code>link-name</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.4.4</code></td>
+        <td>2.4.4 Link Purpose (In Context)</td>
+        <td><strong>50</strong> (48.5%)</td>
+        <td>262</td>
+      </tr>
+<tr>
+        <td><code>focus-visible-obscured</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.4.7</code></td>
+        <td>2.4.7 Focus Visible</td>
+        <td><strong>41</strong> (39.8%)</td>
+        <td>237</td>
+      </tr>
+<tr>
+        <td><code>heading-order</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.1.3.1</code></td>
+        <td>1.3.1 Info and Relationships</td>
+        <td><strong>35</strong> (34.0%)</td>
+        <td>69</td>
+      </tr>
+<tr>
+        <td><code>landmark-unique</code></td>
+        <td><span class="badge badge-neutral">MODERATE</span></td>
+        <td><code>9.4.1.2</code></td>
+        <td>4.1.2 Name, Role, Value</td>
+        <td><strong>28</strong> (27.2%)</td>
+        <td>33</td>
+      </tr>
+<tr>
+        <td><code>target-size</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.5.8</code></td>
+        <td>2.5.8 Target Size (Minimum)</td>
+        <td><strong>20</strong> (19.4%)</td>
+        <td>146</td>
+      </tr>
+<tr>
+        <td><code>label-content-name-mismatch</code></td>
+        <td><span class="badge badge-serious">SERIOUS</span></td>
+        <td><code>9.2.5.3</code></td>
+        <td>2.5.3 Elements must have their visible text as part of their accessible name</td>
+        <td><strong>17</strong> (16.5%)</td>
+        <td>100</td>
+      </tr>
+<tr>
+        <td><code>image-alt</code></td>
+        <td><span class="badge badge-critical">CRITICAL</span></td>
+        <td><code>9.1.1.1</code></td>
+        <td>1.1.1 Non-text Content</td>
+        <td><strong>14</strong> (13.6%)</td>
+        <td>331</td>
+      </tr>
+<tr>
+        <td><code>button-name</code></td>
+        <td><span class="badge badge-critical">CRITICAL</span></td>
+        <td><code>9.4.1.2</code></td>
+        <td>4.1.2 Name, Role, Value</td>
+        <td><strong>6</strong> (5.8%)</td>
+        <td>11</td>
+      </tr>
+<tr>
+        <td><code>label</code></td>
+        <td><span class="badge badge-critical">CRITICAL</span></td>
+        <td><code>9.3.3.2</code></td>
+        <td>3.3.2 Labels or Instructions</td>
+        <td><strong>3</strong> (2.9%)</td>
+        <td>4</td>
+      </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="demos" class="section" aria-labelledby="demos-heading">
+      <h2 id="demos-heading">Live Proof-of-Work Deliverables &amp; Audit Samples</h2>
+      <p class="section-lead">
+        Every A11yForge demo and generated deliverable is self-audited with our own Playwright + <code>axe-core</code> + WCAG 2.2 engine for 100/100 compliance.
+      </p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Playwright Cookie Consent Auditor Sample</h3>
+          <p>Automated GDPR / ePrivacy &amp; WCAG 2.2 audit inspecting pre-consent trackers, CMP fingerprinting (OneTrust, Cookiebot, CookieYes, Osano), and Accept/Reject button symmetry.</p>
+          <a href="./demos/cookie-consent-auditor-sample.html" class="btn btn-secondary">Inspect Cookie Audit Demo</a>
+        </article>
+        <article class="card">
+          <h3>WCAG 2.2 AA Student LMS Portal Demo</h3>
+          <p>Pure Vanilla HTML5/CSS/JS accessible Student LMS prototype featuring skip links, ARIA accordions with arrow-key support, live-region quiz feedback, and high-contrast toggle.</p>
+          <a href="./demos/wcag-lms-portal-demo.html" class="btn btn-secondary">Open LMS Portal Demo</a>
+        </article>
+        <article class="card">
+          <h3>VPAT 2.5 SaaS Conformance Report</h3>
+          <p>Procurement-ready VPAT 2.5 (Rev 508 + WCAG 2.2 AA + EN 301 549 + Ontario AODA) executive report for a sanitized web app with Before/After source patches.</p>
+          <a href="./demos/vpat-25-webapp-sample.html" class="btn btn-secondary">View VPAT 2.5 Sample</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section" aria-labelledby="quickstart-heading">
+      <h2 id="quickstart-heading">Run These Same Checks Locally via npx, MCP Server, or GitHub Action v1.1.0</h2>
+      <p class="section-lead">
+        Zero AI API keys or telemetry upload required. Run audits on your own machine or block regressions inside CI/CD pipelines.
+      </p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>1-Command npx CLI</h3>
+          <p>Audit any URL or local HTML file with Chrome/Chromium and export a white-label report.</p>
+          <pre><code id="snippet-npx">npx -y --package=github:Jhon-anti/a11yforge a11yforge scan https://example.com --out report.html</code></pre>
+          <button type="button" class="btn btn-secondary copy-btn" data-target="snippet-npx" data-label="npx CLI command">Copy npx Command</button>
+          <div class="sr-status" role="status" aria-live="polite"></div>
+        </article>
+
+        <article class="card">
+          <h3>MCP Server (<code>mcp_config.json</code>)</h3>
+          <p>Expose <code>audit_url</code>, <code>audit_html</code>, <code>fix_color_contrast</code>, and <code>generate_eaa_statement</code> to AI IDEs.</p>
+          <pre><code id="snippet-mcp">{
+  "mcpServers": {
+    "a11yforge": {
+      "command": "npx",
+      "args": ["-y", "--package=github:Jhon-anti/a11yforge", "a11yforge-mcp"]
+    }
+  }
+}</code></pre>
+          <button type="button" class="btn btn-secondary copy-btn" data-target="snippet-mcp" data-label="MCP JSON configuration">Copy MCP Config</button>
+          <div class="sr-status" role="status" aria-live="polite"></div>
+        </article>
+
+        <article class="card">
+          <h3>GitHub Action <code>v1.1.0</code></h3>
+          <p>Enforce minimum WCAG 2.2 AA score gates on every pull request before deploying.</p>
+          <pre><code id="snippet-gha">name: WCAG 2.2 &amp; EAA Gate
+on: [push, pull_request]
+jobs:
+  a11y-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Jhon-anti/a11yforge@v1.1.0
+        with:
+          target: https://your-staging-url.example
+          min-score: "85"
+          fail-on-critical: "true"</code></pre>
+          <button type="button" class="btn btn-secondary copy-btn" data-target="snippet-gha" data-label="GitHub Action v1.1.0 workflow">Copy Action YAML</button>
+          <div class="sr-status" role="status" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cta-heading">
+      <div class="cta-banner">
+        <div>
+          <h2 id="cta-heading">Want Your Site&rsquo;s Complete Before/After Code Patches &amp; VPAT / EAA Statement?</h2>
+          <p>
+            Skip $1,500+ agency retainers and broken JS overlays. Get an unredacted site fix pack ($99 flat, delivered within 2 hours), Founder Pro CLI + MCP ($49 one-time), or 10-Seat Agency Studio ($129 one-time).
+          </p>
+        </div>
+        <a href="https://jhon-anti.github.io/a11yforge/#order-builder" class="btn btn-primary">Open Audit Order Builder</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        A11yForge 2026 Public Benchmark (Updated 2026-12-16) &middot; Strictly anonymized aggregate telemetry across 103 audited domains.
+      </div>
+      <div class="footer-links">
+        <a href="https://jhon-anti.github.io/a11yforge/">Live Scanner</a>
+        <a href="https://jhon-anti.github.io/a11yforge/#order-builder">Order Builder</a>
+        <a href="https://github.com/Jhon-anti/a11yforge">GitHub</a>
+        <a href="./.well-known/ard.json">ARD Manifest</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  'use strict';
+  (function () {
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+    function activateTab(nextTab, moveFocus) {
+      tabs.forEach((tab) => {
+        const selected = tab === nextTab;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.setAttribute('tabindex', selected ? '0' : '-1');
+      });
+      const targetId = nextTab.getAttribute('aria-controls');
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== targetId;
+      });
+      if (moveFocus) {
+        nextTab.focus();
+      }
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateTab(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        let nextIndex = null;
+        if (e.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIndex = 0;
+        else if (e.key === 'End') nextIndex = tabs.length - 1;
+        if (nextIndex !== null) {
+          e.preventDefault();
+          activateTab(tabs[nextIndex], true);
+        }
+      });
+    });
+
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const targetId = btn.getAttribute('data-target');
+        const label = btn.getAttribute('data-label') || 'Snippet';
+        const codeEl = targetId ? document.getElementById(targetId) : null;
+        const statusEl = btn.parentElement ? btn.parentElement.querySelector('.sr-status') : null;
+        if (!codeEl) return;
+        try {
+          await navigator.clipboard.writeText(codeEl.textContent.trim());
+          if (statusEl) statusEl.textContent = label + ' copied to clipboard.';
+        } catch {
+          if (statusEl) statusEl.textContent = 'Clipboard unavailable — select and copy the code block manually.';
+        }
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
