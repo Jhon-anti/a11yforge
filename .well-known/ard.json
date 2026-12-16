@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "spec": "agentic-resource-discovery",
-  "id": "io.github.jhon-anti/a11yforge",
+  "id": "io.github.Jhon-anti/a11yforge",
   "name": "A11yForge",
   "version": "1.1.0",
   "description": "Zero-API-cost WCAG 2.2 AA, EN 301 549 v3.2.1 (European Accessibility Act), Ontario AODA, and US Section 508 audit engine with headless Chromium + axe-core probes, hue-preserving contrast solver, deterministic HTML/CSS patches, CLI, GitHub Action, and stdio MCP server.",
@@ -22,7 +22,7 @@
     "ADA Title III"
   ],
   "mcp": {
-    "package": "io.github.jhon-anti/a11yforge",
+    "package": "io.github.Jhon-anti/a11yforge",
     "server_name": "a11yforge-mcp",
     "transport": "stdio",
     "protocol": "jsonrpc-2.0",
