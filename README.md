@@ -1,18 +1,29 @@
 # A11yForge — White-Label EAA (EN 301 549) & WCAG 2.2 AA Compliance Engine
 
-[![Jhon-anti/a11yforge MCP server](https://glama.ai/mcp/servers/Jhon-anti/a11yforge/badges/score.svg)](https://glama.ai/mcp/servers/Jhon-anti/a11yforge)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/jhon-anti/a11yforge)
 
-> **Zero-API-Cost Accessibility Auditing, Deterministic Code Remediation, Legal EAA Statements, Web Studio, CLI & MCP Server.**  
-> *Motor determinista de auditoría de accesibilidad para la Ley Europea de Accesibilidad (EAA / EN 301 549 v3.2.1) y WCAG 2.2 AA — cero costes de API de IA, parches exactos de código, informes marca blanca y servidor MCP.*
+> **Zero-API-Cost Accessibility Auditing, Deterministic Code Remediation, Legal EAA & AODA Statements, Web Studio, CLI & MCP Server.**  
+> *Motor determinista de auditoría de accesibilidad para la Ley Europea de Accesibilidad (EAA / EN 301 549 v3.2.1), Ontario AODA y WCAG 2.2 AA — cero costes de API de IA, parches exactos de código, informes marca blanca y servidor MCP.*
 
-- **Website & Live Studio Info:** [https://jhon-anti.github.io/a11yforge/](https://jhon-anti.github.io/a11yforge/)
+- **Website, Live Scanner & Order Builder:** [https://jhon-anti.github.io/a11yforge/](https://jhon-anti.github.io/a11yforge/)
+- **MCP Directory Listing:** [mcpservers.org/servers/jhon-anti/a11yforge](https://mcpservers.org/servers/jhon-anti/a11yforge)
 - **Maintainer Contact:** [silvajhonpro1997@gmail.com](mailto:silvajhonpro1997@gmail.com)
 
 ---
 
-## Try Online on Glama
+## Commercial Licensing & Done-For-You Compliance Packs
 
-Browse A11yForge's exposed MCP tools (`audit_url`, `audit_html`, `generate_eaa_statement`, `fix_color_contrast`), inspect its quality score, and test the server online using [MCP Inspector](https://glama.ai/mcp/inspector) on our [Glama MCP Server listing](https://glama.ai/mcp/servers/Jhon-anti/a11yforge).
+While the core CLI and MCP server source is MIT-licensed for self-hosted/developer use, pre-built white-label studio packs, commercial license keys, and turnkey remediation deliverables are available with **one-time pricing** (no recurring SaaS fees):
+
+| Tier | Price | What You Get |
+| --- | --- | --- |
+| **Pro Studio (Lifetime)** | **$49 one-time** | Unlimited local white-label HTML/PDF exports, CLI & MCP IDE server |
+| **Done-For-You Site Fix Pack** | **$99 flat** | Unredacted WCAG 2.2 AA / EAA / Ontario AODA code patches + Legal Accessibility Statement + VPAT 2.5 summary delivered within 2 hours |
+| **Agency Team Pack (10 Seats)** | **$129 one-time** | Custom agency branding, client cover reports, CI/CD gates & MCP IDE server (`$12.90/seat`) |
+
+- **Order / Request Audit Online:** [https://jhon-anti.github.io/a11yforge/#order-builder](https://jhon-anti.github.io/a11yforge/#order-builder)
+- **Accepted Payment Rails:** Card / Direct Invoice Link, USDC / USDT (`Polygon`, `TRC-20`, `Base`), International Wire / ACH (`USD`), or Payoneer B2B
+- **Direct Inquiries & Instant License Key Issuance:** [silvajhonpro1997@gmail.com](mailto:silvajhonpro1997@gmail.com)
 
 ---
 
