@@ -6,7 +6,9 @@
 > *Motor determinista de auditoría de accesibilidad para la Ley Europea de Accesibilidad (EAA / EN 301 549 v3.2.1), Ontario AODA y WCAG 2.2 AA — cero costes de API de IA, parches exactos de código, informes marca blanca y servidor MCP.*
 
 - **Website, Live Scanner & Order Builder:** [https://jhon-anti.github.io/a11yforge/](https://jhon-anti.github.io/a11yforge/)
-- **MCP Directory Listing:** [mcpservers.org/servers/jhon-anti/a11yforge](https://mcpservers.org/servers/jhon-anti/a11yforge)
+- **2026 Web Accessibility & Overlay Benchmark (103 Live Sites):** [https://jhon-anti.github.io/a11yforge/benchmark-2026.html](https://jhon-anti.github.io/a11yforge/benchmark-2026.html) *(median score `54/100`; `90.3%` failed WCAG 2.2 24×24px targets; `100%` of overlay sites still failed)*
+- **Live Proof-of-Work Demos:** [WCAG 2.2 Student LMS Portal (100/100)](https://jhon-anti.github.io/a11yforge/demos/wcag-lms-portal-demo.html) · [VPAT 2.5 Web App Sample](https://jhon-anti.github.io/a11yforge/demos/vpat-25-webapp-sample.html) · [Playwright Cookie Consent Auditor](https://jhon-anti.github.io/a11yforge/demos/cookie-consent-auditor-sample.html)
+- **Official MCP Registry ID:** `io.github.jhon-anti/a11yforge` · **Directory:** [mcpservers.org/servers/jhon-anti/a11yforge](https://mcpservers.org/servers/jhon-anti/a11yforge)
 - **Maintainer Contact:** [silvajhonpro1997@gmail.com](mailto:silvajhonpro1997@gmail.com)
 
 ---
@@ -74,7 +76,7 @@ npm install
 # Optional if Chrome/Chromium is at a custom path:
 export CHROME_PATH=/usr/bin/google-chrome
 
-# Run automated test suite (8 test groups including Playwright E2E)
+# Run automated test suite (9 test groups including Playwright E2E and MCP v1.1.0)
 npm test
 ```
 
@@ -90,8 +92,12 @@ Run A11yForge directly from GitHub without cloning the repository first (require
 # Inspect CLI help and options
 npx -y --package=github:Jhon-anti/a11yforge a11yforge --help
 
-# Scan any live website and generate a standalone white-label HTML/PDF report
-npx -y --package=github:Jhon-anti/a11yforge a11yforge scan https://example.com --out report.html
+# Scan any live website and fail CI (exit code 2) if score < 80
+npx -y --package=github:Jhon-anti/a11yforge a11yforge scan https://example.com --out report.html --fail-under 80
+
+# Launch the stdio MCP server or Web Studio server directly
+npx -y github:Jhon-anti/a11yforge mcp
+npx -y github:Jhon-anti/a11yforge serve
 ```
 
 > **Note for npm 12+ users:** npm v12+ disables `git:` / `github:` package fetches by default (`EALLOWGIT`). If you hit `EALLOWGIT`, pass `--allow-git=all`:
@@ -103,10 +109,11 @@ You can also run from a local clone via `node bin/a11yforge.js` or install globa
 
 ### Scan a Live URL or Local HTML File
 ```bash
-# Full white-label report for a client website
+# Full white-label report for a client website with CI threshold gate
 node bin/a11yforge.js scan https://example.com \
   --out ./report-full.html \
   --json ./report-telemetry.json \
+  --fail-under 80 \
   --agency "Nordic A11y Studio" \
   --tagline "EAA & WCAG 2.2 AA Compliance Partner" \
   --color "#0A6847" \
@@ -120,9 +127,14 @@ node bin/a11yforge.js scan ./demo.html \
   --unlock-url "https://buy.polar.sh/your-checkout-link"
 ```
 
-#### CLI Options
+#### CLI Options & Subcommands
+- `a11yforge scan <url-or-html>` — Run Chromium + `axe-core` + WCAG 2.2 compliance audit
+- `a11yforge mcp` — Start the stdio JSON-RPC 2.0 MCP server
+- `a11yforge serve` — Start the Express Web Studio server on `PORT` (default `3456`)
+- `a11yforge keygen <email> [pro|agency]` — Generate offline HMAC license key
 - `--out <report.html>`: Write standalone white-label HTML/PDF report
 - `--json <out.json>`: Write structured JSON audit telemetry
+- `--fail-under <0-100>`: Exit with code `2` when compliance score is below threshold (CI/CD gate)
 - `--teaser`: Render prospect teaser report (top 3 patches + unlock CTA, hides full EAA statement)
 - `--agency <name>`: White-label agency name
 - `--tagline <text>`: White-label agency tagline
@@ -138,6 +150,38 @@ export A11YFORGE_LICENSE_SECRET="your-strong-secret"
 node bin/a11yforge.js keygen buyer@acme.eu pro
 node bin/a11yforge.js keygen studio@agency.eu agency
 ```
+
+---
+
+## GitHub Actions CI/CD Gate (`Jhon-anti/a11yforge@v1.1.0`)
+
+Add deterministic WCAG 2.2 AA & EN 301 549 (EAA) regression checks to any pull request or deployment pipeline. Outputs `compliance-score`, `total-violations`, `report-path`, and writes a compliance summary table directly to `$GITHUB_STEP_SUMMARY`:
+
+```yaml
+name: Accessibility Compliance Gate
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  a11yforge-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run A11yForge WCAG 2.2 & EAA Audit
+        id: a11y
+        uses: Jhon-anti/a11yforge@v1.1.0
+        with:
+          target: "https://staging.example.com"
+          fail-under: "80"
+          output-html: "a11yforge-report.html"
+          output-json: "a11yforge-audit.json"
+          agency-name: "Engineering QA"
+```
+
+*(Optional input `license-key` unlocks full white-label reports when paired with a Pro or Agency Team key.)*
 
 ---
 
@@ -159,31 +203,27 @@ npm start
 
 ---
 
-## MCP Server Setup (`a11yforge-mcp`)
+## MCP Server Setup (`io.github.jhon-anti/a11yforge`)
 
-A11yForge ships a zero-dependency **Model Context Protocol (MCP)** stdio JSON-RPC 2.0 server (`src/mcp/server.js`) exposing 4 tools:
+A11yForge ships a zero-dependency **Model Context Protocol (MCP)** stdio JSON-RPC 2.0 server (`src/mcp/server.js`, v1.1.0) packaged with `.mcp.json`, `glama.json`, and Official MCP Registry `server.json` (`io.github.jhon-anti/a11yforge`):
 
-1. `audit_url` — Audit a public `http://` / `https://` URL against WCAG 2.2 AA & EN 301 549
-2. `audit_html` — Audit raw HTML markup and return compliance score + code patches
-3. `generate_eaa_statement` — Generate Directive (EU) 2019/882 Legal Statement + VPAT 2.5 matrix
-4. `fix_color_contrast` — Calculate nearest hue-preserving WCAG AA/AAA foreground hex color
+- **4 Read-Only Annotated Tools:**
+  1. `audit_url` — Audit a public `http://` / `https://` URL against WCAG 2.2 AA & EN 301 549
+  2. `audit_html` — Audit raw HTML markup and return compliance score + code patches
+  3. `generate_eaa_statement` — Generate Directive (EU) 2019/882 Legal Statement + VPAT 2.5 matrix
+  4. `fix_color_contrast` — Calculate nearest hue-preserving WCAG AA/AAA foreground hex color
+- **2 Guided MCP Prompts (`prompts/list` & `prompts/get`):** `eaa-compliance-audit` and `wcag-component-remediation`
 
-### One-Command `npx` Launch (Zero Clone Required)
+### Drop-In `.mcp.json` (Claude Code / Cursor / Antigravity / Windsurf)
 
-```bash
-npx -y --package=github:Jhon-anti/a11yforge a11yforge-mcp
-```
-
-### `mcp_config.json` (Antigravity / Cursor / Claude Code / Windsurf)
-
-Add to your IDE's `mcp_config.json` (or `.cursor/mcp.json` / Claude Code MCP config):
+This repository includes `.mcp.json` at root. Add to your project or IDE config:
 
 ```json
 {
   "mcpServers": {
     "a11yforge": {
       "command": "npx",
-      "args": ["-y", "--package=github:Jhon-anti/a11yforge", "a11yforge-mcp"],
+      "args": ["-y", "github:Jhon-anti/a11yforge", "mcp"],
       "env": {
         "CHROME_PATH": "/usr/bin/google-chrome"
       }
@@ -193,6 +233,11 @@ Add to your IDE's `mcp_config.json` (or `.cursor/mcp.json` / Claude Code MCP con
 ```
 
 > **Note for npm 12+ users:** If your environment defaults `allow-git` to `none` (`EALLOWGIT`), add `"npm_config_allow_git": "all"` to `"env"` (or prepend `"--allow-git=all"` in `"args"`).
+
+#### Alternative: Official MCP Registry OCI Container (`ghcr.io`)
+```bash
+docker run --rm -i ghcr.io/jhon-anti/a11yforge:1.1.0 node src/mcp/server.js
+```
 
 #### Alternative: Local Clone Configuration
 ```json
@@ -209,7 +254,7 @@ Add to your IDE's `mcp_config.json` (or `.cursor/mcp.json` / Claude Code MCP con
 }
 ```
 
-*(If installed globally via `npm install -g .`, you can replace `"command": "node"` and `"args"` with `"command": "a11yforge-mcp"`.)*
+*(If installed globally via `npm install -g .`, you can replace `"command": "node"` and `"args"` with `"command": "a11yforge"` and `"args": ["mcp"]` or `"command": "a11yforge-mcp"`.)*
 
 ---
 
@@ -225,7 +270,7 @@ docker run --rm -p 3456:3456 \
   a11yforge:latest
 ```
 
-The `Dockerfile` uses `node:22-bookworm-slim`, installs `chromium` and standard fonts, creates a `/usr/bin/google-chrome` symlink, sets `CHROME_PATH=/usr/bin/chromium`, runs as non-root user `node`, and exposes `/api/health`.
+The `Dockerfile` uses `node:22-bookworm-slim`, includes `io.modelcontextprotocol.server.name="io.github.jhon-anti/a11yforge"` OCI labels, installs `chromium` and standard fonts, creates a `/usr/bin/google-chrome` symlink, sets `CHROME_PATH=/usr/bin/chromium`, runs as non-root user `node`, and exposes `/api/health`.
 
 ### One-Click Render Blueprint (`render.yaml`)
 Push this repository to GitHub/GitLab and connect it to Render as a Blueprint. `render.yaml` provisions a Docker web service with:
@@ -266,3 +311,5 @@ Runs `tests/run-tests.js` using Node's built-in `node:assert/strict`, covering:
 5. MCP stdio JSON-RPC 2.0 handshake, tool discovery, and tool execution
 6. SSRF protection (`127.0.0.1`, `169.254.169.254`)
 7. White-label XSS escaping & prospect teaser gating
+8. Full End-to-End Web Studio Browser UI verification
+9. MCP v1.1.0 prompts, tool annotations, initialize instructions & CLI `--fail-under` CI exit code `2`

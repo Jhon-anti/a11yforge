@@ -2,6 +2,8 @@
 
 const assert = require('node:assert/strict');
 const { spawn } = require('node:child_process');
+const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const { chromium } = require('playwright-core');
 
@@ -555,6 +557,239 @@ async function test8WebStudioEndToEnd() {
   }
 }
 
+function runCli(args, stdinText = null, timeoutMs = 30000) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [path.join(ROOT_DIR, 'bin/a11yforge.js'), ...args], {
+      cwd: ROOT_DIR,
+      stdio: ['pipe', 'pipe', 'pipe']
+    });
+
+    let stdout = '';
+    let stderr = '';
+    let settled = false;
+
+    const timer = setTimeout(() => {
+      if (!settled) {
+        settled = true;
+        child.kill('SIGKILL');
+        reject(new Error(`CLI "${args.join(' ')}" timed out after ${timeoutMs}ms.\nStderr:\n${stderr}`));
+      }
+    }, timeoutMs);
+
+    child.stdout.on('data', (chunk) => {
+      stdout += chunk.toString('utf8');
+    });
+    child.stderr.on('data', (chunk) => {
+      stderr += chunk.toString('utf8');
+    });
+    child.on('error', (err) => {
+      if (!settled) {
+        settled = true;
+        clearTimeout(timer);
+        reject(err);
+      }
+    });
+    child.on('close', (code) => {
+      if (!settled) {
+        settled = true;
+        clearTimeout(timer);
+        resolve({ code, stdout, stderr });
+      }
+    });
+
+    if (stdinText !== null) {
+      child.stdin.write(stdinText);
+    }
+    child.stdin.end();
+  });
+}
+
+async function test9McpPromptsAnnotationsAndCliFailUnder() {
+  // 1. Verify MCP v1.1.0 initialize.instructions, capabilities.prompts, tool annotations, prompts/list, prompts/get
+  const mcpMessages = [
+    {
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'initialize',
+      params: {
+        protocolVersion: '2024-11-05',
+        capabilities: {},
+        clientInfo: { name: 'a11yforge-v11-test', version: '1.1.0' }
+      }
+    },
+    { jsonrpc: '2.0', method: 'notifications/initialized' },
+    { jsonrpc: '2.0', id: 2, method: 'tools/list' },
+    { jsonrpc: '2.0', id: 3, method: 'prompts/list' },
+    {
+      jsonrpc: '2.0',
+      id: 4,
+      method: 'prompts/get',
+      params: {
+        name: 'eaa-compliance-audit',
+        arguments: {
+          url: 'https://acme.eu/shop',
+          orgName: 'Acme Shop GmbH',
+          contactEmail: 'a11y@acme.eu'
+        }
+      }
+    },
+    {
+      jsonrpc: '2.0',
+      id: 5,
+      method: 'prompts/get',
+      params: {
+        name: 'eaa-compliance-audit',
+        arguments: { url: 'https://minimal.example.eu' }
+      }
+    },
+    {
+      jsonrpc: '2.0',
+      id: 6,
+      method: 'prompts/get',
+      params: {
+        name: 'wcag-component-remediation',
+        arguments: { html: '<button style="color:#aaa">Go</button>' }
+      }
+    },
+    {
+      jsonrpc: '2.0',
+      id: 7,
+      method: 'prompts/get',
+      params: {
+        name: 'unknown-workflow'
+      }
+    }
+  ];
+
+  const mcpRun = await runMcpSession(mcpMessages);
+  assert.equal(mcpRun.code, 0, `Expected MCP exit code 0, got ${mcpRun.code}. Stderr:\n${mcpRun.stderr}`);
+
+  const lines = mcpRun.stdout
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+  assert.equal(lines.length, 7, `Expected 7 JSON-RPC responses, got ${lines.length}:\n${mcpRun.stdout}`);
+  const byId = new Map(lines.map((l) => JSON.parse(l)).map((r) => [r.id, r]));
+
+  const initRes = byId.get(1);
+  assert.equal(initRes.result.serverInfo.name, 'a11yforge-mcp');
+  assert.equal(initRes.result.serverInfo.version, '1.1.0');
+  assert.deepEqual(initRes.result.capabilities, { tools: {}, prompts: {} });
+  assert.equal(typeof initRes.result.instructions, 'string');
+  assert.ok(initRes.result.instructions.includes('audit_url'));
+  assert.ok(initRes.result.instructions.includes('fix_color_contrast'));
+  assert.ok(initRes.result.instructions.includes('generate_eaa_statement'));
+
+  const toolsRes = byId.get(2);
+  const expectedAnnotations = {
+    audit_url: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+    audit_html: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    generate_eaa_statement: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+    fix_color_contrast: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+  };
+  assert.deepEqual(
+    toolsRes.result.tools.map((t) => t.name),
+    ['audit_url', 'audit_html', 'generate_eaa_statement', 'fix_color_contrast']
+  );
+  for (const tool of toolsRes.result.tools) {
+    assert.deepEqual(tool.annotations, expectedAnnotations[tool.name], `Annotation mismatch for ${tool.name}`);
+  }
+
+  const promptsListRes = byId.get(3);
+  assert.ok(Array.isArray(promptsListRes.result.prompts) && promptsListRes.result.prompts.length === 2);
+  assert.deepEqual(
+    promptsListRes.result.prompts.map((p) => p.name),
+    ['eaa-compliance-audit', 'wcag-component-remediation']
+  );
+  const eaaPromptMeta = promptsListRes.result.prompts[0];
+  assert.deepEqual(
+    eaaPromptMeta.arguments.map((a) => [a.name, a.required]),
+    [
+      ['url', true],
+      ['orgName', false],
+      ['contactEmail', false]
+    ]
+  );
+  const wcagPromptMeta = promptsListRes.result.prompts[1];
+  assert.deepEqual(
+    wcagPromptMeta.arguments.map((a) => [a.name, a.required]),
+    [['html', true]]
+  );
+
+  const eaaPromptRes = byId.get(4);
+  assert.ok(eaaPromptRes.result && typeof eaaPromptRes.result.description === 'string');
+  assert.equal(eaaPromptRes.result.messages.length, 1);
+  assert.equal(eaaPromptRes.result.messages[0].role, 'user');
+  assert.equal(eaaPromptRes.result.messages[0].content.type, 'text');
+  assert.ok(eaaPromptRes.result.messages[0].content.text.includes('https://acme.eu/shop'));
+  assert.ok(eaaPromptRes.result.messages[0].content.text.includes('Acme Shop GmbH'));
+  assert.ok(eaaPromptRes.result.messages[0].content.text.includes('a11y@acme.eu'));
+
+  const eaaMinimalRes = byId.get(5);
+  assert.ok(eaaMinimalRes.result && eaaMinimalRes.result.messages[0].content.text.includes('https://minimal.example.eu'));
+
+  const wcagPromptRes = byId.get(6);
+  assert.ok(wcagPromptRes.result && typeof wcagPromptRes.result.description === 'string');
+  assert.equal(wcagPromptRes.result.messages[0].role, 'user');
+  assert.equal(wcagPromptRes.result.messages[0].content.type, 'text');
+  assert.ok(wcagPromptRes.result.messages[0].content.text.includes('<button style="color:#aaa">Go</button>'));
+
+  const unknownPromptRes = byId.get(7);
+  assert.ok(unknownPromptRes.error, 'Unknown prompt must return a JSON-RPC error');
+  assert.equal(unknownPromptRes.error.code, -32602);
+
+  // 2. Verify CLI `mcp` subcommand
+  const cliMcp = await runCli(
+    ['mcp'],
+    `${JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} })}\n`
+  );
+  assert.equal(cliMcp.code, 0, `Expected CLI mcp exit code 0, got ${cliMcp.code}. Stderr:\n${cliMcp.stderr}`);
+  const cliInit = JSON.parse(cliMcp.stdout.trim());
+  assert.equal(cliInit.result.serverInfo.version, '1.1.0');
+
+  // 3. Verify CLI `scan --fail-under` exit code 2 on flawed HTML fixture & outputs written
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'a11yforge-cli-test-'));
+  try {
+    const htmlPath = path.join(tmpDir, 'flawed.html');
+    const jsonPath = path.join(tmpDir, 'audit.json');
+    const outPath = path.join(tmpDir, 'report.html');
+
+    fs.writeFileSync(
+      htmlPath,
+      `<!DOCTYPE html>
+<html>
+<head><title>CI Threshold Fixture</title></head>
+<body>
+  <main>
+    <h1>Broken Page</h1>
+    <img src="x.png">
+    <p style="color:#bbbbbb;background:#ffffff;">Low contrast text</p>
+    <input type="text" name="email">
+  </main>
+</body>
+</html>`,
+      'utf8'
+    );
+
+    const failRun = await runCli(['scan', htmlPath, '--fail-under', '95', '--json', jsonPath, '--out', outPath]);
+    assert.equal(failRun.code, 2, `Expected exit code 2 when score < 95, got ${failRun.code}.\nStderr:\n${failRun.stderr}`);
+    assert.ok(failRun.stderr.includes('--fail-under'), `Expected --fail-under message on stderr, got:\n${failRun.stderr}`);
+    assert.ok(fs.existsSync(jsonPath), 'Expected JSON telemetry file to be written even when --fail-under fails');
+    assert.ok(fs.existsSync(outPath), 'Expected HTML report file to be written even when --fail-under fails');
+
+    const parsedAudit = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+    assert.ok(parsedAudit.complianceScore < 95, `Expected complianceScore < 95, got ${parsedAudit.complianceScore}`);
+
+    const passRun = await runCli(['scan', htmlPath, '--fail-under', '0']);
+    assert.equal(passRun.code, 0, `Expected exit code 0 for --fail-under 0, got ${passRun.code}`);
+
+    const invalidRangeRun = await runCli(['scan', htmlPath, '--fail-under', '101']);
+    assert.equal(invalidRangeRun.code, 1, `Expected exit code 1 for out-of-range --fail-under 101, got ${invalidRangeRun.code}`);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
 async function main() {
   const tests = [
     ['Test 1 — Contrast Remediator', test1ContrastRemediator],
@@ -564,7 +799,8 @@ async function main() {
     ['Test 5 — MCP Stdio JSON-RPC Server', test5McpStdioServer],
     ['Test 6 — SSRF Protection', test6SsrfProtection],
     ['Test 7 — White-Label Teaser vs Full Report', test7WhiteLabelTeaserVsFull],
-    ['Test 8 — Full End-to-End Web Studio Browser UI Verification', test8WebStudioEndToEnd]
+    ['Test 8 — Full End-to-End Web Studio Browser UI Verification', test8WebStudioEndToEnd],
+    ['Test 9 — MCP v1.1.0 Prompts, Annotations, Instructions & CLI --fail-under', test9McpPromptsAnnotationsAndCliFailUnder]
   ];
 
   let passed = 0;

@@ -1,0 +1,168 @@
+name: 'A11yForge WCAG 2.2 & EAA Audit'
+description: 'Automated WCAG 2.2 AA, EN 301 549 (EAA) & ADA accessibility audit with deterministic code patches and score gating.'
+author: 'Jhon-anti'
+
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  target:
+    description: 'Public URL or local HTML file path to audit'
+    required: true
+  fail-under:
+    description: 'Minimum compliance score (0-100) required to pass; exits with code 2 if below threshold'
+    required: false
+    default: '80'
+  output-html:
+    description: 'Output file path for the standalone HTML compliance report'
+    required: false
+    default: 'a11yforge-report.html'
+  output-json:
+    description: 'Output file path for the structured JSON audit telemetry'
+    required: false
+    default: 'a11yforge-audit.json'
+  agency-name:
+    description: 'Optional white-label agency or team name for the report header'
+    required: false
+    default: ''
+  license-key:
+    description: 'Optional A11yForge offline license key'
+    required: false
+    default: ''
+
+outputs:
+  compliance-score:
+    description: 'Computed WCAG 2.2 AA & EN 301 549 compliance score (0-100)'
+    value: ${{ steps.audit.outputs.compliance-score }}
+  total-violations:
+    description: 'Total number of accessibility rule violations detected'
+    value: ${{ steps.audit.outputs.total-violations }}
+  report-path:
+    description: 'Path to the generated HTML compliance report'
+    value: ${{ steps.audit.outputs.report-path }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+
+    - name: Install A11yForge dependencies
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        if [ ! -d "${ACTION_PATH}/node_modules" ]; then
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --omit=dev --prefix "${ACTION_PATH}"
+        fi
+
+    - name: Ensure Chromium browser is available
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        if [ -n "${CHROME_PATH:-}" ] && [ -x "${CHROME_PATH}" ]; then
+          echo "Using pre-configured CHROME_PATH=${CHROME_PATH}"
+        elif [ -x /usr/bin/google-chrome ]; then
+          echo "CHROME_PATH=/usr/bin/google-chrome" >> "$GITHUB_ENV"
+        elif [ -x /usr/bin/chromium ]; then
+          echo "CHROME_PATH=/usr/bin/chromium" >> "$GITHUB_ENV"
+        elif [ -x /usr/bin/chromium-browser ]; then
+          echo "CHROME_PATH=/usr/bin/chromium-browser" >> "$GITHUB_ENV"
+        else
+          if [ -x "${ACTION_PATH}/node_modules/.bin/playwright-core" ]; then
+            "${ACTION_PATH}/node_modules/.bin/playwright-core" install chromium --with-deps
+          else
+            npx --yes playwright install chromium --with-deps
+          fi
+          PW_CHROME="$(node -e "const path=require('path'); console.log(require(path.join(process.env.ACTION_PATH, 'node_modules/playwright-core')).chromium.executablePath())")"
+          echo "CHROME_PATH=${PW_CHROME}" >> "$GITHUB_ENV"
+        fi
+
+    - name: Run A11yForge accessibility audit
+      id: audit
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_TARGET: ${{ inputs.target }}
+        INPUT_FAIL_UNDER: ${{ inputs.fail-under }}
+        INPUT_OUTPUT_HTML: ${{ inputs.output-html }}
+        INPUT_OUTPUT_JSON: ${{ inputs.output-json }}
+        INPUT_AGENCY_NAME: ${{ inputs.agency-name }}
+        A11YFORGE_LICENSE_KEY: ${{ inputs.license-key }}
+      run: |
+        set -euo pipefail
+
+        ARGS=(
+          "${ACTION_PATH}/bin/a11yforge.js"
+          scan
+          "${INPUT_TARGET}"
+          --out "${INPUT_OUTPUT_HTML}"
+          --json "${INPUT_OUTPUT_JSON}"
+          --fail-under "${INPUT_FAIL_UNDER}"
+        )
+
+        if [ -n "${INPUT_AGENCY_NAME}" ]; then
+          ARGS+=(--agency "${INPUT_AGENCY_NAME}")
+        fi
+
+        set +e
+        node "${ARGS[@]}"
+        SCAN_EXIT=$?
+        set -e
+        export SCAN_EXIT
+
+        SCORE="0"
+        TOTAL_VIOLATIONS="0"
+        if [ -f "${INPUT_OUTPUT_JSON}" ]; then
+          SCORE="$(node -e "const r=JSON.parse(require('fs').readFileSync(process.env.INPUT_OUTPUT_JSON,'utf8')); console.log(r.complianceScore ?? 0);")"
+          TOTAL_VIOLATIONS="$(node -e "const r=JSON.parse(require('fs').readFileSync(process.env.INPUT_OUTPUT_JSON,'utf8')); console.log(r.summary && r.summary.totalViolations != null ? r.summary.totalViolations : (Array.isArray(r.violations) ? r.violations.length : 0));")"
+        fi
+
+        {
+          echo "compliance-score=${SCORE}"
+          echo "total-violations=${TOTAL_VIOLATIONS}"
+          echo "report-path=${INPUT_OUTPUT_HTML}"
+        } >> "$GITHUB_OUTPUT"
+
+        if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          node -e '
+            const fs = require("fs");
+            const jsonPath = process.env.INPUT_OUTPUT_JSON;
+            const failUnder = process.env.INPUT_FAIL_UNDER;
+            const exitCode = Number(process.env.SCAN_EXIT || 1);
+            const lines = ["## A11yForge WCAG 2.2 AA & EAA Audit Summary", ""];
+            if (fs.existsSync(jsonPath)) {
+              const r = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
+              const s = r.summary || {};
+              const status = exitCode === 0 ? "PASS" : "FAIL";
+              lines.push(`- **Status:** ${status} (exit code ${exitCode}, threshold >= ${failUnder}/100)`);
+              lines.push(`- **Target:** ${r.finalUrl || r.scannedTarget || process.env.INPUT_TARGET}`);
+              lines.push(`- **Compliance Score:** ${r.complianceScore}/100`);
+              lines.push(`- **EAA Risk Level:** ${r.eaaRiskLevel || "N/A"}`);
+              lines.push(`- **Total Violations:** ${s.totalViolations ?? 0} rules (${s.totalNodesAffected ?? 0} nodes) — Critical: ${s.critical ?? 0}, Serious: ${s.serious ?? 0}, Moderate: ${s.moderate ?? 0}, Minor: ${s.minor ?? 0}`);
+              lines.push(`- **HTML Report:** \`${process.env.INPUT_OUTPUT_HTML}\``);
+              if (Array.isArray(r.violations) && r.violations.length > 0) {
+                lines.push("", "| Rule | Impact | EN 301 549 | Nodes |", "| :--- | :--- | :--- | ---: |");
+                for (const v of r.violations.slice(0, 15)) {
+                  const clause = (v.compliance && v.compliance.primaryClause) || "-";
+                  const nodes = Array.isArray(v.nodes) ? v.nodes.length : 0;
+                  lines.push(`| \`${v.id}\` | ${v.impact || "-"} | ${clause} | ${nodes} |`);
+                }
+              }
+            } else {
+              lines.push(`Audit did not produce JSON telemetry (exit code ${exitCode}).`);
+            }
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n", "utf8");
+          '
+        fi
+
+        if [ "$SCAN_EXIT" -ne 0 ]; then
+          echo "::error::A11yForge audit failed with exit code ${SCAN_EXIT} (score=${SCORE}/100, fail-under=${INPUT_FAIL_UNDER})."
+          exit "$SCAN_EXIT"
+        fi

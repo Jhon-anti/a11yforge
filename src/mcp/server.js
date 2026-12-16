@@ -7,14 +7,23 @@ const { suggestNearestAAColor } = require('../remediator/patches');
 
 const SERVER_INFO = {
   name: 'a11yforge-mcp',
-  version: '1.0.0'
+  version: '1.1.0'
 };
+
+const SERVER_INSTRUCTIONS =
+  'Use audit_url or audit_html to run deterministic WCAG 2.2 AA and EN 301 549 (EAA) compliance checks with Before/After HTML/CSS patches. Use fix_color_contrast for exact hue-preserving AA/AAA hex fixes, and generate_eaa_statement for legal EAA/VPAT 2.5 matrices.';
 
 const TOOLS = [
   {
     name: 'audit_url',
     description:
       'Audit a public HTTP/HTTPS URL against WCAG 2.2 AA and EN 301 549 v3.2.1 (European Accessibility Act), including 24x24px target size and Tab focus-visible obscuration probes.',
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true
+    },
     inputSchema: {
       type: 'object',
       additionalProperties: false,
@@ -31,6 +40,12 @@ const TOOLS = [
     name: 'audit_html',
     description:
       'Audit raw HTML markup against WCAG 2.2 AA and EN 301 549 v3.2.1, returning compliance score, EAA risk level, and deterministic Before/After code patches.',
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
     inputSchema: {
       type: 'object',
       additionalProperties: false,
@@ -47,6 +62,12 @@ const TOOLS = [
     name: 'generate_eaa_statement',
     description:
       'Generate a Directive (EU) 2019/882 (European Accessibility Act) Legal Accessibility Statement (Markdown + HTML) and VPAT 2.5 EN 301 549 matrix, optionally scanning a URL or HTML first.',
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true
+    },
     inputSchema: {
       type: 'object',
       additionalProperties: false,
@@ -79,6 +100,12 @@ const TOOLS = [
     name: 'fix_color_contrast',
     description:
       'Mathematically adjust a foreground hex/rgb color to the nearest hue-preserving color meeting WCAG 2.2 contrast requirements against the given background.',
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
     inputSchema: {
       type: 'object',
       additionalProperties: false,
@@ -98,6 +125,43 @@ const TOOLS = [
         }
       }
     }
+  }
+];
+
+const PROMPTS = [
+  {
+    name: 'eaa-compliance-audit',
+    description:
+      'Run a guided WCAG 2.2 AA & EN 301 549 (European Accessibility Act) audit on a live URL and generate an EAA Legal Accessibility Statement and VPAT 2.5 matrix.',
+    arguments: [
+      {
+        name: 'url',
+        description: 'Public http:// or https:// URL to audit.',
+        required: true
+      },
+      {
+        name: 'orgName',
+        description: 'Legal organization or brand name for the EAA statement.',
+        required: false
+      },
+      {
+        name: 'contactEmail',
+        description: 'Accessibility feedback contact email address.',
+        required: false
+      }
+    ]
+  },
+  {
+    name: 'wcag-component-remediation',
+    description:
+      'Audit raw HTML component markup against WCAG 2.2 AA & EN 301 549, calculate hue-preserving contrast fixes, and produce verified Before/After HTML and CSS patches.',
+    arguments: [
+      {
+        name: 'html',
+        description: 'HTML document or component markup snippet to audit and remediate.',
+        required: true
+      }
+    ]
   }
 ];
 
@@ -193,6 +257,88 @@ async function handleToolCall(name, args) {
   }
 }
 
+function handlePromptGet(name, args) {
+  const safeArgs = args && typeof args === 'object' ? args : {};
+
+  switch (name) {
+    case 'eaa-compliance-audit': {
+      const url = typeof safeArgs.url === 'string' ? safeArgs.url.trim() : '';
+      if (!url) {
+        throw Object.assign(new Error('Missing required prompt argument: "url"'), { rpcCode: -32602 });
+      }
+      const orgName =
+        typeof safeArgs.orgName === 'string' && safeArgs.orgName.trim()
+          ? safeArgs.orgName.trim()
+          : '[Organization Legal Name]';
+      const contactEmail =
+        typeof safeArgs.contactEmail === 'string' && safeArgs.contactEmail.trim()
+          ? safeArgs.contactEmail.trim()
+          : 'accessibility@example.com';
+
+      let domain = url;
+      try {
+        domain = new URL(url).origin;
+      } catch {
+        // Keep raw url string if not parseable as a URL
+      }
+
+      const promptMeta = PROMPTS.find((p) => p.name === 'eaa-compliance-audit');
+      return {
+        description: promptMeta.description,
+        messages: [
+          {
+            role: 'user',
+            content: {
+              type: 'text',
+              text: [
+                `Perform a complete WCAG 2.2 AA and EN 301 549 v3.2.1 (European Accessibility Act / Directive (EU) 2019/882) audit for ${url}:`,
+                `1. Call \`audit_url\` with { "url": "${url}" } to collect compliance score, EAA risk level, 24x24px target-size results, and focus-obscuration probes.`,
+                `2. For every color contrast failure found, call \`fix_color_contrast\` to obtain exact hue-preserving WCAG AA/AAA replacement hex colors.`,
+                `3. Summarize all violations mapped to EN 301 549 clauses with deterministic Before/After HTML and CSS patches.`,
+                `4. Call \`generate_eaa_statement\` with { "orgName": "${orgName}", "domain": "${domain}", "contactEmail": "${contactEmail}", "url": "${url}" } to produce the legal EAA Accessibility Statement and VPAT 2.5 compliance matrix.`
+              ].join('\n')
+            }
+          }
+        ]
+      };
+    }
+
+    case 'wcag-component-remediation': {
+      const html = typeof safeArgs.html === 'string' ? safeArgs.html : '';
+      if (!html.trim()) {
+        throw Object.assign(new Error('Missing required prompt argument: "html"'), { rpcCode: -32602 });
+      }
+
+      const promptMeta = PROMPTS.find((p) => p.name === 'wcag-component-remediation');
+      return {
+        description: promptMeta.description,
+        messages: [
+          {
+            role: 'user',
+            content: {
+              type: 'text',
+              text: [
+                'Audit and remediate the following HTML component markup to achieve 100/100 WCAG 2.2 AA and EN 301 549 compliance:',
+                '1. Call `audit_html` on the provided HTML markup.',
+                '2. For any contrast issues detected, call `fix_color_contrast` to calculate exact hue-preserving replacement colors.',
+                '3. Apply the Before/After HTML and CSS patches to produce clean, semantic, accessible markup (ensuring >=44px touch targets, explicit labels, landmark structure, and :focus-visible styling).',
+                '4. Re-run `audit_html` on the remediated markup to verify zero remaining violations.',
+                '',
+                '```html',
+                html,
+                '```'
+              ].join('\n')
+            }
+          }
+        ]
+      };
+    }
+
+    default:
+      throw Object.assign(new Error(`Unknown prompt: ${name}`), { rpcCode: -32602 });
+  }
+}
+
 async function handleJsonRpcMessage(msg) {
   if (!msg || typeof msg !== 'object' || msg.jsonrpc !== '2.0' || typeof msg.method !== 'string') {
     if (msg && msg.id !== undefined) {
@@ -213,8 +359,9 @@ async function handleJsonRpcMessage(msg) {
       case 'initialize': {
         sendResult(id, {
           protocolVersion: '2024-11-05',
-          capabilities: { tools: {} },
-          serverInfo: SERVER_INFO
+          capabilities: { tools: {}, prompts: {} },
+          serverInfo: SERVER_INFO,
+          instructions: SERVER_INSTRUCTIONS
         });
         return;
       }
@@ -246,6 +393,31 @@ async function handleJsonRpcMessage(msg) {
             sendError(id, err.rpcCode, err.message);
           } else {
             sendResult(id, toolTextResult(`Tool execution error (${err.code || 'ERROR'}): ${err.message}`, true));
+          }
+        }
+        return;
+      }
+
+      case 'prompts/list': {
+        sendResult(id, { prompts: PROMPTS });
+        return;
+      }
+
+      case 'prompts/get': {
+        const promptName = params && params.name;
+        const promptArgs = params && params.arguments;
+        if (typeof promptName !== 'string' || !promptName) {
+          sendError(id, -32602, 'Invalid params: prompt "name" is required.');
+          return;
+        }
+        try {
+          const result = handlePromptGet(promptName, promptArgs);
+          sendResult(id, result);
+        } catch (err) {
+          if (err && err.rpcCode) {
+            sendError(id, err.rpcCode, err.message);
+          } else {
+            sendError(id, -32603, err.message || 'Internal error');
           }
         }
         return;
@@ -329,8 +501,11 @@ if (require.main === module) {
 }
 
 module.exports = {
+  SERVER_INFO,
   TOOLS,
+  PROMPTS,
   handleJsonRpcMessage,
   handleToolCall,
+  handlePromptGet,
   startMcpServer
 };

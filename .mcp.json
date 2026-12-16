@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "a11yforge": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:Jhon-anti/a11yforge",
+        "mcp"
+      ]
+    }
+  }
+}

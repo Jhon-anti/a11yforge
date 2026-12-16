@@ -1,6 +1,6 @@
 {
   "name": "a11yforge",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zero-API-cost White-Label EAA (EN 301 549) & WCAG 2.2 AA Compliance Audit Engine, Deterministic Code-Patch Remediator, Legal Statement Generator, Web Studio, CLI & MCP Server.",
   "main": "src/server/index.js",
   "bin": {

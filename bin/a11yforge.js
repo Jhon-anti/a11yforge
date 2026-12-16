@@ -8,15 +8,18 @@ const { renderWhiteLabelReport } = require('../src/reports/whitelabel');
 const { generateOfflineLicenseKey } = require('../src/billing/licensing');
 
 function printHelp() {
-  const usage = `A11yForge CLI v1.0.0 — EAA (EN 301 549 v3.2.1) & WCAG 2.2 AA Auditor
+  const usage = `A11yForge CLI v1.1.0 — EAA (EN 301 549 v3.2.1) & WCAG 2.2 AA Auditor
 
 Usage:
   a11yforge scan <url-or-html-file> [options]
   a11yforge keygen <email> [tier]
+  a11yforge mcp
+  a11yforge serve
 
 Scan Options:
   --out <report.html>       Write standalone white-label HTML/PDF report
   --json <out.json>         Write raw structured JSON audit telemetry
+  --fail-under <score>      Fail with exit code 2 if complianceScore < score (0-100)
   --teaser                  Render prospect teaser report (top 3 patches + unlock CTA)
   --agency <name>           White-label agency name
   --tagline <text>          White-label agency tagline
@@ -38,6 +41,7 @@ function parseScanArgs(args) {
     target: null,
     out: null,
     json: null,
+    failUnder: null,
     teaser: false,
     allowLocalhost: false,
     brand: {}
@@ -80,6 +84,14 @@ function parseScanArgs(args) {
       opts.out = readNext();
     } else if (flag === '--json') {
       opts.json = readNext();
+    } else if (flag === '--fail-under') {
+      const rawScore = readNext();
+      const trimmed = String(rawScore).trim();
+      const parsedScore = Number(trimmed);
+      if (!trimmed || !Number.isFinite(parsedScore) || parsedScore < 0 || parsedScore > 100) {
+        throw new Error(`Invalid --fail-under value "${rawScore}". Expected a numeric score between 0 and 100.`);
+      }
+      opts.failUnder = parsedScore;
     } else if (flag === '--agency') {
       opts.brand.agencyName = readNext();
     } else if (flag === '--tagline') {
@@ -158,6 +170,13 @@ async function runScanCommand(args) {
       .join('\n') + '\n'
   );
 
+  if (opts.failUnder !== null && result.complianceScore < opts.failUnder) {
+    process.stderr.write(
+      `FAIL: Compliance score ${result.complianceScore}/100 is below --fail-under threshold ${opts.failUnder}/100.\n`
+    );
+    return 2;
+  }
+
   return 0;
 }
 
@@ -190,12 +209,40 @@ async function main() {
     process.exit(0);
   }
 
+  if (subcommand === '--version' || subcommand === '-v') {
+    process.stdout.write('a11yforge v1.1.0\n');
+    process.exit(0);
+  }
+
   try {
     let code = 0;
     if (subcommand === 'scan') {
       code = await runScanCommand(argv.slice(1));
     } else if (subcommand === 'keygen') {
       code = runKeygenCommand(argv.slice(1));
+    } else if (subcommand === 'mcp') {
+      if (argv[1] === '--help' || argv[1] === '-h') {
+        printHelp();
+        process.exit(0);
+      }
+      const { startMcpServer } = require('../src/mcp/server');
+      startMcpServer();
+      return;
+    } else if (subcommand === 'serve') {
+      if (argv[1] === '--help' || argv[1] === '-h') {
+        printHelp();
+        process.exit(0);
+      }
+      const serverModule = require('../src/server/index');
+      if (typeof serverModule.startServer === 'function') {
+        serverModule.startServer();
+      } else if (typeof serverModule.createApp === 'function') {
+        const port = Number(process.env.PORT) || 3456;
+        serverModule.createApp().listen(port);
+      } else {
+        throw new Error('Server entry point does not export startServer or createApp.');
+      }
+      return;
     } else {
       throw new Error(`Unknown subcommand "${subcommand}". Run "a11yforge --help" for usage.`);
     }
