@@ -1,0 +1,50 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Jhon-anti/a11yforge",
+  "title": "A11yForge WCAG 2.2 & EAA Auditor",
+  "description": "WCAG 2.2 AA, EAA (EN 301 549) & ADA accessibility audit, code-patch & VPAT statement MCP server",
+  "version": "1.1.0",
+  "websiteUrl": "https://jhon-anti.github.io/a11yforge/",
+  "repository": {
+    "url": "https://github.com/Jhon-anti/a11yforge",
+    "source": "github"
+  },
+  "transport": "stdio",
+  "protocolVersion": "2024-11-05",
+  "capabilities": {
+    "tools": {},
+    "prompts": {}
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/jhon-anti/a11yforge:1.1.0",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "tools": [
+    {
+      "name": "audit_url",
+      "description": "Audit a public HTTP/HTTPS URL against WCAG 2.2 AA and EN 301 549 v3.2.1 (EAA)."
+    },
+    {
+      "name": "audit_html",
+      "description": "Audit raw HTML markup and return compliance score + deterministic Before/After patches."
+    },
+    {
+      "name": "generate_eaa_statement",
+      "description": "Generate Directive (EU) 2019/882 Legal Accessibility Statement + VPAT 2.5 matrix."
+    },
+    {
+      "name": "fix_color_contrast",
+      "description": "Calculate nearest hue-preserving WCAG AA/AAA foreground hex color."
+    }
+  ]
+}

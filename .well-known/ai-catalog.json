@@ -1,0 +1,90 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Jhon — A11yForge WCAG 2.2 AA, EAA & Playwright Engineering",
+    "identifier": "did:web:jhon-anti.github.io",
+    "documentationUrl": "https://jhon-anti.github.io/a11yforge/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:jhon-anti.github.io:mcp:a11yforge",
+      "displayName": "A11yForge WCAG 2.2 & EAA Auditor (Official MCP Server & CLI)",
+      "type": "application/mcp-server-card+json",
+      "url": "https://jhon-anti.github.io/.well-known/mcp/server-card.json",
+      "description": "Zero-API-cost WCAG 2.2 AA, European Accessibility Act (EN 301 549 v3.2.1), Ontario AODA, and Section 508 audit engine with headless Chromium probes, hue-preserving AA/AAA contrast solver, deterministic Before/After HTML/CSS patches, and VPAT 2.5 statement generator.",
+      "capabilities": [
+        "audit_url",
+        "audit_html",
+        "generate_eaa_statement",
+        "fix_color_contrast"
+      ],
+      "representativeQueries": [
+        "WCAG 2.2 AA accessibility audit MCP server",
+        "European Accessibility Act EN 301 549 audit CLI",
+        "generate VPAT 2.5 accessibility statement automatically",
+        "fix WCAG color contrast hex ratio mathematically",
+        "GitHub Action accessibility compliance gate"
+      ],
+      "tags": [
+        "accessibility",
+        "wcag-2-2",
+        "en-301-549",
+        "european-accessibility-act",
+        "aoda",
+        "vpat",
+        "mcp",
+        "mcp-server",
+        "playwright",
+        "axe-core"
+      ],
+      "trustManifest": {
+        "identity": "did:web:jhon-anti.github.io"
+      }
+    },
+    {
+      "identifier": "urn:air:jhon-anti.github.io:dataset:benchmark-2026",
+      "displayName": "2026 Web Accessibility & Overlay Benchmark (103 Production Sites)",
+      "type": "text/html",
+      "url": "https://jhon-anti.github.io/a11yforge/benchmark-2026.html",
+      "description": "Empirical anonymized WCAG 2.2 AA & EN 301 549 benchmark across 103 live digital agencies, e-commerce storefronts, and Ontario AODA websites demonstrating why JS overlays fail 100% of mechanical checks.",
+      "representativeQueries": [
+        "WCAG 2.2 target size 24x24px production benchmark",
+        "do accessibility overlays pass WCAG 2.2 or EAA",
+        "2026 web accessibility failure rates 103 sites"
+      ],
+      "tags": [
+        "benchmark",
+        "accessibility",
+        "wcag-2-2",
+        "overlays",
+        "eaa"
+      ],
+      "trustManifest": {
+        "identity": "did:web:jhon-anti.github.io"
+      }
+    },
+    {
+      "identifier": "urn:air:jhon-anti.github.io:service:a11y-remediation",
+      "displayName": "A11yForge Compliance & Playwright QA Engineering Services",
+      "type": "text/html",
+      "url": "https://jhon-anti.github.io/a11yforge/#order-builder",
+      "description": "Fixed-price WCAG 2.2 AA / EAA / AODA site remediation packs ($99), Pro Studio lifetime CLI/MCP licenses ($49), 10-seat Agency packs ($129), and custom Playwright QA or accessible HTML5 builds.",
+      "representativeQueries": [
+        "hire web accessibility WCAG 2.2 auditor fixed price",
+        "European Accessibility Act compliance remediation pack",
+        "Playwright cookie consent and accessibility QA automation"
+      ],
+      "tags": [
+        "services",
+        "wcag",
+        "eaa",
+        "playwright",
+        "vpat",
+        "freelance"
+      ],
+      "trustManifest": {
+        "identity": "did:web:jhon-anti.github.io"
+      }
+    }
+  ]
+}

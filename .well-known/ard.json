@@ -1,185 +1,90 @@
 {
-  "schema_version": "1.0.0",
-  "spec": "agentic-resource-discovery",
-  "id": "io.github.Jhon-anti/a11yforge",
-  "name": "A11yForge",
-  "version": "1.1.0",
-  "description": "Zero-API-cost WCAG 2.2 AA, EN 301 549 v3.2.1 (European Accessibility Act), Ontario AODA, and US Section 508 audit engine with headless Chromium + axe-core probes, hue-preserving contrast solver, deterministic HTML/CSS patches, CLI, GitHub Action, and stdio MCP server.",
-  "homepage": "https://jhon-anti.github.io/a11yforge/",
-  "repository": "https://github.com/Jhon-anti/a11yforge",
-  "license": "MIT",
-  "maintainer": {
-    "name": "Jhon",
-    "email": "silvajhonpro1997@gmail.com",
-    "order_builder": "https://jhon-anti.github.io/a11yforge/#order-builder"
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Jhon — A11yForge WCAG 2.2 AA, EAA & Playwright Engineering",
+    "identifier": "did:web:jhon-anti.github.io",
+    "documentationUrl": "https://jhon-anti.github.io/a11yforge/"
   },
-  "standards": [
-    "WCAG 2.2 Level AA",
-    "EN 301 549 v3.2.1 (Chapter 9)",
-    "Directive (EU) 2019/882 (European Accessibility Act)",
-    "Ontario AODA IASR O. Reg. 191/11",
-    "Revised Section 508 / VPAT 2.5",
-    "ADA Title III"
-  ],
-  "mcp": {
-    "package": "io.github.Jhon-anti/a11yforge",
-    "server_name": "a11yforge-mcp",
-    "transport": "stdio",
-    "protocol": "jsonrpc-2.0",
-    "protocol_version": "2024-11-05",
-    "invocation": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "--package=github:Jhon-anti/a11yforge",
-        "a11yforge-mcp"
-      ]
-    },
-    "tools": [
-      {
-        "name": "audit_url",
-        "description": "Audit a public HTTP/HTTPS URL against WCAG 2.2 AA and EN 301 549 v3.2.1 (European Accessibility Act), including 24x24px target size and Tab focus-visible obscuration probes.",
-        "inputSchema": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["url"],
-          "properties": {
-            "url": {
-              "type": "string",
-              "description": "Public http:// or https:// URL to audit."
-            }
-          }
-        }
-      },
-      {
-        "name": "audit_html",
-        "description": "Audit raw HTML markup against WCAG 2.2 AA and EN 301 549 v3.2.1, returning compliance score, EAA risk level, and deterministic Before/After code patches.",
-        "inputSchema": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["html"],
-          "properties": {
-            "html": {
-              "type": "string",
-              "description": "Complete HTML document or fragment string to audit."
-            }
-          }
-        }
-      },
-      {
-        "name": "generate_eaa_statement",
-        "description": "Generate a Directive (EU) 2019/882 (European Accessibility Act) Legal Accessibility Statement (Markdown + HTML) and VPAT 2.5 EN 301 549 matrix, optionally scanning a URL or HTML first.",
-        "inputSchema": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["orgName", "domain", "contactEmail"],
-          "properties": {
-            "orgName": {
-              "type": "string",
-              "description": "Legal organization or brand name."
-            },
-            "domain": {
-              "type": "string",
-              "description": "Public domain or web service URL covered by the statement."
-            },
-            "contactEmail": {
-              "type": "string",
-              "description": "Accessibility feedback email address."
-            },
-            "url": {
-              "type": "string",
-              "description": "Optional public URL to audit and populate known limitations."
-            },
-            "html": {
-              "type": "string",
-              "description": "Optional HTML markup to audit and populate known limitations."
-            }
-          }
-        }
-      },
-      {
-        "name": "fix_color_contrast",
-        "description": "Mathematically adjust a foreground hex/rgb color to the nearest hue-preserving color meeting WCAG 2.2 contrast requirements against the given background.",
-        "inputSchema": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["foregroundHex", "backgroundHex"],
-          "properties": {
-            "foregroundHex": {
-              "type": "string",
-              "description": "Foreground text color (e.g. #888888 or rgb(136,136,136))."
-            },
-            "backgroundHex": {
-              "type": "string",
-              "description": "Background surface color (e.g. #FFFFFF)."
-            },
-            "minRatio": {
-              "type": "number",
-              "description": "Target WCAG contrast ratio (default 4.5 for AA normal text, 3.0 for large text/UI)."
-            }
-          }
-        }
+  "entries": [
+    {
+      "identifier": "urn:air:jhon-anti.github.io:mcp:a11yforge",
+      "displayName": "A11yForge WCAG 2.2 & EAA Auditor (Official MCP Server & CLI)",
+      "type": "application/mcp-server-card+json",
+      "url": "https://jhon-anti.github.io/.well-known/mcp/server-card.json",
+      "description": "Zero-API-cost WCAG 2.2 AA, European Accessibility Act (EN 301 549 v3.2.1), Ontario AODA, and Section 508 audit engine with headless Chromium probes, hue-preserving AA/AAA contrast solver, deterministic Before/After HTML/CSS patches, and VPAT 2.5 statement generator.",
+      "capabilities": [
+        "audit_url",
+        "audit_html",
+        "generate_eaa_statement",
+        "fix_color_contrast"
+      ],
+      "representativeQueries": [
+        "WCAG 2.2 AA accessibility audit MCP server",
+        "European Accessibility Act EN 301 549 audit CLI",
+        "generate VPAT 2.5 accessibility statement automatically",
+        "fix WCAG color contrast hex ratio mathematically",
+        "GitHub Action accessibility compliance gate"
+      ],
+      "tags": [
+        "accessibility",
+        "wcag-2-2",
+        "en-301-549",
+        "european-accessibility-act",
+        "aoda",
+        "vpat",
+        "mcp",
+        "mcp-server",
+        "playwright",
+        "axe-core"
+      ],
+      "trustManifest": {
+        "identity": "did:web:jhon-anti.github.io"
       }
-    ]
-  },
-  "cli": {
-    "bin": "a11yforge",
-    "command": "npx -y --package=github:Jhon-anti/a11yforge a11yforge scan <url-or-html-file> --out report.html"
-  },
-  "github_action": {
-    "uses": "Jhon-anti/a11yforge@v1.1.0",
-    "inputs": ["target", "fail-under", "output-html", "output-json", "agency-name", "license-key"]
-  },
-  "resources": [
-    {
-      "id": "web-studio",
-      "title": "A11yForge Live In-Browser Scanner & Order Builder",
-      "url": "https://jhon-anti.github.io/a11yforge/",
-      "media_type": "text/html"
     },
     {
-      "id": "benchmark-2026",
-      "title": "2026 State of Web Accessibility Benchmark (103 Live Sites)",
+      "identifier": "urn:air:jhon-anti.github.io:dataset:benchmark-2026",
+      "displayName": "2026 Web Accessibility & Overlay Benchmark (103 Production Sites)",
+      "type": "text/html",
       "url": "https://jhon-anti.github.io/a11yforge/benchmark-2026.html",
-      "media_type": "text/html"
+      "description": "Empirical anonymized WCAG 2.2 AA & EN 301 549 benchmark across 103 live digital agencies, e-commerce storefronts, and Ontario AODA websites demonstrating why JS overlays fail 100% of mechanical checks.",
+      "representativeQueries": [
+        "WCAG 2.2 target size 24x24px production benchmark",
+        "do accessibility overlays pass WCAG 2.2 or EAA",
+        "2026 web accessibility failure rates 103 sites"
+      ],
+      "tags": [
+        "benchmark",
+        "accessibility",
+        "wcag-2-2",
+        "overlays",
+        "eaa"
+      ],
+      "trustManifest": {
+        "identity": "did:web:jhon-anti.github.io"
+      }
     },
     {
-      "id": "demo-cookie-consent-auditor",
-      "title": "Playwright Cookie Consent Auditor Sample Report",
-      "url": "https://jhon-anti.github.io/a11yforge/demos/cookie-consent-auditor-sample.html",
-      "media_type": "text/html"
-    },
-    {
-      "id": "demo-wcag-lms-portal",
-      "title": "WCAG 2.2 AA Student LMS Portal Demo",
-      "url": "https://jhon-anti.github.io/a11yforge/demos/wcag-lms-portal-demo.html",
-      "media_type": "text/html"
-    },
-    {
-      "id": "demo-vpat-25-webapp",
-      "title": "VPAT 2.5 Enterprise Web App Conformance Sample",
-      "url": "https://jhon-anti.github.io/a11yforge/demos/vpat-25-webapp-sample.html",
-      "media_type": "text/html"
-    }
-  ],
-  "commercial_tiers": [
-    {
-      "id": "pro_49",
-      "name": "Pro Studio (Founder Lifetime)",
-      "price_usd": 49,
-      "billing": "one-time"
-    },
-    {
-      "id": "dfy_99",
-      "name": "Done-For-You Site Fix Pack",
-      "price_usd": 99,
-      "billing": "one-time"
-    },
-    {
-      "id": "agency_129",
-      "name": "Agency Team Pack (10 Seats)",
-      "price_usd": 129,
-      "billing": "one-time"
+      "identifier": "urn:air:jhon-anti.github.io:service:a11y-remediation",
+      "displayName": "A11yForge Compliance & Playwright QA Engineering Services",
+      "type": "text/html",
+      "url": "https://jhon-anti.github.io/a11yforge/#order-builder",
+      "description": "Fixed-price WCAG 2.2 AA / EAA / AODA site remediation packs ($99), Pro Studio lifetime CLI/MCP licenses ($49), 10-seat Agency packs ($129), and custom Playwright QA or accessible HTML5 builds.",
+      "representativeQueries": [
+        "hire web accessibility WCAG 2.2 auditor fixed price",
+        "European Accessibility Act compliance remediation pack",
+        "Playwright cookie consent and accessibility QA automation"
+      ],
+      "tags": [
+        "services",
+        "wcag",
+        "eaa",
+        "playwright",
+        "vpat",
+        "freelance"
+      ],
+      "trustManifest": {
+        "identity": "did:web:jhon-anti.github.io"
+      }
     }
   ]
 }
