@@ -158,6 +158,7 @@ runs:
             } else {
               lines.push(`Audit did not produce JSON telemetry (exit code ${exitCode}).`);
             }
+            lines.push("", "> Need turnkey HTML/CSS fixes + VPAT 2.5 ($99) or White-Label Pro/Agency CLI ($49–$129)? [A11yForge Order Builder](https://jhon-anti.github.io/a11yforge/#order-builder) · [103-Site 2026 Benchmark](https://jhon-anti.github.io/a11yforge/benchmark-2026.html)");
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n", "utf8");
           '
         fi

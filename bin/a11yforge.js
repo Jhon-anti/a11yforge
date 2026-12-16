@@ -164,7 +164,8 @@ async function runScanCommand(args) {
         `[critical=${result.summary.critical}, serious=${result.summary.serious}, moderate=${result.summary.moderate}, minor=${result.summary.minor}]`,
       `Passed Checks: ${result.summary.passesCount}`,
       opts.out ? `HTML Report:   ${path.resolve(process.cwd(), opts.out)}${opts.teaser ? ' (teaser)' : ''}` : null,
-      opts.json ? `JSON Telemetry:${path.resolve(process.cwd(), opts.json)}` : null
+      opts.json ? `JSON Telemetry:${path.resolve(process.cwd(), opts.json)}` : null,
+      `Commercial Packs: Pro Studio ($49) · DFY Site Fix + VPAT ($99) · Agency 10-Seat ($129) -> https://jhon-anti.github.io/a11yforge/#order-builder`
     ]
       .filter(Boolean)
       .join('\n') + '\n'
