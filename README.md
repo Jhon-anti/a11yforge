@@ -8,7 +8,7 @@
 - **Website, Live Scanner & Order Builder:** [https://jhon-anti.github.io/a11yforge/](https://jhon-anti.github.io/a11yforge/)
 - **2026 Web Accessibility & Overlay Benchmark (103 Live Sites):** [https://jhon-anti.github.io/a11yforge/benchmark-2026.html](https://jhon-anti.github.io/a11yforge/benchmark-2026.html) *(median score `54/100`; `90.3%` failed WCAG 2.2 24×24px targets; `100%` of overlay sites still failed)*
 - **Live Proof-of-Work Demos:** [WCAG 2.2 Student LMS Portal (100/100)](https://jhon-anti.github.io/a11yforge/demos/wcag-lms-portal-demo.html) · [VPAT 2.5 Web App Sample](https://jhon-anti.github.io/a11yforge/demos/vpat-25-webapp-sample.html) · [Playwright Cookie Consent Auditor](https://jhon-anti.github.io/a11yforge/demos/cookie-consent-auditor-sample.html)
-- **Official MCP Registry ID:** `io.github.jhon-anti/a11yforge` · **Directory:** [mcpservers.org/servers/jhon-anti/a11yforge](https://mcpservers.org/servers/jhon-anti/a11yforge)
+- **Official MCP Registry ID:** `io.github.Jhon-anti/a11yforge` · **Directory:** [mcpservers.org/servers/jhon-anti/a11yforge](https://mcpservers.org/servers/jhon-anti/a11yforge)
 - **Maintainer Contact:** [silvajhonpro1997@gmail.com](mailto:silvajhonpro1997@gmail.com)
 
 ---
@@ -203,9 +203,9 @@ npm start
 
 ---
 
-## MCP Server Setup (`io.github.jhon-anti/a11yforge`)
+## MCP Server Setup (`io.github.Jhon-anti/a11yforge`)
 
-A11yForge ships a zero-dependency **Model Context Protocol (MCP)** stdio JSON-RPC 2.0 server (`src/mcp/server.js`, v1.1.0) packaged with `.mcp.json`, `glama.json`, and Official MCP Registry `server.json` (`io.github.jhon-anti/a11yforge`):
+A11yForge ships a zero-dependency **Model Context Protocol (MCP)** stdio JSON-RPC 2.0 server (`src/mcp/server.js`, v1.1.0) packaged with `.mcp.json`, `glama.json`, and Official MCP Registry `server.json` (`io.github.Jhon-anti/a11yforge`):
 
 - **4 Read-Only Annotated Tools:**
   1. `audit_url` — Audit a public `http://` / `https://` URL against WCAG 2.2 AA & EN 301 549

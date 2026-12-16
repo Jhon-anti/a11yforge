@@ -1,6 +1,6 @@
 FROM node:22-bookworm-slim
 
-LABEL io.modelcontextprotocol.server.name="io.github.jhon-anti/a11yforge"
+LABEL io.modelcontextprotocol.server.name="io.github.Jhon-anti/a11yforge"
 LABEL org.opencontainers.image.source="https://github.com/Jhon-anti/a11yforge"
 LABEL org.opencontainers.image.description="WCAG 2.2 AA, EAA (EN 301 549) & ADA accessibility audit, code-patch & VPAT MCP server"
 
