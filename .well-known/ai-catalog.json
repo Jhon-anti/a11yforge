@@ -85,6 +85,29 @@
       "trustManifest": {
         "identity": "did:web:jhon-anti.github.io"
       }
+    },
+    {
+      "identifier": "urn:air:jhon-anti.github.io:agent-network:a11yforge-desk",
+      "displayName": "A11yForge Open Agentic Compliance Desk",
+      "type": "application/json",
+      "url": "https://jhon-anti.github.io/a11yforge-agentic/a11yforge_desk.network.json",
+      "description": "Browser-native Open Agentic Web multi-agent compliance desk (compliance_concierge + dossier_sealer) conforming to the Worldwide Agentic Web MVP spec for WCAG 2.2 AA & EN 301 549 HTML audits, hue-preserving contrast solving, 103-site benchmark queries, and SHA-256 dossier sealing.",
+      "representativeQueries": [
+        "Open Agentic Web WCAG 2.2 AA compliance desk",
+        "Browser-native agent network for EN 301 549 and VPAT dossier sealing",
+        "Interactive WCAG color contrast solver and 103-site accessibility benchmark agent"
+      ],
+      "tags": [
+        "agentic-web",
+        "open-agentic-web",
+        "accessibility",
+        "wcag-2-2",
+        "en-301-549",
+        "vpat"
+      ],
+      "trustManifest": {
+        "identity": "did:web:jhon-anti.github.io"
+      }
     }
   ]
 }
