@@ -1,0 +1,44 @@
+{
+  "name": "A11yForge Compliance & Playwright QA Agent",
+  "description": "Deterministic WCAG 2.2 AA, EN 301 549 (EAA), Ontario AODA, and VPAT 2.5 accessibility audit, HTML/CSS remediation, and Playwright QA engineering suite.",
+  "url": "https://jhon-anti.github.io/",
+  "version": "1.1.0",
+  "documentationUrl": "https://github.com/Jhon-anti/a11yforge",
+  "provider": {
+    "organization": "Jhon — A11yForge",
+    "url": "https://jhon-anti.github.io/",
+    "contactEmail": "silvajhonpro1997@gmail.com"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "mcp": true
+  },
+  "discovery": {
+    "ardManifest": "https://jhon-anti.github.io/.well-known/ard.json",
+    "mcpServerCard": "https://jhon-anti.github.io/.well-known/mcp/server-card.json",
+    "openAgenticDesk": "https://jhon-anti.github.io/a11yforge-agentic/"
+  },
+  "skills": [
+    {
+      "id": "audit_url",
+      "name": "Audit Public URL (WCAG 2.2 AA + EN 301 549)",
+      "description": "Headless Chromium + axe-core + target-size and focus-obscured compliance checks."
+    },
+    {
+      "id": "audit_html",
+      "name": "Audit & Patch HTML Markup",
+      "description": "Produces deterministic Before/After HTML and CSS remediation snippets."
+    },
+    {
+      "id": "generate_eaa_statement",
+      "name": "Generate EAA & VPAT 2.5 Statement",
+      "description": "Maps findings to EN 301 549 Chapter 9, Ontario AODA, and Section 508."
+    },
+    {
+      "id": "fix_color_contrast",
+      "name": "Solve Hue-Preserving AA/AAA Contrast",
+      "description": "Calculates nearest accessible foreground hex colors mathematically."
+    }
+  ]
+}

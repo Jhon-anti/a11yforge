@@ -1,0 +1,21 @@
+# Jhon — A11yForge WCAG 2.2 AA, EAA & Playwright Engineering
+
+> Deterministic, zero-API-cost web accessibility compliance suite (WCAG 2.2 AA, European Accessibility Act EN 301 549 v3.2.1, Ontario AODA, Section 508, VPAT 2.5), Official MCP Server (io.github.Jhon-anti/a11yforge), and Playwright QA engineering by Jhon (silvajhonpro1997@gmail.com).
+
+## Live Services & Artifacts
+- [Portfolio & ARD Root](https://jhon-anti.github.io/): Agentic Resource Discovery manifest (`/.well-known/ard.json`), technical capabilities, and Proof-of-Work index.
+- [A11yForge Web Studio & Order Builder](https://jhon-anti.github.io/a11yforge/#order-builder): Fixed-price packs — Pro Studio License ($49 lifetime), Done-For-You Site Fix Pack ($99 flat), Agency Team Pack 10 seats ($129 one-time), and custom Playwright/WCAG consulting.
+- [Open Agentic Compliance Desk](https://jhon-anti.github.io/a11yforge-agentic/): Browser-native multi-agent WCAG 2.2 AA, contrast solver, and VPAT dossier sealer conforming to the Worldwide Agentic Web MVP specification.
+- [2026 Web Accessibility & Overlay Benchmark (103 Live Sites)](https://jhon-anti.github.io/a11yforge/benchmark-2026.html): Empirical dataset across 103 production sites (median 54/100; 90.3% failing 24x24px target size; 100% of overlay sites failing mechanical DOM checks).
+
+## Proof-of-Work Live Demos (100/100 WCAG 2.2 AA)
+- [WCAG 2.2 Student LMS Portal Demo](https://jhon-anti.github.io/a11yforge/demos/wcag-lms-portal-demo.html)
+- [VPAT 2.5 & EN 301 549 Web App Sample](https://jhon-anti.github.io/a11yforge/demos/vpat-25-webapp-sample.html)
+- [Playwright Cookie Consent Auditor Sample](https://jhon-anti.github.io/a11yforge/demos/cookie-consent-auditor-sample.html)
+
+## Machine-Readable Discovery & Packages
+- [ARD Manifest](https://jhon-anti.github.io/.well-known/ard.json)
+- [MCP Server Card](https://jhon-anti.github.io/.well-known/mcp/server-card.json)
+- [GitHub Repository (MIT CLI & GitHub Action v1.1.0)](https://github.com/Jhon-anti/a11yforge)
+- Official MCP Registry ID: `io.github.Jhon-anti/a11yforge`
+- OCI Container: `ghcr.io/jhon-anti/a11yforge:1.1.0`
