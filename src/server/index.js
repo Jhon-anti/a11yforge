@@ -31,6 +31,16 @@ function loadPricingConfig() {
       ? Object.values(rawTiers)
       : [];
 
+  const defaultBep20Wallet = '0x61515a25cbb855ff66851c8699fdcaf3b5d5fc5b';
+  const resolvedWallet =
+    process.env.USDT_BEP20_ADDRESS ||
+    process.env.USDT_TRC20_ADDRESS ||
+    placeholders.USDT_BEP20_ADDRESS ||
+    placeholders.USDT_TRC20_ADDRESS ||
+    legacyCheckout.usdtBep20Address ||
+    legacyCheckout.usdtTrc20Address ||
+    defaultBep20Wallet;
+
   const checkout = {
     polarProUrl:
       process.env.POLAR_PRO_CHECKOUT_URL ||
@@ -51,7 +61,30 @@ function loadPricingConfig() {
       process.env.USDT_TRC20_ADDRESS ||
       placeholders.USDT_TRC20_ADDRESS ||
       legacyCheckout.usdtTrc20Address ||
-      ''
+      resolvedWallet,
+    usdtBep20Address: resolvedWallet,
+    usdtBep20Network:
+      placeholders.USDT_BEP20_NETWORK || 'BNB Smart Chain (BEP20, Chain ID 56)',
+    usdtBep20Contract:
+      placeholders.USDT_BEP20_CONTRACT || '0x55d398326f99059fF775485246999027B3197955',
+    usdtBep20Decimals:
+      Number(placeholders.USDT_BEP20_DECIMALS) || 18,
+    usdtProUrl:
+      process.env.USDT_PRO_CHECKOUT_URL ||
+      placeholders.USDT_PRO_CHECKOUT_URL ||
+      'https://jhon-anti.github.io/pay/?sku=a11yforge-pro&amount=49',
+    usdtDfyUrl:
+      process.env.USDT_DFY_CHECKOUT_URL ||
+      placeholders.USDT_DFY_CHECKOUT_URL ||
+      'https://jhon-anti.github.io/pay/?sku=a11yforge-dfy&amount=99',
+    usdtAgencyUrl:
+      process.env.USDT_AGENCY_CHECKOUT_URL ||
+      placeholders.USDT_AGENCY_CHECKOUT_URL ||
+      'https://jhon-anti.github.io/pay/?sku=a11yforge-agency&amount=129',
+    usdtBundleUrl:
+      process.env.USDT_BUNDLE_CHECKOUT_URL ||
+      placeholders.USDT_BUNDLE_CHECKOUT_URL ||
+      'https://jhon-anti.github.io/pay/?sku=full-bundle-200&amount=200'
   };
 
   return {

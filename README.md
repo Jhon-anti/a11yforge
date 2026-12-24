@@ -22,10 +22,13 @@ While the core CLI and MCP server source is MIT-licensed for self-hosted/develop
 | **Pro Studio (Lifetime)** | **$49 one-time** | Unlimited local white-label HTML/PDF exports, CLI & MCP IDE server |
 | **Done-For-You Site Fix Pack** | **$99 flat** | Unredacted WCAG 2.2 AA / EAA / Ontario AODA code patches + Legal Accessibility Statement + VPAT 2.5 summary delivered within 2 hours |
 | **Agency Team Pack (10 Seats)** | **$129 one-time** | Custom agency branding, client cover reports, CI/CD gates & MCP IDE server (`$12.90/seat`) |
+| **Full-Stack Bundle** | **$200 one-time** | Complete multi-product Web3/SaaS compliance & security bundle |
 
 - **Order / Request Audit Online:** [https://jhon-anti.github.io/a11yforge/#order-builder](https://jhon-anti.github.io/a11yforge/#order-builder)
-- **Pay with USDT (BNB Smart Chain / BEP-20):** [Instant Web3 Checkout — Done-For-You Site Fix Pack (99 USDT)](https://jhon-anti.github.io/pay/?sku=a11yforge-dfy&amount=99) · [Full-Stack Bundle (200 USDT)](https://jhon-anti.github.io/pay/?sku=full-bundle-200&amount=200)
-- **Accepted Payment Rails:** USDT (`BNB Smart Chain / BEP-20`), Card / Direct Invoice Link, International Wire / ACH (`USD`), or Payoneer B2B
+- **Pay with USDT (BNB Smart Chain / BEP20 — Chain ID 56):**
+  - [Pro Studio (49 USDT)](https://jhon-anti.github.io/pay/?sku=a11yforge-pro&amount=49) · [Done-For-You Site Fix Pack (99 USDT)](https://jhon-anti.github.io/pay/?sku=a11yforge-dfy&amount=99) · [Agency Team 10-Seat Pack (129 USDT)](https://jhon-anti.github.io/pay/?sku=a11yforge-agency&amount=129) · [Full-Stack Bundle (200 USDT)](https://jhon-anti.github.io/pay/?sku=full-bundle-200&amount=200)
+  - **Verified BEP20 Recipient Wallet:** `0x61515a25cbb855ff66851c8699fdcaf3b5d5fc5b` (official BSC USDT contract `0x55d398326f99059fF775485246999027B3197955`, 18 decimals — do **not** send on Tron/TRC-20)
+- **Accepted Payment Rails:** USDT (`BNB Smart Chain / BEP20`), Card / Direct Invoice Link, International Wire / ACH (`USD`), or Payoneer B2B
 - **Direct Inquiries & Instant License Key Issuance:** [silvajhonpro1997@gmail.com](mailto:silvajhonpro1997@gmail.com)
 
 ---

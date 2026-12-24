@@ -158,7 +158,15 @@
     "POLAR_PRO_CHECKOUT_URL": "mailto:silvajhonpro1997@gmail.com?subject=A11yForge%20Pro%20Studio%20License%20(%2449)",
     "POLAR_AGENCY_CHECKOUT_URL": "mailto:silvajhonpro1997@gmail.com?subject=A11yForge%20Agency%20Team%20Pack%20(%24129)",
     "DIRECT_AUDIT_99_URL": "mailto:silvajhonpro1997@gmail.com?subject=Full%20Accessibility%20Fix%20Pack%20(%2499)",
-    "USDT_TRC20_ADDRESS": "Reply to silvajhonpro1997@gmail.com for instant invoice or USDT wallet",
+    "USDT_TRC20_ADDRESS": "0x61515a25cbb855ff66851c8699fdcaf3b5d5fc5b",
+    "USDT_BEP20_ADDRESS": "0x61515a25cbb855ff66851c8699fdcaf3b5d5fc5b",
+    "USDT_BEP20_NETWORK": "BNB Smart Chain (BEP20, Chain ID 56)",
+    "USDT_BEP20_CONTRACT": "0x55d398326f99059fF775485246999027B3197955",
+    "USDT_BEP20_DECIMALS": 18,
+    "USDT_PRO_CHECKOUT_URL": "https://jhon-anti.github.io/pay/?sku=a11yforge-pro&amount=49",
+    "USDT_DFY_CHECKOUT_URL": "https://jhon-anti.github.io/pay/?sku=a11yforge-dfy&amount=99",
+    "USDT_AGENCY_CHECKOUT_URL": "https://jhon-anti.github.io/pay/?sku=a11yforge-agency&amount=129",
+    "USDT_BUNDLE_CHECKOUT_URL": "https://jhon-anti.github.io/pay/?sku=full-bundle-200&amount=200",
     "CONTACT_EMAIL": "silvajhonpro1997@gmail.com"
   },
   "competitorBenchmarks": [
@@ -200,7 +208,7 @@
     "directRails": [
       "Wise",
       "Payoneer",
-      "USDT TRC-20"
+      "USDT BEP-20 (BNB Smart Chain)"
     ],
     "directRailMarginPct": 99.0,
     "polarBlendedMarginPct": 95.2

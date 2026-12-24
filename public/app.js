@@ -629,16 +629,62 @@
 
       checkoutLinksContainer.innerHTML = '';
       const checkout = pricing.checkout || {};
+      const bep20Wallet =
+        checkout.usdtBep20Address ||
+        checkout.usdtTrc20Address ||
+        '0x61515a25cbb855ff66851c8699fdcaf3b5d5fc5b';
+      const bep20Contract =
+        checkout.usdtBep20Contract ||
+        '0x55d398326f99059fF775485246999027B3197955';
       const linkDefs = [
-        { label: 'Get Founder Pro ($49)', href: checkout.polarProUrl, cls: 'btn btn-secondary' },
-        { label: 'Get Agency Team ($129)', href: checkout.polarAgencyUrl, cls: 'btn btn-secondary' },
-        { label: 'Order DFY Audit Pack ($99)', href: checkout.directAudit99Url, cls: 'btn btn-primary' }
+        {
+          label: 'Pay Pro Studio (49 USDT)',
+          ariaLabel: 'Pay 49 USDT BEP20 for Pro Studio (opens in new tab)',
+          href: checkout.usdtProUrl || 'https://jhon-anti.github.io/pay/?sku=a11yforge-pro&amount=49',
+          cls: 'btn btn-secondary'
+        },
+        {
+          label: 'Pay DFY Fix Pack (99 USDT)',
+          ariaLabel: 'Pay 99 USDT BEP20 for Done-For-You Site Fix Pack (opens in new tab)',
+          href: checkout.usdtDfyUrl || 'https://jhon-anti.github.io/pay/?sku=a11yforge-dfy&amount=99',
+          cls: 'btn btn-primary'
+        },
+        {
+          label: 'Pay Agency 10-Seat (129 USDT)',
+          ariaLabel: 'Pay 129 USDT BEP20 for Agency Team 10-Seat Pack (opens in new tab)',
+          href: checkout.usdtAgencyUrl || 'https://jhon-anti.github.io/pay/?sku=a11yforge-agency&amount=129',
+          cls: 'btn btn-secondary'
+        },
+        {
+          label: 'Pay Full-Stack Bundle (200 USDT)',
+          ariaLabel: 'Pay 200 USDT BEP20 for Full-Stack Bundle (opens in new tab)',
+          href: checkout.usdtBundleUrl || 'https://jhon-anti.github.io/pay/?sku=full-bundle-200&amount=200',
+          cls: 'btn btn-secondary'
+        },
+        {
+          label: 'Email Invoice — Pro ($49)',
+          href: checkout.polarProUrl,
+          cls: 'btn btn-secondary'
+        },
+        {
+          label: 'Email Invoice — Agency ($129)',
+          href: checkout.polarAgencyUrl,
+          cls: 'btn btn-secondary'
+        },
+        {
+          label: 'Email Invoice — DFY ($99)',
+          href: checkout.directAudit99Url,
+          cls: 'btn btn-secondary'
+        }
       ];
 
       linkDefs.forEach((item) => {
         const a = document.createElement('a');
         a.className = item.cls;
         a.href = safeHttpUrl(item.href);
+        if (item.ariaLabel) {
+          a.setAttribute('aria-label', item.ariaLabel);
+        }
         if (a.href.startsWith('http')) {
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
@@ -647,12 +693,20 @@
         checkoutLinksContainer.appendChild(a);
       });
 
-      if (checkout.usdtTrc20Address) {
-        const usdt = document.createElement('div');
-        usdt.className = 'usdt-note';
-        usdt.textContent = `Direct USDT (TRC-20) settlement: ${checkout.usdtTrc20Address}`;
-        checkoutLinksContainer.appendChild(usdt);
-      }
+      const usdt = document.createElement('div');
+      usdt.className = 'usdt-note';
+      usdt.setAttribute('role', 'note');
+      usdt.setAttribute('aria-label', 'BEP20 USDT settlement details');
+      usdt.appendChild(document.createTextNode('Direct USDT (BEP20 — BNB Smart Chain, Chain ID 56): '));
+      const walletCode = document.createElement('code');
+      walletCode.textContent = bep20Wallet;
+      usdt.appendChild(walletCode);
+      usdt.appendChild(document.createTextNode(' · Official BSC USDT Contract: '));
+      const contractCode = document.createElement('code');
+      contractCode.textContent = bep20Contract;
+      usdt.appendChild(contractCode);
+      usdt.appendChild(document.createTextNode(' (18 decimals). Do not send on Tron (TRC-20).'));
+      checkoutLinksContainer.appendChild(usdt);
     } catch {
       // Non-fatal UI hydration fallback
     }

@@ -734,6 +734,11 @@ textarea {
   border-radius: var(--radius-sm);
   background-color: var(--bg-muted);
   font-size: 0.86rem;
+  overflow-wrap: anywhere;
+}
+
+.checkout-actions + .usdt-note {
+  margin-top: 12px;
 }
 
 @media (max-width: 900px) {
