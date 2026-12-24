@@ -429,6 +429,29 @@
       font-weight: 600;
       color: var(--accent);
     }
+    .grid-3 .card {
+      display: flex;
+      flex-direction: column;
+    }
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .usdt-panel {
+      margin-top: 18px;
+    }
+    .usdt-meta {
+      margin: 12px 0 0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-muted);
+      font-size: 0.88rem;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
@@ -647,7 +670,10 @@ with:
             <li>Deterministic before/after HTML &amp; CSS patches</li>
             <li>Zero recurring fees or per-report charges</li>
           </ul>
-          <button type="button" class="btn btn-secondary select-pkg-btn" data-pkg="pro_49">Select Pro Studio ($49)</button>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://jhon-anti.github.io/pay/?sku=a11yforge-pro&amp;amount=49" target="_blank" rel="noopener noreferrer" aria-label="Pay 49 USDT BEP20 for Pro Studio (opens in new tab)">Pay 49 USDT (BEP20)</a>
+            <button type="button" class="btn btn-secondary select-pkg-btn" data-pkg="pro_49">Request Invoice ($49)</button>
+          </div>
         </article>
         <article class="card">
           <h3>Done-For-You Site Fix Pack</h3>
@@ -658,7 +684,10 @@ with:
             <li>EAA / Ontario AODA Legal Statement + VPAT 2.5 Table</li>
             <li>Delivered within 2 hours</li>
           </ul>
-          <button type="button" class="btn btn-primary select-pkg-btn" data-pkg="dfy_99">Select Site Fix Pack ($99)</button>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://jhon-anti.github.io/pay/?sku=a11yforge-dfy&amp;amount=99" target="_blank" rel="noopener noreferrer" aria-label="Pay 99 USDT BEP20 for Done-For-You Site Fix Pack (opens in new tab)">Pay 99 USDT (BEP20)</a>
+            <button type="button" class="btn btn-secondary select-pkg-btn" data-pkg="dfy_99">Request Invoice ($99)</button>
+          </div>
         </article>
         <article class="card">
           <h3>Agency Team Pack</h3>
@@ -669,8 +698,29 @@ with:
             <li>CI/CD regression gates + MCP IDE server</li>
             <li>$12.90/seat one-time</li>
           </ul>
-          <button type="button" class="btn btn-secondary select-pkg-btn" data-pkg="agency_129">Select Agency Pack ($129)</button>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://jhon-anti.github.io/pay/?sku=a11yforge-agency&amp;amount=129" target="_blank" rel="noopener noreferrer" aria-label="Pay 129 USDT BEP20 for Agency Team 10-Seat Pack (opens in new tab)">Pay 129 USDT (BEP20)</a>
+            <button type="button" class="btn btn-secondary select-pkg-btn" data-pkg="agency_129">Request Invoice ($129)</button>
+          </div>
         </article>
+      </div>
+
+      <div class="card usdt-panel" role="region" aria-labelledby="usdt-direct-title">
+        <h3 id="usdt-direct-title">Direct USDT (BEP20 &mdash; BNB Smart Chain) Checkout &amp; Full-Stack Bundle</h3>
+        <p>
+          Pay directly in 1 click on BNB Smart Chain (Chain ID 56) with zero intermediary fees. Need the complete multi-product bundle? Checkout below for <strong>200 USDT</strong>.
+        </p>
+        <div class="action-row" aria-label="One-click USDT BEP20 checkout links">
+          <a class="btn btn-primary" href="https://jhon-anti.github.io/pay/?sku=full-bundle-200&amp;amount=200" target="_blank" rel="noopener noreferrer" aria-label="Pay 200 USDT BEP20 for Full-Stack Bundle (opens in new tab)">Full-Stack Bundle &mdash; 200 USDT (BEP20)</a>
+          <a class="btn btn-secondary" href="https://jhon-anti.github.io/pay/?sku=a11yforge-pro&amp;amount=49" target="_blank" rel="noopener noreferrer" aria-label="Pay 49 USDT BEP20 for Pro Studio (opens in new tab)">Pro Studio &mdash; 49 USDT</a>
+          <a class="btn btn-secondary" href="https://jhon-anti.github.io/pay/?sku=a11yforge-dfy&amp;amount=99" target="_blank" rel="noopener noreferrer" aria-label="Pay 99 USDT BEP20 for Done-For-You Site Fix Pack (opens in new tab)">DFY Fix Pack &mdash; 99 USDT</a>
+          <a class="btn btn-secondary" href="https://jhon-anti.github.io/pay/?sku=a11yforge-agency&amp;amount=129" target="_blank" rel="noopener noreferrer" aria-label="Pay 129 USDT BEP20 for Agency Team 10-Seat Pack (opens in new tab)">Agency 10-Seat &mdash; 129 USDT</a>
+        </div>
+        <div class="usdt-meta" role="note" aria-label="BEP20 USDT settlement details">
+          <strong>Verified Recipient Wallet (BNB Smart Chain / BEP20 &mdash; USDT):</strong>
+          <code>0x61515a25cbb855ff66851c8699fdcaf3b5d5fc5b</code><br />
+          Official BSC USDT Contract: <code>0x55d398326f99059fF775485246999027B3197955</code> (18 decimals, Chain ID 56). Do <strong>not</strong> send on Tron (TRC-20).
+        </div>
       </div>
     </section>
 
@@ -689,6 +739,7 @@ with:
               <option value="dfy_99">$99 Full Site Fix Pack (Overlay-to-Code + AODA / EAA Legal Statement)</option>
               <option value="pro_49">$49 Founder Pro CLI + MCP (Unlimited Lifetime License)</option>
               <option value="agency_129">$129 10-Seat Agency Pack (White-Label Studio License)</option>
+              <option value="full_200">$200 Full-Stack Bundle (Complete Suite)</option>
             </select>
           </div>
 
@@ -706,7 +757,7 @@ with:
               <label for="order-payment">Preferred Payment Method</label>
               <select id="order-payment">
                 <option value="Card / Direct Invoice Link">Card / Direct Invoice Link</option>
-                <option value="USDC / USDT (Polygon, TRC-20, Base)">USDC / USDT (Polygon, TRC-20, Base)</option>
+                <option value="USDT (BEP20 — BNB Smart Chain)">USDT (BEP20 &mdash; BNB Smart Chain)</option>
                 <option value="International Wire / ACH (USD)">International Wire / ACH (USD)</option>
                 <option value="Payoneer B2B">Payoneer B2B</option>
               </select>
@@ -722,7 +773,7 @@ with:
         <div class="card">
           <h3>2. Send or Copy Order Request</h3>
           <p>
-            Recipient: <strong>silvajhonpro1997@gmail.com</strong> &middot; Fulfillment within 2 hours for DFY packs and instant key issuance upon confirmation.
+            Recipient: <strong>silvajhonpro1997@gmail.com</strong> &middot; Direct BEP20 USDT: <code>0x61515a25cbb855ff66851c8699fdcaf3b5d5fc5b</code> (BNB Smart Chain) &middot; Fulfillment within 2 hours for DFY packs and instant key issuance upon confirmation.
           </p>
           <pre><code id="order-preview-text"></code></pre>
           <div class="action-row">
@@ -1310,7 +1361,8 @@ with:
     const PACKAGES = {
       dfy_99: { label: '$99 Full Site Fix Pack', price: '$99 one-time', subject: 'A11yForge Order: $99 Full Site Fix Pack' },
       pro_49: { label: '$49 Founder Pro CLI + MCP', price: '$49 one-time', subject: 'A11yForge Order: $49 Founder Pro CLI + MCP' },
-      agency_129: { label: '$129 10-Seat Agency Pack', price: '$129 one-time', subject: 'A11yForge Order: $129 10-Seat Agency Pack' }
+      agency_129: { label: '$129 10-Seat Agency Pack', price: '$129 one-time', subject: 'A11yForge Order: $129 10-Seat Agency Pack' },
+      full_200: { label: '$200 Full-Stack Bundle', price: '$200 one-time', subject: 'A11yForge Order: $200 Full-Stack Bundle' }
     };
     const orderPackageEl = document.getElementById('order-package');
     const orderUrlEl = document.getElementById('order-url');
