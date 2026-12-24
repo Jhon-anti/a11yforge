@@ -24,7 +24,7 @@ While the core CLI and MCP server source is MIT-licensed for self-hosted/develop
 | **Agency Team Pack (10 Seats)** | **$129 one-time** | Custom agency branding, client cover reports, CI/CD gates & MCP IDE server (`$12.90/seat`) |
 
 - **Order / Request Audit Online:** [https://jhon-anti.github.io/a11yforge/#order-builder](https://jhon-anti.github.io/a11yforge/#order-builder)
-- **Pay with USDT (BNB Smart Chain / BEP-20):** [Instant Web3 Checkout — A11yForge Audit Pack + VPAT 2.5 (200 USDT)](https://jhon-anti.github.io/pay/?sku=a11yforge-audit&amount=200) · [Enterprise Full-Stack Suite (200 USDT)](https://jhon-anti.github.io/pay/?sku=full-suite-200&amount=200)
+- **Pay with USDT (BNB Smart Chain / BEP-20):** [Instant Web3 Checkout — Done-For-You Site Fix Pack (99 USDT)](https://jhon-anti.github.io/pay/?sku=a11yforge-dfy&amount=99) · [Full-Stack Bundle (200 USDT)](https://jhon-anti.github.io/pay/?sku=full-bundle-200&amount=200)
 - **Accepted Payment Rails:** USDT (`BNB Smart Chain / BEP-20`), Card / Direct Invoice Link, International Wire / ACH (`USD`), or Payoneer B2B
 - **Direct Inquiries & Instant License Key Issuance:** [silvajhonpro1997@gmail.com](mailto:silvajhonpro1997@gmail.com)
 
